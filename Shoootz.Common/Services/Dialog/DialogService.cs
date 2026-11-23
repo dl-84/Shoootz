@@ -105,7 +105,8 @@ public static class DialogService
         string title,
         string message,
         string submitText,
-        Geometry? submitIcon
+        Geometry? submitIcon,
+        bool isDanger = false
     )
     {
         if (TopLevel.GetTopLevel(view) is not Window window)
@@ -113,7 +114,7 @@ public static class DialogService
             return false;
         }
 
-        return await ShowConfirmDialogAsync(window, title, message, submitText, submitIcon);
+        return await ShowConfirmDialogAsync(window, title, message, submitText, submitIcon, isDanger);
     }
 
     public static async Task<bool> ShowConfirmDialogAsync(
@@ -121,7 +122,8 @@ public static class DialogService
         string title,
         string message,
         string submitText,
-        Geometry? submitIcon
+        Geometry? submitIcon,
+        bool isDanger = false
     )
     {
         bool? result = await ShowAsync(
@@ -136,6 +138,7 @@ public static class DialogService
                         TextWrapping = TextWrapping.Wrap,
                     },
                     DialogTitle = title,
+                    IsDanger = isDanger,
                     SizeToContent = SizeToContent.WidthAndHeight,
                     SubmitIcon = submitIcon,
                     SubmitText = submitText,

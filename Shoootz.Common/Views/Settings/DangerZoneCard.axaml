@@ -1,0 +1,82 @@
+<UserControl x:Class="Shoootz.Common.Views.Settings.DangerZoneCard"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:extensions="using:Shoootz.Common.Extensions"
+             xmlns:iconButton="using:Controls.IconButton"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:CompileBindings="False">
+
+    <StackPanel>
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="2"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{extensions:Localization OpenFolder}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{extensions:Localization OpenFolderDescription}" />
+            </StackPanel>
+            <iconButton:IconButtonControl Grid.Column="1"
+                                          Classes="outline"
+                                          Command="{Binding OpenSettingsFolderCommand}"
+                                          Icon="{DynamicResource FolderOpenOutlineIcon}"
+                                          Text="{extensions:Localization Open}"
+                                          VerticalAlignment="Center" />
+        </Grid>
+        <Border Classes="settings-row-divider" />
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="2"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{extensions:Localization ShowSettings}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{extensions:Localization ShowSettingsDescription}" />
+            </StackPanel>
+            <iconButton:IconButtonControl Grid.Column="1"
+                                          Classes="outline"
+                                          Command="{Binding ShowSettingsContentCommand}"
+                                          Icon="{DynamicResource FileTextOutlineIcon}"
+                                          Text="{extensions:Localization Show}"
+                                          VerticalAlignment="Center" />
+        </Grid>
+        <Border Classes="settings-row-divider" />
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="2"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{extensions:Localization DeleteSettingsFile}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{extensions:Localization DeleteSettingsFileDescription}" />
+            </StackPanel>
+            <iconButton:IconButtonControl Grid.Column="1"
+                                          Classes="danger"
+                                          Command="{Binding DeleteSettingsFileCommand}"
+                                          Icon="{DynamicResource TrashOutlineIcon}"
+                                          Text="{extensions:Localization Delete}"
+                                          VerticalAlignment="Center" />
+        </Grid>
+        <Border Classes="settings-row-divider" />
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="2"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{extensions:Localization DeleteAll}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{extensions:Localization DeleteAllDescription}" />
+            </StackPanel>
+            <iconButton:IconButtonControl Grid.Column="1"
+                                          Classes="danger"
+                                          Command="{Binding DeleteSettingsFolderCommand}"
+                                          Icon="{DynamicResource TrashOutlineIcon}"
+                                          Text="{extensions:Localization Delete}"
+                                          VerticalAlignment="Center" />
+        </Grid>
+    </StackPanel>
+
+</UserControl>

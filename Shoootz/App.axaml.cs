@@ -133,8 +133,8 @@ public class App : Application
     private static void InitTransient(ServiceCollection services)
     {
         services.AddTransient<AboutViewModel>();
+        services.AddTransient<AppSettingsViewModel>();
         services.AddTransient<ClubsViewModel>();
-        services.AddTransient<ConnectionViewModel>();
         services.AddTransient<EvaluationViewModel>();
         services.AddTransient<GroupsViewModel>();
         services.AddTransient<LicensesViewModel>();

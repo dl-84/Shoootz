@@ -36,7 +36,8 @@ internal partial class AppViewModel : ViewModelBase, IDisposable, IHasUnsavedCha
 
         AutoConnect = _settings.AutoConnect;
 
-        GeneralSettings = new GeneralSettingsViewModel<SettingsModel>(
+        DangerZone = new DangerZoneCardViewModel<SettingsModel>(settingsWriter);
+        Language = new LanguageCardViewModel<SettingsModel>(
             languageService,
             localizationService,
             settings,
@@ -49,9 +50,11 @@ internal partial class AppViewModel : ViewModelBase, IDisposable, IHasUnsavedCha
 
     public IBridgeService Bridge { get; }
 
-    public GeneralSettingsViewModel<SettingsModel> GeneralSettings { get; }
+    public DangerZoneCardViewModel<SettingsModel> DangerZone { get; }
 
     public bool IsSaveEnabled => CanSave();
+
+    public LanguageCardViewModel<SettingsModel> Language { get; }
 
     public string PortErrorHint =>
         Bridge switch

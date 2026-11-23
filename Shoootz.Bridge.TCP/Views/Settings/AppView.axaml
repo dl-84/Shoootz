@@ -12,7 +12,7 @@
         <TextBlock Classes="h3"
                    Text="{extensions:Localization App}" />
 
-        <cards:GeneralSettingsCard DataContext="{Binding GeneralSettings}" />
+        <cards:GeneralSettingsCard />
 
         <Border Classes="card">
             <StackPanel Spacing="{DynamicResource SpacingMedium}">

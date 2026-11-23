@@ -13,6 +13,7 @@
 
             <Grid ColumnDefinitions="Auto,*">
                 <ComboBox Grid.Column="0"
+                          DataContext="{Binding Language}"
                           ItemsSource="{Binding LanguageOptions}"
                           SelectedItem="{Binding SelectedLanguageOption}"
                           Width="170">
@@ -33,7 +34,9 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
 
-                <StackPanel Grid.Column="1"
+                <StackPanel x:Name="ActionsPanel"
+                            Grid.Column="1"
+                            DataContext="{Binding DangerZone}"
                             HorizontalAlignment="Right"
                             Margin="0,0,0,-6"
                             Orientation="Horizontal"

@@ -29,7 +29,7 @@ using Shoootz.Store.Types;
 
 namespace Shoootz.ViewModels.Settings;
 
-internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
+internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
 {
     private readonly IConnectionTester _connectionTester;
 
@@ -45,7 +45,7 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
 
     private readonly IReceiverService _udpReceiverService;
 
-    public ConnectionViewModel(
+    public AppSettingsViewModel(
         IConnectionTester connectionTester,
         IDataProcessor dataProcessor,
         ILanguageService languageService,
@@ -65,10 +65,7 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
         _tcpReceiverService = tcpReceiverService;
         _udpReceiverService = udpReceiverService;
 
-        GeneralSettings = new GeneralSettingsViewModel<SettingsModel>(
-            languageService,
-            localizationService,
-            settings,
+        DangerZone = new DangerZoneCardViewModel<SettingsModel>(
             settingsWriter,
             additionalDeleteFolderCleanup: async () =>
             {
@@ -80,6 +77,13 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
                         $"{LocalizationService.Instance[Messages.DeleteDatabaseFailedHint]}\n\n{error.Value.Message}"
                 );
             }
+        );
+
+        Language = new LanguageCardViewModel<SettingsModel>(
+            languageService,
+            localizationService,
+            settings,
+            settingsWriter
         );
 
         AutoConnect = _settings.Receiver.AutoConnect;
@@ -119,6 +123,8 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
     [ObservableProperty]
     public partial string ConnectionString { get; set; }
 
+    public DangerZoneCardViewModel<SettingsModel> DangerZone { get; }
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(InitializeDbLabel))]
     [NotifyPropertyChangedFor(nameof(IsDbNotInitialized))]
@@ -126,8 +132,6 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
     [NotifyPropertyChangedFor(nameof(IsDbUpToDate))]
     [NotifyPropertyChangedFor(nameof(IsInitializeDbEnabled))]
     public partial DbStatusType DbStatusType { get; set; }
-
-    public GeneralSettingsViewModel<SettingsModel> GeneralSettings { get; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ConnectionErrorHint))]
@@ -173,6 +177,8 @@ internal partial class ConnectionViewModel : ViewModelBase, IDisposable, IHasUns
     [NotifyPropertyChangedFor(nameof(IsHostEditable))]
     [NotifyPropertyChangedFor(nameof(UdpStatusLabel))]
     public partial bool IsUdpListening { get; set; }
+
+    public LanguageCardViewModel<SettingsModel> Language { get; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ConnectionErrorHint))]

@@ -1,0 +1,41 @@
+<UserControl x:Class="Shoootz.Common.Views.Settings.LanguageCard"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:extensions="using:Shoootz.Common.Extensions"
+             xmlns:models="using:Shoootz.Common.Models.Language"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:CompileBindings="False">
+
+    <Grid Classes="settings-row"
+          ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0"
+                    Spacing="2"
+                    VerticalAlignment="Center">
+            <TextBlock Classes="settings-row-label"
+                       Text="{extensions:Localization Language}" />
+            <TextBlock Classes="settings-row-description"
+                       Text="{extensions:Localization LanguageDescription}" />
+        </StackPanel>
+        <ComboBox Grid.Column="1"
+                  ItemsSource="{Binding LanguageOptions}"
+                  SelectedItem="{Binding SelectedLanguageOption}"
+                  VerticalAlignment="Center"
+                  Width="170">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="models:LanguageOptionModel">
+                    <StackPanel Orientation="Horizontal"
+                                Spacing="{DynamicResource SpacingSmall}"
+                                VerticalAlignment="Center">
+                        <Image AutomationProperties.AccessibilityView="Raw"
+                               Height="24"
+                               Source="{Binding Flag}"
+                               VerticalAlignment="Center"
+                               Width="40" />
+                        <TextBlock Text="{Binding CultureInfo.NativeName}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+    </Grid>
+
+</UserControl>

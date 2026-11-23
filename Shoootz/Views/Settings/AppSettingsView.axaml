@@ -1,0 +1,250 @@
+﻿<UserControl x:Class="Shoootz.Views.Settings.AppSettingsView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:iconButton="using:Controls.IconButton"
+             xmlns:loc="using:Shoootz.Extensions"
+             xmlns:settings="using:Shoootz.Common.Views.Settings"
+             xmlns:vm="using:Shoootz.ViewModels.Settings"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vm:AppSettingsViewModel">
+
+    <UserControl.Resources>
+        <loc:EnumConverter x:Key="ReceiverTypeConverter" />
+    </UserControl.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0"
+              Margin="16,0,16,0"
+              RowDefinitions="Auto,*">
+
+            <TextBlock Classes="h3"
+                       Margin="0,0,0,16"
+                       Text="{common:Localization App}" />
+
+            <TabControl Grid.Row="1">
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Classes="tab-header">
+                            <Viewbox>
+                                <Path Data="{DynamicResource SettingsOutlineIcon}" />
+                            </Viewbox>
+                            <TextBlock Text="{common:Localization General}" />
+                        </StackPanel>
+                    </TabItem.Header>
+                    <settings:LanguageCard DataContext="{Binding Language}" />
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Classes="tab-header">
+                            <Viewbox>
+                                <Path Data="{DynamicResource PlugOutlineIcon}" />
+                            </Viewbox>
+                            <TextBlock Text="{common:Localization Connection}" />
+                        </StackPanel>
+                    </TabItem.Header>
+                    <ScrollViewer>
+                        <StackPanel Spacing="{DynamicResource SpacingMedium}">
+
+                            <Border Classes="card">
+                                <StackPanel Spacing="{DynamicResource SpacingMedium}">
+
+                                    <TextBlock Classes="h4"
+                                               Text="{common:Localization UdpBroadcast}" />
+
+                                    <Grid ColumnDefinitions="170,170,170,*,170"
+                                          ColumnSpacing="{DynamicResource SpacingSmall}">
+
+                                        <StackPanel Grid.Column="0"
+                                                    Spacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Classes="label"
+                                                       Text="{common:Localization ReceiverType}" />
+                                            <ComboBox ItemsSource="{Binding ReceiverTypeOptions}"
+                                                      SelectedItem="{Binding SelectedReceiverType}"
+                                                      Width="170"
+                                                      IsEnabled="{Binding !IsUdpListening}">
+                                                <ComboBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock Text="{Binding Converter={StaticResource ReceiverTypeConverter}}" />
+                                                    </DataTemplate>
+                                                </ComboBox.ItemTemplate>
+                                            </ComboBox>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1"
+                                                    Spacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Classes="label"
+                                                       Text="{common:Localization Host}" />
+                                            <TextBox Classes.error="{Binding !IsHostValid}"
+                                                     Text="{Binding Host}"
+                                                     common:InputFieldClearExtension.IsEnabled="True"
+                                                     IsEnabled="{Binding IsHostEditable}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2"
+                                                    Spacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Classes="label"
+                                                       Text="{common:Localization Port}" />
+                                            <TextBox AutomationProperties.HelpText="{common:Localization PortRangeHint}"
+                                                     Classes.error="{Binding !IsPortValid}"
+                                                     MaxLength="5"
+                                                     Text="{Binding Port}"
+                                                     common:InputFieldClearExtension.IsEnabled="True"
+                                                     common:InputFieldFilterExtension.AllowedPattern="[0-9]"
+                                                     IsEnabled="{Binding !IsUdpListening}" />
+                                        </StackPanel>
+
+                                        <Grid Grid.Column="3"
+                                              RowDefinitions="Auto,*"
+                                              RowSpacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Grid.Row="0"
+                                                       Classes="label"
+                                                       IsHitTestVisible="False"
+                                                       Opacity="0"
+                                                       Text="placeholder" />
+                                            <CheckBox Grid.Row="1"
+                                                      Content="{common:Localization AutoConnect}"
+                                                      HorizontalAlignment="Center"
+                                                      IsChecked="{Binding AutoConnect}"
+                                                      VerticalAlignment="Center" />
+                                        </Grid>
+
+                                        <Grid Grid.Column="4"
+                                              RowDefinitions="Auto,*"
+                                              RowSpacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Grid.Row="0"
+                                                       Classes="label"
+                                                       IsHitTestVisible="False"
+                                                       Opacity="0"
+                                                       Text="placeholder" />
+                                            <iconButton:IconButtonControl Grid.Row="1"
+                                                                          Classes="danger"
+                                                                          Command="{Binding DisconnectReceiverCommand}"
+                                                                          HorizontalAlignment="Right"
+                                                                          Icon="{DynamicResource UnplugOutlineIcon}"
+                                                                          Text="{common:Localization Disconnect}"
+                                                                          IsVisible="{Binding IsUdpListening}" />
+                                            <iconButton:IconButtonControl Grid.Row="1"
+                                                                          Command="{Binding ConnectReceiverCommand}"
+                                                                          HorizontalAlignment="Right"
+                                                                          Icon="{DynamicResource PlugOutlineIcon}"
+                                                                          Text="{common:Localization Connect}"
+                                                                          IsEnabled="{Binding IsConnectReceiverEnabled}"
+                                                                          IsVisible="{Binding !IsUdpListening}" />
+                                        </Grid>
+
+                                    </Grid>
+
+                                </StackPanel>
+                            </Border>
+
+                            <Border Classes="card">
+                                <StackPanel Spacing="{DynamicResource SpacingMedium}">
+
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="{DynamicResource SpacingSmall}">
+                                        <TextBlock Classes="h4"
+                                                   Text="{common:Localization Database}"
+                                                   VerticalAlignment="Center" />
+
+                                        <Border Background="Transparent"
+                                                Classes.db-status-not-initialized="{Binding IsDbNotInitialized}"
+                                                Classes.db-status-up-to-date="{Binding IsDbUpToDate}"
+                                                Classes.db-status-update-available="{Binding IsDbUpdateAvailable}"
+                                                Padding="4"
+                                                PointerPressed="OnDbStatusBadgePressed"
+                                                ToolTip.Tip="{Binding InitializeDbLabel}"
+                                                VerticalAlignment="Center">
+                                            <Path Height="20"
+                                                  Width="20" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <Grid ColumnDefinitions="Auto,*,170"
+                                          ColumnSpacing="{DynamicResource SpacingSmall}">
+
+                                        <StackPanel Grid.Column="0"
+                                                    Spacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Classes="label"
+                                                       Text="{common:Localization Provider}" />
+                                            <ComboBox ItemsSource="{Binding ProviderOptions}"
+                                                      SelectedItem="{Binding SelectedProvider}"
+                                                      Width="170"
+                                                      IsEnabled="{Binding !IsDbConnected}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1"
+                                                    Spacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Classes="label"
+                                                       Text="{common:Localization ConnectionString}" />
+                                            <TextBox Text="{Binding ConnectionString}"
+                                                     IsEnabled="{Binding !IsDbConnected}" />
+                                        </StackPanel>
+
+                                        <Grid Grid.Column="2"
+                                              RowDefinitions="Auto,*"
+                                              RowSpacing="{DynamicResource SpacingXSmall}">
+                                            <TextBlock Grid.Row="0"
+                                                       Classes="label"
+                                                       IsHitTestVisible="False"
+                                                       Opacity="0"
+                                                       Text="placeholder" />
+                                            <iconButton:IconButtonControl Grid.Row="1"
+                                                                          Classes="danger"
+                                                                          Command="{Binding DisconnectDbCommand}"
+                                                                          HorizontalAlignment="Right"
+                                                                          Icon="{DynamicResource UnplugOutlineIcon}"
+                                                                          Text="{common:Localization Disconnect}"
+                                                                          IsVisible="{Binding IsDbConnected}" />
+                                            <iconButton:IconButtonControl Grid.Row="1"
+                                                                          Command="{Binding ConnectDbCommand}"
+                                                                          HorizontalAlignment="Right"
+                                                                          Icon="{DynamicResource PlugOutlineIcon}"
+                                                                          Text="{common:Localization Connect}"
+                                                                          IsEnabled="{Binding !IsSaveEnabled}"
+                                                                          IsVisible="{Binding !IsDbConnected}" />
+                                        </Grid>
+
+                                    </Grid>
+
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem>
+                    <TabItem.Header>
+                        <StackPanel Classes="tab-header">
+                            <Viewbox>
+                                <Path Data="{DynamicResource TriangleAlertOutlineIcon}" />
+                            </Viewbox>
+                            <TextBlock Text="{common:Localization DangerZone}" />
+                        </StackPanel>
+                    </TabItem.Header>
+                    <ScrollViewer>
+                        <settings:DangerZoneCard DataContext="{Binding DangerZone}" />
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+        </Grid>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto"
+              Margin="16,16,16,16">
+            <TextBlock Grid.Column="0"
+                       Classes="hint-error"
+                       Text="{Binding ConnectionErrorHint}"
+                       VerticalAlignment="Center" />
+
+            <iconButton:IconButtonControl Grid.Column="1"
+                                          Command="{Binding SaveCommand}"
+                                          HorizontalAlignment="Right"
+                                          Icon="{DynamicResource SaveOutlineIcon}"
+                                          Text="{common:Localization Save}"
+                                          IsEnabled="{Binding IsSaveEnabled}" />
+        </Grid>
+
+    </Grid>
+</UserControl>

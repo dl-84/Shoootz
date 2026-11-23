@@ -25,7 +25,7 @@ public partial class GeneralSettingsCard : UserControl
     public GeneralSettingsCard()
     {
         InitializeComponent();
-        DataContextChanged += OnDataContextChanged;
+        ActionsPanel.DataContextChanged += OnDataContextChanged;
     }
 
     private static ContentDialog BuildConfirmDialog(string title, string message)
@@ -57,7 +57,7 @@ public partial class GeneralSettingsCard : UserControl
 
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
-        if (DataContext is GeneralSettingsViewModelBase viewModel)
+        if (ActionsPanel.DataContext is DangerZoneCardViewModelBase viewModel)
         {
             viewModel.DeleteAllCompleted += OnDeleteAllCompleted;
             viewModel.DeleteAllStarted += OnDeleteAllStarted;
@@ -99,7 +99,7 @@ public partial class GeneralSettingsCard : UserControl
             LocalizationService.Instance[nameof(Messages.ConfirmDeleteSettingsFileMessage)],
             () =>
             {
-                if (DataContext is GeneralSettingsViewModelBase viewModel)
+                if (ActionsPanel.DataContext is DangerZoneCardViewModelBase viewModel)
                 {
                     viewModel.ExecuteDeleteSettingsFile();
                 }
@@ -111,17 +111,16 @@ public partial class GeneralSettingsCard : UserControl
 
     private void OnDeleteSettingsFolderRequested()
     {
-        if (DataContext is not GeneralSettingsViewModelBase viewModel)
+        if (ActionsPanel.DataContext is not DangerZoneCardViewModelBase viewModel)
         {
             return;
         }
 
-        string message = LocalizationService.Instance[nameof(Messages.ConfirmDeleteAllMessage)];
-
-        if (viewModel.HasAdditionalDeleteFolderCleanup)
-        {
-            message += $"\n\n{LocalizationService.Instance[nameof(Messages.ConfirmDeleteAllAdditionalDataHint)]}";
-        }
+        string message = LocalizationService.Instance[
+            viewModel.HasAdditionalDeleteFolderCleanup
+                ? nameof(Messages.ConfirmDeleteAllWithDatabaseMessage)
+                : nameof(Messages.ConfirmDeleteAllMessage)
+        ];
 
         _ = OpenConfirmDialogAsync(
             LocalizationService.Instance[nameof(Messages.DeleteAll)],

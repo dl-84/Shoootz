@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 
 namespace Shoootz.Common.ViewModels.Settings;
 
-public abstract class GeneralSettingsViewModelBase : ViewModelBase
+public abstract class DangerZoneCardViewModelBase : ViewModelBase
 {
     public event Action<bool, string?>? DeleteAllCompleted;
 

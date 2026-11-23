@@ -219,7 +219,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
         return pageType switch
         {
             NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
-            NavigationPageType.App => _serviceProvider.GetRequiredService<ConnectionViewModel>(),
+            NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
             NavigationPageType.Clubs => _serviceProvider.GetRequiredService<ClubsViewModel>(),
             NavigationPageType.Evaluate => _serviceProvider.GetRequiredService<EvaluationViewModel>(),
             NavigationPageType.Groups => _serviceProvider.GetRequiredService<GroupsViewModel>(),

@@ -16,11 +16,11 @@ using Shoootz.ViewModels.Settings;
 namespace Shoootz.Views.Settings;
 
 /// <inheritdoc/>
-public partial class ConnectionView : UserControl
+public partial class AppSettingsView : UserControl
 {
     private WaitingDialog? _waitingDialog;
 
-    public ConnectionView()
+    public AppSettingsView()
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
@@ -41,7 +41,7 @@ public partial class ConnectionView : UserControl
 
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
-        if (DataContext is ConnectionViewModel viewModel)
+        if (DataContext is AppSettingsViewModel viewModel)
         {
             viewModel.ConnectionTestCompleted += OnConnectionTestCompleted;
             viewModel.DbInitializeCompleted += OnDbInitializeCompleted;
@@ -93,7 +93,7 @@ public partial class ConnectionView : UserControl
 
     private void OnDbStatusBadgePressed(object? sender, PointerPressedEventArgs e)
     {
-        if (DataContext is ConnectionViewModel { IsDbUpToDate: false } viewModel)
+        if (DataContext is AppSettingsViewModel { IsDbUpToDate: false } viewModel)
         {
             _ = OpenDbStatusDialogAsync(viewModel);
         }
@@ -101,7 +101,7 @@ public partial class ConnectionView : UserControl
 
     private void OnDbStatusDialogRequested()
     {
-        if (DataContext is ConnectionViewModel viewModel)
+        if (DataContext is AppSettingsViewModel viewModel)
         {
             _ = OpenDbStatusDialogAsync(viewModel);
         }
@@ -155,7 +155,7 @@ public partial class ConnectionView : UserControl
             errorMessage
         );
 
-    private async Task OpenDbStatusDialogAsync(ConnectionViewModel viewModel)
+    private async Task OpenDbStatusDialogAsync(AppSettingsViewModel viewModel)
     {
         bool applyAction = await DialogService.ShowDbStatusDialogAsync(this, viewModel.IsDbUpdateAvailable);
 
