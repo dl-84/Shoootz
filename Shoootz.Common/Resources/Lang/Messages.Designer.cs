@@ -103,7 +103,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to App.
+        ///   Looks up a localized string similar to Application.
         /// </summary>
         internal static string App {
             get {
@@ -220,20 +220,20 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This also deletes the database..
-        /// </summary>
-        internal static string ConfirmDeleteAllAdditionalDataHint {
-            get {
-                return ResourceManager.GetString("ConfirmDeleteAllAdditionalDataHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete all settings?.
+        ///   Looks up a localized string similar to Really delete all application data?.
         /// </summary>
         internal static string ConfirmDeleteAllMessage {
             get {
                 return ResourceManager.GetString("ConfirmDeleteAllMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Really delete all application data including the database?.
+        /// </summary>
+        internal static string ConfirmDeleteAllWithDatabaseMessage {
+            get {
+                return ResourceManager.GetString("ConfirmDeleteAllWithDatabaseMessage", resourceCulture);
             }
         }
         
@@ -346,6 +346,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Danger zone.
+        /// </summary>
+        internal static string DangerZone {
+            get {
+                return ResourceManager.GetString("DangerZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Data.
         /// </summary>
         internal static string Data {
@@ -454,11 +463,20 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delete all app data.
+        ///   Looks up a localized string similar to Delete everything.
         /// </summary>
         internal static string DeleteAll {
             get {
                 return ResourceManager.GetString("DeleteAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All application data will be deleted.
+        /// </summary>
+        internal static string DeleteAllDescription {
+            get {
+                return ResourceManager.GetString("DeleteAllDescription", resourceCulture);
             }
         }
         
@@ -504,6 +522,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DeleteSettingsFile {
             get {
                 return ResourceManager.GetString("DeleteSettingsFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All settings are reset to defaults.
+        /// </summary>
+        internal static string DeleteSettingsFileDescription {
+            get {
+                return ResourceManager.GetString("DeleteSettingsFileDescription", resourceCulture);
             }
         }
         
@@ -670,7 +697,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Should the app keep running in the background or exit?.
+        ///   Looks up a localized string similar to Should the application keep running in the background or exit?.
         /// </summary>
         internal static string ExitAppMessage {
             get {
@@ -832,6 +859,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to What is there to explain about this setting?.
+        /// </summary>
+        internal static string LanguageDescription {
+            get {
+                return ResourceManager.GetString("LanguageDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Last name.
         /// </summary>
         internal static string Lastname {
@@ -949,11 +985,29 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Open app folder.
+        ///   Looks up a localized string similar to Open.
+        /// </summary>
+        internal static string Open {
+            get {
+                return ResourceManager.GetString("Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open application folder.
         /// </summary>
         internal static string OpenFolder {
             get {
                 return ResourceManager.GetString("OpenFolder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Contains all application data.
+        /// </summary>
+        internal static string OpenFolderDescription {
+            get {
+                return ResourceManager.GetString("OpenFolderDescription", resourceCulture);
             }
         }
         
@@ -1345,7 +1399,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} shot(s) failed the integrity check. The values may have been tampered with outside the app..
+        ///   Looks up a localized string similar to {0} shot(s) failed the integrity check. The values may have been tampered with outside the application..
         /// </summary>
         internal static string ShotIntegrityIssuesMessage {
             get {
@@ -1404,6 +1458,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShowSettings {
             get {
                 return ResourceManager.GetString("ShowSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read only, changes not possible.
+        /// </summary>
+        internal static string ShowSettingsDescription {
+            get {
+                return ResourceManager.GetString("ShowSettingsDescription", resourceCulture);
             }
         }
         

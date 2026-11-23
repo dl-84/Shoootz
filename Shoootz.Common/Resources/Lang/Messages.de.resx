@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App" xml:space="preserve">
-    <value>App</value>
+    <value>Anwendung</value>
   </data>
   <data name="Clubs" xml:space="preserve">
     <value>Vereine</value>
@@ -26,6 +26,9 @@
   </data>
   <data name="Database" xml:space="preserve">
     <value>Datenbank</value>
+  </data>
+  <data name="DangerZone" xml:space="preserve">
+    <value>Danger Zone</value>
   </data>
   <data name="Evaluate" xml:space="preserve">
     <value>Auswerten</value>
@@ -61,7 +64,7 @@
     <value>Sprache</value>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>App-Ordner öffnen</value>
+    <value>Anwendungsordner öffnen</value>
   </data>
   <data name="Restart" xml:space="preserve">
     <value>Neustart</value>
@@ -123,11 +126,11 @@
   <data name="EditClubTitle" xml:space="preserve">
     <value>Verein ändern (ID - {0})</value>
   </data>
-  <data name="ConfirmDeleteAllAdditionalDataHint" xml:space="preserve">
-    <value>Dies löscht auch die Datenbank.</value>
+  <data name="ConfirmDeleteAllWithDatabaseMessage" xml:space="preserve">
+    <value>Alle Daten der Anwendung inklusive Datenbank wirklich löschen?</value>
   </data>
   <data name="ConfirmDeleteAllMessage" xml:space="preserve">
-    <value>Alle Einstellungen wirklich löschen?</value>
+    <value>Alle Daten der Anwendung wirklich löschen?</value>
   </data>
   <data name="ClubHasShootersMessage" xml:space="preserve">
     <value>Dieser Verein hat noch Mitglieder und kann nicht gelöscht werden.</value>
@@ -172,7 +175,7 @@
     <value>Löschen</value>
   </data>
   <data name="DeleteAll" xml:space="preserve">
-    <value>Alle Daten der App löschen</value>
+    <value>Alles löschen</value>
   </data>
   <data name="DeleteClubTitle" xml:space="preserve">
     <value>Verein löschen</value>
@@ -494,7 +497,7 @@
     <value>Nachträglich bearbeitet</value>
   </data>
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
-    <value>{0} Schuss/Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der App manipuliert.</value>
+    <value>{0} Schuss/Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der Anwendung manipuliert.</value>
   </data>
   <data name="DiscTypeLG" xml:space="preserve">
     <value>LG</value>
@@ -521,12 +524,30 @@
     <value>Bitte einen gültigen Seriengesamtwert eingeben (0-100).</value>
   </data>
   <data name="ExitAppMessage" xml:space="preserve">
-    <value>Soll die App im Hintergrund weiterlaufen oder beendet werden?</value>
+    <value>Soll die Anwendung im Hintergrund weiterlaufen oder beendet werden?</value>
   </data>
   <data name="ExitAppTitle" xml:space="preserve">
     <value>{0} beenden?</value>
   </data>
   <data name="RunInBackground" xml:space="preserve">
     <value>Hintergrund</value>
+  </data>
+  <data name="DeleteAllDescription" xml:space="preserve">
+    <value>Alle Daten der Anwendung werden gelöscht</value>
+  </data>
+  <data name="DeleteSettingsFileDescription" xml:space="preserve">
+    <value>Alle Einstellungen werden auf Standard zurückgesetzt</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Öffnen</value>
+  </data>
+  <data name="OpenFolderDescription" xml:space="preserve">
+    <value>Enthält alle Daten der Anwendung</value>
+  </data>
+  <data name="ShowSettingsDescription" xml:space="preserve">
+    <value>Nur lesen, Änderungen nicht möglich</value>
+  </data>
+  <data name="LanguageDescription" xml:space="preserve">
+    <value>Was soll man zu dieser Einstellung erklären?</value>
   </data>
 </root>

@@ -13,7 +13,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="App" xml:space="preserve">
-    <value>App</value>
+    <value>Application</value>
   </data>
   <data name="Clubs" xml:space="preserve">
     <value>Clubs</value>
@@ -26,6 +26,9 @@
   </data>
   <data name="Database" xml:space="preserve">
     <value>Database</value>
+  </data>
+  <data name="DangerZone" xml:space="preserve">
+    <value>Danger zone</value>
   </data>
   <data name="Evaluate" xml:space="preserve">
     <value>Evaluate</value>
@@ -61,7 +64,7 @@
     <value>Language</value>
   </data>
   <data name="OpenFolder" xml:space="preserve">
-    <value>Open app folder</value>
+    <value>Open application folder</value>
   </data>
   <data name="Restart" xml:space="preserve">
     <value>Restart</value>
@@ -123,11 +126,11 @@
   <data name="EditClubTitle" xml:space="preserve">
     <value>Edit club (ID - {0})</value>
   </data>
-  <data name="ConfirmDeleteAllAdditionalDataHint" xml:space="preserve">
-    <value>This also deletes the database.</value>
+  <data name="ConfirmDeleteAllWithDatabaseMessage" xml:space="preserve">
+    <value>Really delete all application data including the database?</value>
   </data>
   <data name="ConfirmDeleteAllMessage" xml:space="preserve">
-    <value>Delete all settings?</value>
+    <value>Really delete all application data?</value>
   </data>
   <data name="ClubHasShootersMessage" xml:space="preserve">
     <value>This club still has members and cannot be deleted.</value>
@@ -172,7 +175,7 @@
     <value>Delete</value>
   </data>
   <data name="DeleteAll" xml:space="preserve">
-    <value>Delete all app data</value>
+    <value>Delete everything</value>
   </data>
   <data name="DeleteClubTitle" xml:space="preserve">
     <value>Delete club</value>
@@ -494,7 +497,7 @@
     <value>Edited after it was recorded</value>
   </data>
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
-    <value>{0} shot(s) failed the integrity check. The values may have been tampered with outside the app.</value>
+    <value>{0} shot(s) failed the integrity check. The values may have been tampered with outside the application.</value>
   </data>
   <data name="DiscTypeLG" xml:space="preserve">
     <value>LG</value>
@@ -521,12 +524,30 @@
     <value>Please enter a valid series total (0-100).</value>
   </data>
   <data name="ExitAppMessage" xml:space="preserve">
-    <value>Should the app keep running in the background or exit?</value>
+    <value>Should the application keep running in the background or exit?</value>
   </data>
   <data name="ExitAppTitle" xml:space="preserve">
     <value>Exit {0}?</value>
   </data>
   <data name="RunInBackground" xml:space="preserve">
     <value>Background</value>
+  </data>
+  <data name="DeleteAllDescription" xml:space="preserve">
+    <value>All application data will be deleted</value>
+  </data>
+  <data name="DeleteSettingsFileDescription" xml:space="preserve">
+    <value>All settings are reset to defaults</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="OpenFolderDescription" xml:space="preserve">
+    <value>Contains all application data</value>
+  </data>
+  <data name="ShowSettingsDescription" xml:space="preserve">
+    <value>Read only, changes not possible</value>
+  </data>
+  <data name="LanguageDescription" xml:space="preserve">
+    <value>What is there to explain about this setting?</value>
   </data>
 </root>
