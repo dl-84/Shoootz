@@ -580,4 +580,13 @@
   <data name="SchemaUpdateDescription" xml:space="preserve">
     <value>Für diese Programmversion steht ein Datenbank-Update aus</value>
   </data>
+  <data name="BridgeAutoConnectDescription" xml:space="preserve">
+    <value>Startet die Weiterleitung beim Start der Anwendung im Hintergrund</value>
+  </data>
+  <data name="TcpPortDescription" xml:space="preserve">
+    <value>Port, über den sich Shoootz mit der Bridge verbindet</value>
+  </data>
+  <data name="UdpPortDescription" xml:space="preserve">
+    <value>Port, auf dem die Schüsse empfangen werden</value>
+  </data>
 </root>

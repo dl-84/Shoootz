@@ -580,4 +580,13 @@
   <data name="SchemaUpdateDescription" xml:space="preserve">
     <value>A database update is pending for this program version</value>
   </data>
+  <data name="BridgeAutoConnectDescription" xml:space="preserve">
+    <value>Starts forwarding in the background when the application starts</value>
+  </data>
+  <data name="TcpPortDescription" xml:space="preserve">
+    <value>Port Shoootz uses to connect to the bridge</value>
+  </data>
+  <data name="UdpPortDescription" xml:space="preserve">
+    <value>Port on which the shots are received</value>
+  </data>
 </root>

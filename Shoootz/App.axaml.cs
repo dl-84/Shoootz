@@ -21,6 +21,7 @@ using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.Services.Settings;
+using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Settings;
 using Shoootz.Models.Settings.Database;
 using Shoootz.Models.Settings.Incoming;

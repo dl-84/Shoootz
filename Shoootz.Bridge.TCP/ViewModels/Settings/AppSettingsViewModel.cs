@@ -14,13 +14,13 @@ using Shoootz.Common.ViewModels.Settings;
 
 namespace Shoootz.Bridge.TCP.ViewModels.Settings;
 
-internal partial class AppViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
+internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
 {
     private readonly SettingsModel _settings;
 
     private readonly ISettingsWriter<SettingsModel> _settingsWriter;
 
-    public AppViewModel(
+    public AppSettingsViewModel(
         IBridgeService bridgeService,
         ILanguageService languageService,
         ILocalizationService localizationService,

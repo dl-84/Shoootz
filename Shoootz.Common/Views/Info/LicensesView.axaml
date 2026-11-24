@@ -1,9 +1,8 @@
-﻿
-<UserControl x:Class="Shoootz.Views.Info.LicensesView"
+﻿<UserControl x:Class="Shoootz.Common.Views.Info.LicensesView"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
              xmlns:controls="using:Controls.LicenseTable"
-             xmlns:vm="using:Shoootz.ViewModels.Info"
+             xmlns:vm="using:Shoootz.Common.ViewModels.Info"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="vm:LicensesViewModel">
 

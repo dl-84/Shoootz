@@ -25,6 +25,7 @@ using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.Services.Settings;
+using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP;
 
@@ -99,7 +100,7 @@ public class App : Application
     private static void InitTransient(ServiceCollection services)
     {
         services.AddTransient<AboutViewModel>();
-        services.AddTransient<AppViewModel>();
+        services.AddTransient<AppSettingsViewModel>();
         services.AddTransient<GeneralViewModel>();
         services.AddTransient<LicensesViewModel>();
     }

@@ -166,6 +166,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Starts forwarding in the background when the application starts.
+        /// </summary>
+        internal static string BridgeAutoConnectDescription {
+            get {
+                return ResourceManager.GetString("BridgeAutoConnectDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cancel.
         /// </summary>
         internal static string Cancel {
@@ -1633,6 +1642,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Port Shoootz uses to connect to the bridge.
+        /// </summary>
+        internal static string TcpPortDescription {
+            get {
+                return ResourceManager.GetString("TcpPortDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to TCP Port: Min 1, Max 65535.
         /// </summary>
         internal static string TcpPortRangeHint {
@@ -1692,6 +1710,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string UdpPort {
             get {
                 return ResourceManager.GetString("UdpPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Port on which the shots are received.
+        /// </summary>
+        internal static string UdpPortDescription {
+            get {
+                return ResourceManager.GetString("UdpPortDescription", resourceCulture);
             }
         }
         

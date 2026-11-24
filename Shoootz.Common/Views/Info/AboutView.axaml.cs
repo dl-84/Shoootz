@@ -7,7 +7,7 @@ using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 
-namespace Shoootz.Views.Info;
+namespace Shoootz.Common.Views.Info;
 
 /// <inheritdoc/>
 public partial class AboutView : UserControl
@@ -37,7 +37,7 @@ public partial class AboutView : UserControl
                 new ContentDialog
                 {
                     DialogContent = licenseText,
-                    DialogTitle = LocalizationService.Instance[Messages.MitLicense],
+                    DialogTitle = LocalizationService.Instance[nameof(Messages.MitLicense)],
                     Height = 650,
                     Width = 800,
                 }.ShowDialog(window)

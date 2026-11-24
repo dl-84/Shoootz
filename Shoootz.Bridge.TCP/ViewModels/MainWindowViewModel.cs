@@ -12,6 +12,7 @@ using Shoootz.Common.Models.Language.Error;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Settings;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP.ViewModels;
 
@@ -76,7 +77,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
         return pageType switch
         {
             NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
-            NavigationPageType.App => _serviceProvider.GetRequiredService<AppViewModel>(),
+            NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
             NavigationPageType.General => _serviceProvider.GetRequiredService<GeneralViewModel>(),
             NavigationPageType.Licenses => _serviceProvider.GetRequiredService<LicensesViewModel>(),
             _ => null,

@@ -3,9 +3,9 @@ using Avalonia.Controls;
 namespace Shoootz.Bridge.TCP.Views.Settings;
 
 /// <inheritdoc/>
-public partial class AppView : UserControl
+public partial class AppSettingsView : UserControl
 {
-    public AppView()
+    public AppSettingsView()
     {
         InitializeComponent();
     }
