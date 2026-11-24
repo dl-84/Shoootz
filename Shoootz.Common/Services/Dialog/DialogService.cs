@@ -198,7 +198,7 @@ public static class DialogService
                 }.ShowDialog(dialogWindow)
         );
     }
-D
+
     public static async Task<bool?> ShowExitAppDialogAsync(Window window)
     {
         return await ShowAsync(

@@ -2,31 +2,27 @@ using System;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.LogicalTree;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.Views;
 using Shoootz.ViewModels;
 using Shoootz.Views.Types;
 
 namespace Shoootz.Views;
 
 /// <inheritdoc/>
-public partial class MainWindow : Window
+public partial class MainWindow : MainWindowBase
 {
     public MainWindow()
     {
         InitializeComponent();
 
         DataContextChanged += OnDataContextChanged;
-        Closing += OnClosing;
     }
-
-    public bool AllowClose { get; set; }
 
     protected override void OnOpened(EventArgs e)
     {
@@ -41,21 +37,6 @@ public partial class MainWindow : Window
         _ = mainWindowViewModel.CheckPendingMigrationsAsync();
     }
 
-    private async Task HandleExitRequestAsync()
-    {
-        bool? runInBackground = await DialogService.ShowExitAppDialogAsync(this);
-
-        if (runInBackground is true)
-        {
-            Hide();
-        }
-        else if (runInBackground is false)
-        {
-            AllowClose = true;
-            (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
-        }
-    }
-
     private async Task HandleNavigationRequestAsync(MainWindowViewModel mainWindowViewModel, NavigationPageType page)
     {
         if (
@@ -68,17 +49,6 @@ public partial class MainWindow : Window
         }
 
         mainWindowViewModel.NavigateTo(page);
-    }
-
-    private void OnClosing(object? sender, WindowClosingEventArgs e)
-    {
-        if (AllowClose)
-        {
-            return;
-        }
-
-        e.Cancel = true;
-        _ = HandleExitRequestAsync();
     }
 
     private void OnDataContextChanged(object? sender, EventArgs e)
