@@ -126,7 +126,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     public DangerZoneCardViewModel<SettingsModel> DangerZone { get; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(InitializeDbLabel))]
     [NotifyPropertyChangedFor(nameof(IsDbNotInitialized))]
     [NotifyPropertyChangedFor(nameof(IsDbUpdateAvailable))]
     [NotifyPropertyChangedFor(nameof(IsDbUpToDate))]
@@ -141,14 +140,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public string HostErrorHint =>
         IsHostValid ? string.Empty : LocalizationService.Instance[nameof(Messages.HostInvalidHint)];
-
-    public string InitializeDbLabel =>
-        DbStatusType switch
-        {
-            DbStatusType.UpdateAvailable => LocalizationService.Instance[Messages.UpdateDb],
-            DbStatusType.UpToDate => LocalizationService.Instance[Messages.DbUpToDate],
-            _ => LocalizationService.Instance[Messages.DbNotInitialized],
-        };
 
     public bool IsConnectReceiverEnabled => IsPortValid && !IsSaveEnabled;
 

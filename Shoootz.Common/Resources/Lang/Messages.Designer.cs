@@ -130,6 +130,24 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Connects the receiver when the application starts.
+        /// </summary>
+        internal static string AutoConnectDescription {
+            get {
+                return ResourceManager.GetString("AutoConnectDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Connect automatically.
+        /// </summary>
+        internal static string AutoConnectTitle {
+            get {
+                return ResourceManager.GetString("AutoConnectTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Birth year.
         /// </summary>
         internal static string Birthyear {
@@ -337,6 +355,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Details on how to reach the database.
+        /// </summary>
+        internal static string ConnectionStringDescription {
+            get {
+                return ResourceManager.GetString("ConnectionStringDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Connection successful.
         /// </summary>
         internal static string ConnectionSuccessful {
@@ -396,15 +423,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DbInitializing {
             get {
                 return ResourceManager.GetString("DbInitializing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not initialized.
-        /// </summary>
-        internal static string DbNotInitialized {
-            get {
-                return ResourceManager.GetString("DbNotInitialized", resourceCulture);
             }
         }
         
@@ -805,6 +823,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to IP address of the host. TCP connections only..
+        /// </summary>
+        internal static string HostDescription {
+            get {
+                return ResourceManager.GetString("HostDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Host: Invalid IPv4 address.
         /// </summary>
         internal static string HostInvalidHint {
@@ -859,7 +886,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to What is there to explain about this setting?.
+        ///   Looks up a localized string similar to Select your language.
         /// </summary>
         internal static string LanguageDescription {
             get {
@@ -1030,6 +1057,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Network port on which shots are received.
+        /// </summary>
+        internal static string PortDescription {
+            get {
+                return ResourceManager.GetString("PortDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Port: Min 1, Max 65535.
         /// </summary>
         internal static string PortRangeHint {
@@ -1044,6 +1080,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Provider {
             get {
                 return ResourceManager.GetString("Provider", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database system in which the results are stored.
+        /// </summary>
+        internal static string ProviderDescription {
+            get {
+                return ResourceManager.GetString("ProviderDescription", resourceCulture);
             }
         }
         
@@ -1107,6 +1152,42 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Save {
             get {
                 return ResourceManager.GetString("Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schema.
+        /// </summary>
+        internal static string Schema {
+            get {
+                return ResourceManager.GetString("Schema", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table structure matching the program version.
+        /// </summary>
+        internal static string SchemaDescription {
+            get {
+                return ResourceManager.GetString("SchemaDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database must be set up before first use.
+        /// </summary>
+        internal static string SchemaInitializeDescription {
+            get {
+                return ResourceManager.GetString("SchemaInitializeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A database update is pending for this program version.
+        /// </summary>
+        internal static string SchemaUpdateDescription {
+            get {
+                return ResourceManager.GetString("SchemaUpdateDescription", resourceCulture);
             }
         }
         
@@ -1570,6 +1651,24 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Transmission.
+        /// </summary>
+        internal static string Transmission {
+            get {
+                return ResourceManager.GetString("Transmission", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How shots reach the application.
+        /// </summary>
+        internal static string TransmissionDescription {
+            get {
+                return ResourceManager.GetString("TransmissionDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to UDP.
         /// </summary>
         internal static string Udp {
@@ -1620,15 +1719,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string UnsavedChangesTitle {
             get {
                 return ResourceManager.GetString("UnsavedChangesTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Update pending.
-        /// </summary>
-        internal static string UpdateDb {
-            get {
-                return ResourceManager.GetString("UpdateDb", resourceCulture);
             }
         }
         

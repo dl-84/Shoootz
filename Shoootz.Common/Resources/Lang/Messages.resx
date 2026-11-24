@@ -297,9 +297,6 @@
   <data name="DbInitializing" xml:space="preserve">
     <value>Initializing database…</value>
   </data>
-  <data name="DbNotInitialized" xml:space="preserve">
-    <value>Not initialized</value>
-  </data>
   <data name="DbNotInitializedDialogMessage" xml:space="preserve">
     <value>The database has not been set up yet.</value>
   </data>
@@ -323,9 +320,6 @@
   </data>
   <data name="InitializeDb" xml:space="preserve">
     <value>Initialize</value>
-  </data>
-  <data name="UpdateDb" xml:space="preserve">
-    <value>Update pending</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Provider</value>
@@ -548,6 +542,42 @@
     <value>Read only, changes not possible</value>
   </data>
   <data name="LanguageDescription" xml:space="preserve">
-    <value>What is there to explain about this setting?</value>
+    <value>Select your language</value>
+  </data>
+  <data name="AutoConnectDescription" xml:space="preserve">
+    <value>Connects the receiver when the application starts</value>
+  </data>
+  <data name="AutoConnectTitle" xml:space="preserve">
+    <value>Connect automatically</value>
+  </data>
+  <data name="ConnectionStringDescription" xml:space="preserve">
+    <value>Details on how to reach the database</value>
+  </data>
+  <data name="HostDescription" xml:space="preserve">
+    <value>IP address of the host. TCP connections only.</value>
+  </data>
+  <data name="PortDescription" xml:space="preserve">
+    <value>Network port on which shots are received</value>
+  </data>
+  <data name="ProviderDescription" xml:space="preserve">
+    <value>Database system in which the results are stored</value>
+  </data>
+  <data name="Schema" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="SchemaDescription" xml:space="preserve">
+    <value>Table structure matching the program version</value>
+  </data>
+  <data name="Transmission" xml:space="preserve">
+    <value>Transmission</value>
+  </data>
+  <data name="TransmissionDescription" xml:space="preserve">
+    <value>How shots reach the application</value>
+  </data>
+  <data name="SchemaInitializeDescription" xml:space="preserve">
+    <value>The database must be set up before first use</value>
+  </data>
+  <data name="SchemaUpdateDescription" xml:space="preserve">
+    <value>A database update is pending for this program version</value>
   </data>
 </root>

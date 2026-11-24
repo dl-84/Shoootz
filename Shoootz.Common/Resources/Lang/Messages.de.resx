@@ -297,9 +297,6 @@
   <data name="DbInitializing" xml:space="preserve">
     <value>Datenbank wird initialisiert…</value>
   </data>
-  <data name="DbNotInitialized" xml:space="preserve">
-    <value>Nicht initialisiert</value>
-  </data>
   <data name="DbNotInitializedDialogMessage" xml:space="preserve">
     <value>Die Datenbank wurde noch nicht eingerichtet.</value>
   </data>
@@ -323,9 +320,6 @@
   </data>
   <data name="InitializeDb" xml:space="preserve">
     <value>Initialisieren</value>
-  </data>
-  <data name="UpdateDb" xml:space="preserve">
-    <value>Update ausstehend</value>
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Provider</value>
@@ -548,6 +542,42 @@
     <value>Nur lesen, Änderungen nicht möglich</value>
   </data>
   <data name="LanguageDescription" xml:space="preserve">
-    <value>Was soll man zu dieser Einstellung erklären?</value>
+    <value>Wählen Sie Ihre Sprache aus</value>
+  </data>
+  <data name="AutoConnectDescription" xml:space="preserve">
+    <value>Verbindet den Empfänger beim Start der Anwendung</value>
+  </data>
+  <data name="AutoConnectTitle" xml:space="preserve">
+    <value>Automatisch verbinden</value>
+  </data>
+  <data name="ConnectionStringDescription" xml:space="preserve">
+    <value>Angaben, wie die Datenbank erreicht wird</value>
+  </data>
+  <data name="HostDescription" xml:space="preserve">
+    <value>IP-Adresse des Hosts. Nur bei TCP-Verbindungen.</value>
+  </data>
+  <data name="PortDescription" xml:space="preserve">
+    <value>Netzwerk-Port, über den die Schüsse empfangen werden</value>
+  </data>
+  <data name="ProviderDescription" xml:space="preserve">
+    <value>Datenbanksystem, in dem die Ergebnisse gespeichert werden</value>
+  </data>
+  <data name="Schema" xml:space="preserve">
+    <value>Schema</value>
+  </data>
+  <data name="SchemaDescription" xml:space="preserve">
+    <value>Tabellenstruktur passend zur Programmversion</value>
+  </data>
+  <data name="Transmission" xml:space="preserve">
+    <value>Übertragung</value>
+  </data>
+  <data name="TransmissionDescription" xml:space="preserve">
+    <value>Wie die Schüsse zur Anwendung gelangen</value>
+  </data>
+  <data name="SchemaInitializeDescription" xml:space="preserve">
+    <value>Die Datenbank muss vor der ersten Nutzung eingerichtet werden</value>
+  </data>
+  <data name="SchemaUpdateDescription" xml:space="preserve">
+    <value>Für diese Programmversion steht ein Datenbank-Update aus</value>
   </data>
 </root>

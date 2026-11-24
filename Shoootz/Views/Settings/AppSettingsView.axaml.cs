@@ -4,6 +4,7 @@ using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
 using Controls.WaitingDialog;
@@ -91,7 +92,7 @@ public partial class AppSettingsView : UserControl
         _ = _waitingDialog.ShowDialog(window);
     }
 
-    private void OnDbStatusBadgePressed(object? sender, PointerPressedEventArgs e)
+    private void OnDbStatusButtonClicked(object? sender, RoutedEventArgs e)
     {
         if (DataContext is AppSettingsViewModel { IsDbUpToDate: false } viewModel)
         {
