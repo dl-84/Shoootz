@@ -6,13 +6,9 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Controls.ContentDialog;
 using Shoootz.Bridge.TCP.ViewModels;
 using Shoootz.Bridge.TCP.Views.Types;
-using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
-using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels;
 
 namespace Shoootz.Bridge.TCP.Views;
@@ -29,34 +25,6 @@ public partial class MainWindow : Window
     }
 
     public bool AllowClose { get; set; }
-
-    private static TextBlock BuildUnsavedChangesContent()
-    {
-        return new TextBlock
-        {
-            Text = LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)],
-            TextWrapping = TextWrapping.NoWrap,
-        };
-    }
-
-    private async Task<bool> ConfirmLeaveUnsavedChangesAsync()
-    {
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = BuildUnsavedChangesContent(),
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
-                    IsDanger = true,
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[nameof(Messages.Leave)],
-                }.ShowDialog<bool?>(window)
-        );
-
-        return result is true;
-    }
 
     private async Task HandleExitRequestAsync()
     {
@@ -77,7 +45,7 @@ public partial class MainWindow : Window
     {
         if (
             mainWindowViewModel.CurrentPage is IHasUnsavedChanges { IsSaveEnabled: true }
-            && !await ConfirmLeaveUnsavedChangesAsync()
+            && !await DialogService.ShowUnsavedChangesDialogAsync(this)
         )
         {
             SyncSelectedNavItem(mainWindowViewModel.CurrentNavigationPageType);

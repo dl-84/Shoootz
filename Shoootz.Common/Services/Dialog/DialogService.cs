@@ -198,11 +198,7 @@ public static class DialogService
                 }.ShowDialog(dialogWindow)
         );
     }
-
-    /// <summary>
-    /// Asks whether the app should keep running in the background or exit.
-    /// </summary>
-    /// <returns><c>true</c> to run in background, <c>false</c> to exit, <c>null</c> when cancelled.</returns>
+D
     public static async Task<bool?> ShowExitAppDialogAsync(Window window)
     {
         return await ShowAsync(
@@ -226,5 +222,28 @@ public static class DialogService
                     SubmitText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
                 }.ShowDialog<bool?>(dialogWindow)
         );
+    }
+
+    public static async Task<bool> ShowUnsavedChangesDialogAsync(Window window)
+    {
+        bool? result = await ShowAsync(
+            window,
+            dialogWindow =>
+                new ContentDialog
+                {
+                    DialogContent = new TextBlock
+                    {
+                        Text = LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)],
+                        TextWrapping = TextWrapping.NoWrap,
+                    },
+                    DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
+                    IsDanger = true,
+                    SizeToContent = SizeToContent.WidthAndHeight,
+                    SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
+                    SubmitText = LocalizationService.Instance[nameof(Messages.Leave)],
+                }.ShowDialog<bool?>(dialogWindow)
+        );
+
+        return result is true;
     }
 }

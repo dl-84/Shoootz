@@ -6,8 +6,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.LogicalTree;
-using Avalonia.Media;
-using Controls.ContentDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -43,34 +41,6 @@ public partial class MainWindow : Window
         _ = mainWindowViewModel.CheckPendingMigrationsAsync();
     }
 
-    private static TextBlock BuildUnsavedChangesContent()
-    {
-        return new TextBlock
-        {
-            Text = LocalizationService.Instance[Messages.UnsavedChangesMessage],
-            TextWrapping = Avalonia.Media.TextWrapping.NoWrap,
-        };
-    }
-
-    private async Task<bool> ConfirmLeaveUnsavedChangesAsync()
-    {
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = BuildUnsavedChangesContent(),
-                    DialogTitle = LocalizationService.Instance[Messages.UnsavedChangesTitle],
-                    IsDanger = true,
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[Messages.Leave],
-                }.ShowDialog<bool?>(window)
-        );
-
-        return result is true;
-    }
-
     private async Task HandleExitRequestAsync()
     {
         bool? runInBackground = await DialogService.ShowExitAppDialogAsync(this);
@@ -90,7 +60,7 @@ public partial class MainWindow : Window
     {
         if (
             mainWindowViewModel.CurrentPage is IHasUnsavedChanges { IsSaveEnabled: true }
-            && !await ConfirmLeaveUnsavedChangesAsync()
+            && !await DialogService.ShowUnsavedChangesDialogAsync(this)
         )
         {
             SyncSelectedNavItem(mainWindowViewModel.CurrentNavigationPageType);
