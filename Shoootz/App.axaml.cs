@@ -1,17 +1,13 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
-using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Controls.LicenseTable.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Shoootz.Common;
 using Shoootz.Common.Models.Language.Error;
-using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
@@ -37,15 +33,11 @@ using Shoootz.Views;
 
 namespace Shoootz;
 
-public class App : Application
+public class App : AppBase
 {
     private readonly List<SettingsError> _errors = [];
 
     private IConfigurationRoot _configurationRoot = new ConfigurationRoot(new List<IConfigurationProvider>());
-
-    private IClassicDesktopStyleApplicationLifetime? _desktop;
-
-    private MainWindow? _mainWindow;
 
     private string _rawSettings = string.Empty;
 
@@ -77,20 +69,7 @@ public class App : Application
             }
         }
 
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-        {
-            _desktop = desktop;
-            _mainWindow = new MainWindow { DataContext = mainWindowViewModel };
-            desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            desktop.MainWindow = _mainWindow;
-
-            if (startMinimized)
-            {
-                _mainWindow.Opened += OnMainWindowOpenedWhileStartingMinimized;
-            }
-        }
-
-        InitTrayMenu();
+        InitMainWindow(new MainWindow { DataContext = mainWindowViewModel }, startMinimized);
 
         base.OnFrameworkInitializationCompleted();
     }
@@ -191,73 +170,5 @@ public class App : Application
         InitContext(serviceCollection);
 
         return serviceCollection.BuildServiceProvider();
-    }
-
-    private void InitTrayMenu()
-    {
-        TrayIcon? trayIcon = TrayIcon.GetIcons(this)?[0];
-
-        if (trayIcon is null)
-        {
-            return;
-        }
-
-        IList<NativeMenuItemBase>? items = trayIcon.Menu?.Items;
-
-        if (items is not [NativeMenuItem headerMenuItem, _, NativeMenuItem showMenuItem, NativeMenuItem exitMenuItem])
-        {
-            return;
-        }
-
-        string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "n/a";
-        string appName = _mainWindow?.Title ?? Assembly.GetExecutingAssembly().GetName().Name ?? "n/a";
-
-        headerMenuItem.Header = $"{appName} - {version}";
-        showMenuItem.Header = LocalizationService.Instance[nameof(Messages.Show)];
-        exitMenuItem.Header = LocalizationService.Instance[nameof(Messages.Exit)];
-    }
-
-    private void OnMainWindowOpenedWhileStartingMinimized(object? sender, EventArgs e)
-    {
-        if (_mainWindow is null)
-        {
-            return;
-        }
-
-        _mainWindow.Opened -= OnMainWindowOpenedWhileStartingMinimized;
-        _mainWindow.Hide();
-    }
-
-    private void OnTrayExitClicked(object? sender, EventArgs e)
-    {
-        if (_mainWindow is not null)
-        {
-            _mainWindow.AllowClose = true;
-            _mainWindow.Close();
-        }
-
-        _desktop?.Shutdown();
-    }
-
-    private void OnTrayIconClicked(object? sender, EventArgs e)
-    {
-        ShowMainWindow();
-    }
-
-    private void OnTrayShowClicked(object? sender, EventArgs e)
-    {
-        ShowMainWindow();
-    }
-
-    private void ShowMainWindow()
-    {
-        if (_mainWindow is null)
-        {
-            return;
-        }
-
-        _mainWindow.Show();
-        _mainWindow.WindowState = WindowState.Normal;
-        _mainWindow.Activate();
     }
 }
