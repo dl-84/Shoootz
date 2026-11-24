@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using System.Reflection;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Result;
@@ -12,11 +11,7 @@ using Shoootz.Common.Services.Settings;
 namespace Shoootz.Common.ViewModels.Error;
 
 /// <inheritdoc/>
-public partial class SettingsErrorViewModel<TSettings>(
-    ISettingsWriter<TSettings> settingsWriter,
-    Assembly assembly,
-    string schemaResourceName
-) : ViewModelBase
+public partial class SettingsErrorViewModel<TSettings>(ISettingsWriter<TSettings> settingsWriter) : ViewModelBase
 {
     [ObservableProperty]
     public partial string EditorContent { get; set; } = string.Empty;
@@ -65,11 +60,7 @@ public partial class SettingsErrorViewModel<TSettings>(
     [RelayCommand]
     private void Validate()
     {
-        Result<string, List<SettingsError>> validationResult = SettingsValidation.Run(
-            EditorContent,
-            assembly,
-            schemaResourceName
-        );
+        Result<string, List<SettingsError>> validationResult = SettingsValidation.Run(EditorContent);
 
         validationResult.Match(
             _ =>

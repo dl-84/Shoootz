@@ -13,13 +13,13 @@ namespace Shoootz.Common.Services.Settings;
 
 public static class SettingsValidation
 {
-    public static Result<string, List<SettingsError>> Run(string content, Assembly assembly, string schemaResourceName)
+    public static Result<string, List<SettingsError>> Run(string content)
     {
         try
         {
             using (JsonDocument jsonDocument = JsonDocument.Parse(content))
             {
-                ICollection<ValidationError> errors = LoadSchema(assembly, schemaResourceName).Validate(content);
+                ICollection<ValidationError> errors = LoadSchema().Validate(content);
 
                 if (errors.Count > 0)
                 {
@@ -61,9 +61,12 @@ public static class SettingsValidation
         return result;
     }
 
-    private static JsonSchema LoadSchema(Assembly assembly, string schemaResourceName)
+    private static JsonSchema LoadSchema()
     {
-        using (StreamReader reader = new StreamReader(assembly.GetManifestResourceStream(schemaResourceName)!))
+        Assembly assembly = Assembly.GetEntryAssembly()!;
+        string schemaName = $"{assembly.GetName().Name}.Resources.JsonSchemas.Settings.schema.json";
+
+        using (StreamReader reader = new StreamReader(assembly.GetManifestResourceStream(schemaName)!))
         {
             return JsonSchema.FromJsonAsync(reader.ReadToEnd()).ConfigureAwait(false).GetAwaiter().GetResult();
         }

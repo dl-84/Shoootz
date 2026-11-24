@@ -204,11 +204,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {
-        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(
-            _settingsWriter,
-            typeof(MainWindowViewModel).Assembly,
-            "Shoootz.Resources.JsonSchemas.Settings.schema.json"
-        )
+        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsWriter)
         {
             EditorContent = settings,
             ErrorMessages = settingsErrors.Select(settingsError => settingsError.Message).ToList(),

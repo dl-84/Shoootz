@@ -1,15 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
-using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Result;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Bridge.TCP.Services.Bridge;
 using Shoootz.Bridge.TCP.ViewModels;
@@ -19,7 +16,6 @@ using Shoootz.Bridge.TCP.ViewModels.Settings;
 using Shoootz.Bridge.TCP.Views;
 using Shoootz.Common.Models.Language.Error;
 using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.App;
 using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
@@ -117,45 +113,11 @@ public class App : Application
         ServiceCollection serviceCollection = new ServiceCollection();
         serviceCollection.AddOptions();
 
-        InitSettings(serviceCollection);
+        _configurationRoot = SettingsLoader.Load<SettingsModel>(serviceCollection, _errors, out _rawSettings);
         InitSingletons(serviceCollection);
         InitTransient(serviceCollection);
 
         return serviceCollection.BuildServiceProvider();
-    }
-
-    private void InitSettings(ServiceCollection serviceCollection)
-    {
-        if (!File.Exists(AppPath.SettingsFile))
-        {
-            new SettingsWriter<SettingsModel>().Save(new SettingsModel());
-        }
-
-        SettingsReader.Read.Match(value => _rawSettings = value, error => _errors.Add(error.Value));
-
-        if (_errors.Count > 0)
-        {
-            return;
-        }
-
-        Result<string, List<SettingsError>> validationResult = SettingsValidation.Run(
-            _rawSettings,
-            typeof(App).Assembly,
-            "Shoootz.Bridge.TCP.Resources.JsonSchemas.Settings.schema.json"
-        );
-
-        validationResult.Match(
-            value =>
-            {
-                _configurationRoot = new ConfigurationBuilder()
-                    .AddJsonStream(new MemoryStream(Encoding.UTF8.GetBytes(value)))
-                    .Build();
-
-                serviceCollection.AddSingleton<IConfigurationRoot>(_configurationRoot);
-                serviceCollection.Configure<SettingsModel>(_configurationRoot);
-            },
-            error => _errors.AddRange(error.Value)
-        );
     }
 
     private void InitTrayMenu()
