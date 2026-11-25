@@ -24,7 +24,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
     {
         _storeService = storeService;
 
-        _ = LoadShotsAsync();
+        _ = ExecuteRefreshAsync();
     }
 
     public event Action<string>? DeleteShotsFailed;
@@ -82,6 +82,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
     public async Task ExecuteRefreshAsync()
     {
         await LoadShotsAsync();
+        await VerifyShotIntegrityAsync();
     }
 
     public async Task ExecuteSaveManualShotsAsync(List<ShotModel> shots)
@@ -156,13 +157,6 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             },
             error => LoadShotsFailed?.Invoke(error.Value.Message)
         );
-
-        List<ShotIntegrityError> issues = await _storeService.VerifyShotIntegrityAsync();
-
-        if (issues.Count > 0)
-        {
-            IntegrityIssuesFound?.Invoke(issues);
-        }
     }
 
     private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -171,6 +165,16 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         {
             OnPropertyChanged(nameof(IsAnyShotSelected));
             OnPropertyChanged(nameof(IsExactlyOneShotSelected));
+        }
+    }
+
+    private async Task VerifyShotIntegrityAsync()
+    {
+        List<ShotIntegrityError> issues = await _storeService.VerifyShotIntegrityAsync();
+
+        if (issues.Count > 0)
+        {
+            IntegrityIssuesFound?.Invoke(issues);
         }
     }
 }
