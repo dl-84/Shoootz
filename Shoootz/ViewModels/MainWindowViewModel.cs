@@ -5,13 +5,12 @@ using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using Result;
-using Shoootz.Common.Models.Language.Error;
+using SettingsStore;
+using SettingsStore.Types;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.Services.Settings;
 using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Database;
@@ -36,9 +35,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
 
     private readonly IServiceProvider _serviceProvider;
 
-    private readonly SettingsModel _settings;
-
-    private readonly ISettingsWriter<SettingsModel> _settingsWriter;
+    private readonly ISettingsStore<SettingsModel> _settingsStore;
 
     private readonly IStoreService _storeService;
 
@@ -49,9 +46,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
     public MainWindowViewModel(
         IConnectionTester connectionTester,
         ILocalizationService localizationService,
-        IOptionsMonitor<SettingsModel> settings,
         IServiceProvider serviceProvider,
-        ISettingsWriter<SettingsModel> settingsWriter,
+        ISettingsStore<SettingsModel> settingsStore,
         IStoreService storeService,
         [FromKeyedServices(ReceiverType.Tcp)] IReceiverService tcpListenerService,
         [FromKeyedServices(ReceiverType.Udp)] IReceiverService udpListenerService
@@ -59,13 +55,12 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
     {
         _connectionTester = connectionTester;
         _localizationService = localizationService;
-        _settings = settings.CurrentValue;
         _serviceProvider = serviceProvider;
 
-        UpdateConnectionDetails(_settings);
+        UpdateConnectionDetails(settingsStore.Current);
 
-        _settingsWriter = settingsWriter;
-        _settingsWriter.SettingsSaved += settingsModel =>
+        _settingsStore = settingsStore;
+        _settingsStore.Saved += settingsModel =>
         {
             UpdateConnectionDetails(settingsModel);
             _ = CheckDbConnectionAsync();
@@ -166,8 +161,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
     public async Task CheckDbConnectionAsync()
     {
         Result<bool, DbConnectionError> result = await _connectionTester.Run(
-            _settings.DatabaseConnection.Provider,
-            _settings.DatabaseConnection.ConnectionString
+            _settingsStore.Current.DatabaseConnection.Provider,
+            _settingsStore.Current.DatabaseConnection.ConnectionString
         );
 
         result.Match(_ => { }, _ => _storeService.Disconnect());
@@ -204,7 +199,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {
-        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsWriter)
+        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsStore)
         {
             EditorContent = settings,
             ErrorMessages = settingsErrors.Select(settingsError => settingsError.Message).ToList(),

@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.Extensions.Options;
+using SettingsStore;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Common.Extensions;
 
@@ -18,10 +18,10 @@ internal partial class BridgeService : ObservableObject, IBridgeService
 
     private CancellationTokenSource? _cancellationTokenSource;
 
-    public BridgeService(IOptionsMonitor<SettingsModel> settings)
+    public BridgeService(ISettingsStore<SettingsModel> settings)
     {
-        TcpPort = settings.CurrentValue.TcpPort.ToString();
-        UdpPort = settings.CurrentValue.UdpPort.ToString();
+        TcpPort = settings.Current.TcpPort.ToString();
+        UdpPort = settings.Current.UdpPort.ToString();
     }
 
     [ObservableProperty]

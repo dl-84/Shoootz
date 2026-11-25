@@ -2,13 +2,12 @@ using System;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.Extensions.Options;
+using SettingsStore;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Bridge.TCP.Services.Bridge;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.Services.Settings;
 using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Settings;
 
@@ -16,33 +15,24 @@ namespace Shoootz.Bridge.TCP.ViewModels.Settings;
 
 internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
 {
-    private readonly SettingsModel _settings;
-
-    private readonly ISettingsWriter<SettingsModel> _settingsWriter;
+    private readonly ISettingsStore<SettingsModel> _settingsStore;
 
     public AppSettingsViewModel(
         IBridgeService bridgeService,
         ILanguageService languageService,
         ILocalizationService localizationService,
-        IOptionsMonitor<SettingsModel> settings,
-        ISettingsWriter<SettingsModel> settingsWriter
+        ISettingsStore<SettingsModel> settingsStore
     )
     {
-        _settings = settings.CurrentValue;
-        _settingsWriter = settingsWriter;
+        _settingsStore = settingsStore;
 
         Bridge = bridgeService;
         Bridge.PropertyChanged += OnBridgePropertyChanged;
 
-        AutoConnect = _settings.AutoConnect;
+        AutoConnect = _settingsStore.Current.AutoConnect;
 
-        DangerZone = new DangerZoneCardViewModel<SettingsModel>(settingsWriter);
-        Language = new LanguageCardViewModel<SettingsModel>(
-            languageService,
-            localizationService,
-            settings,
-            settingsWriter
-        );
+        DangerZone = new DangerZoneCardViewModel<SettingsModel>(settingsStore);
+        Language = new LanguageCardViewModel<SettingsModel>(languageService, localizationService, settingsStore);
     }
 
     [ObservableProperty]
@@ -72,9 +62,9 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     private bool CanSave() =>
         Bridge is { IsTcpPortValid: true, IsUdpPortValid: true }
         && (
-            int.Parse(Bridge.TcpPort) != _settings.TcpPort
-            || int.Parse(Bridge.UdpPort) != _settings.UdpPort
-            || AutoConnect != _settings.AutoConnect
+            int.Parse(Bridge.TcpPort) != _settingsStore.Current.TcpPort
+            || int.Parse(Bridge.UdpPort) != _settingsStore.Current.UdpPort
+            || AutoConnect != _settingsStore.Current.AutoConnect
         );
 
     private void NotifySaveStateChanged()
@@ -97,10 +87,10 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand(CanExecute = nameof(CanSave))]
     private void Save()
     {
-        _settings.AutoConnect = AutoConnect;
-        _settings.TcpPort = int.Parse(Bridge.TcpPort);
-        _settings.UdpPort = int.Parse(Bridge.UdpPort);
-        _settingsWriter.Save(_settings);
+        _settingsStore.Current.AutoConnect = AutoConnect;
+        _settingsStore.Current.TcpPort = int.Parse(Bridge.TcpPort);
+        _settingsStore.Current.UdpPort = int.Parse(Bridge.UdpPort);
+        _settingsStore.Save();
 
         NotifySaveStateChanged();
     }

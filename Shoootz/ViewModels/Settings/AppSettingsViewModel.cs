@@ -5,20 +5,19 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using Result;
 using Result.Types;
+using SettingsStore;
 using Shoootz.Common.Extensions;
 using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.App;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.Services.Settings;
 using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Settings;
 using Shoootz.Models.Database;
 using Shoootz.Models.Error;
 using Shoootz.Models.Settings;
+using Shoootz.Models.Settings.Database;
 using Shoootz.Models.Settings.Incoming;
 using Shoootz.Services.Data;
 using Shoootz.Services.Receiver;
@@ -35,9 +34,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     private readonly IDataProcessor _dataProcessor;
 
-    private readonly SettingsModel _settings;
-
-    private readonly ISettingsWriter<SettingsModel> _settingsWriter;
+    private readonly ISettingsStore<SettingsModel> _settingsStore;
 
     private readonly IStoreService _storeService;
 
@@ -50,8 +47,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         IDataProcessor dataProcessor,
         ILanguageService languageService,
         ILocalizationService localizationService,
-        IOptionsMonitor<SettingsModel> settings,
-        ISettingsWriter<SettingsModel> settingsWriter,
+        ISettingsStore<SettingsModel> settingsStore,
         IStoreService storeService,
         [FromKeyedServices(ReceiverType.Tcp)] IReceiverService tcpReceiverService,
         [FromKeyedServices(ReceiverType.Udp)] IReceiverService udpReceiverService
@@ -59,14 +55,13 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     {
         _connectionTester = connectionTester;
         _dataProcessor = dataProcessor;
-        _settings = settings.CurrentValue;
-        _settingsWriter = settingsWriter;
+        _settingsStore = settingsStore;
         _storeService = storeService;
         _tcpReceiverService = tcpReceiverService;
         _udpReceiverService = udpReceiverService;
 
         DangerZone = new DangerZoneCardViewModel<SettingsModel>(
-            settingsWriter,
+            settingsStore,
             additionalDeleteFolderCleanup: async () =>
             {
                 Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteDatabaseAsync();
@@ -79,20 +74,15 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
             }
         );
 
-        Language = new LanguageCardViewModel<SettingsModel>(
-            languageService,
-            localizationService,
-            settings,
-            settingsWriter
-        );
+        Language = new LanguageCardViewModel<SettingsModel>(languageService, localizationService, settingsStore);
 
-        AutoConnect = _settings.Receiver.AutoConnect;
-        Host = _settings.Receiver.Host ?? string.Empty;
+        AutoConnect = _settingsStore.Current.Receiver.AutoConnect;
+        Host = _settingsStore.Current.Receiver.Host ?? string.Empty;
         IsUdpListening = udpReceiverService.IsListening || tcpReceiverService.IsListening;
-        Port = _settings.Receiver.Port.ToString();
-        SelectedProvider = _settings.DatabaseConnection.Provider;
-        SelectedReceiverType = _settings.Receiver.Type;
-        ConnectionString = _settings.DatabaseConnection.ConnectionString;
+        Port = _settingsStore.Current.Receiver.Port.ToString();
+        SelectedProvider = _settingsStore.Current.DatabaseConnection.Provider;
+        SelectedReceiverType = _settingsStore.Current.Receiver.Type;
+        ConnectionString = _settingsStore.Current.DatabaseConnection.ConnectionString;
 
         _tcpReceiverService.IsListeningChanged += OnUdpListeningChanged;
         _udpReceiverService.IsListeningChanged += OnUdpListeningChanged;
@@ -215,12 +205,15 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         Port.IsValidPort()
         && IsHostValid
         && (
-            AutoConnect != _settings.Receiver.AutoConnect
-            || ConnectionString != _settings.DatabaseConnection.ConnectionString
-            || (SelectedReceiverType == ReceiverType.Tcp && Host != (_settings.Receiver.Host ?? string.Empty))
-            || Port != _settings.Receiver.Port.ToString()
-            || SelectedProvider != _settings.DatabaseConnection.Provider
-            || SelectedReceiverType != _settings.Receiver.Type
+            AutoConnect != _settingsStore.Current.Receiver.AutoConnect
+            || ConnectionString != _settingsStore.Current.DatabaseConnection.ConnectionString
+            || (
+                SelectedReceiverType == ReceiverType.Tcp
+                && Host != (_settingsStore.Current.Receiver.Host ?? string.Empty)
+            )
+            || Port != _settingsStore.Current.Receiver.Port.ToString()
+            || SelectedProvider != _settingsStore.Current.DatabaseConnection.Provider
+            || SelectedReceiverType != _settingsStore.Current.Receiver.Type
         );
 
     [RelayCommand]
@@ -332,7 +325,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
             ProviderType.PostgreSql =>
                 "Host=<Host IP-Address>;Port=5432;Database=Shoootz;Username=<Username>;Password=<Password>",
 #endif
-            _ => $"Data Source={AppPath.DbFile}",
+            _ => $"Data Source={DatabaseConnection.DefaultDbFile}",
         };
 
         NotifySaveStateChanged();
@@ -359,18 +352,18 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand(CanExecute = nameof(CanSave))]
     private void Save()
     {
-        _settings.DatabaseConnection.ConnectionString = ConnectionString;
-        _settings.DatabaseConnection.Provider = SelectedProvider;
-        _settings.Receiver.AutoConnect = AutoConnect;
+        _settingsStore.Current.DatabaseConnection.ConnectionString = ConnectionString;
+        _settingsStore.Current.DatabaseConnection.Provider = SelectedProvider;
+        _settingsStore.Current.Receiver.AutoConnect = AutoConnect;
 
         if (SelectedReceiverType == ReceiverType.Tcp)
         {
-            _settings.Receiver.Host = Host;
+            _settingsStore.Current.Receiver.Host = Host;
         }
 
-        _settings.Receiver.Port = int.Parse(Port);
-        _settings.Receiver.Type = SelectedReceiverType;
-        _settingsWriter.Save(_settings);
+        _settingsStore.Current.Receiver.Port = int.Parse(Port);
+        _settingsStore.Current.Receiver.Type = SelectedReceiverType;
+        _settingsStore.Save();
 
         NotifySaveStateChanged();
     }

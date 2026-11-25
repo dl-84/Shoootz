@@ -2,15 +2,15 @@ using System;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Options;
 using Result;
 using Result.Types;
+using SettingsStore;
 using Shoootz.Models.Error;
 using Shoootz.Models.Settings;
 
 namespace Shoootz.Services.Receiver;
 
-internal class TcpReceiverService(IOptionsMonitor<SettingsModel> settings) : ReceiverServiceBase
+internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : ReceiverServiceBase
 {
     private const int ConnectTimeoutMilliseconds = 3000;
 
@@ -26,8 +26,8 @@ internal class TcpReceiverService(IOptionsMonitor<SettingsModel> settings) : Rec
             using CancellationTokenSource timeoutCts = new(ConnectTimeoutMilliseconds);
 
             await client.ConnectAsync(
-                settings.CurrentValue.Receiver.Host ?? string.Empty,
-                settings.CurrentValue.Receiver.Port,
+                settings.Current.Receiver.Host ?? string.Empty,
+                settings.Current.Receiver.Port,
                 timeoutCts.Token
             );
 
@@ -57,7 +57,7 @@ internal class TcpReceiverService(IOptionsMonitor<SettingsModel> settings) : Rec
         try
         {
             using TcpClient client = new();
-            client.Connect(settings.CurrentValue.Receiver.Host ?? string.Empty, settings.CurrentValue.Receiver.Port);
+            client.Connect(settings.Current.Receiver.Host ?? string.Empty, settings.Current.Receiver.Port);
 
             return true;
         }

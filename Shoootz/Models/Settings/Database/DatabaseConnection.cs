@@ -1,13 +1,17 @@
+using System.IO;
 using System.Text.Json.Serialization;
-using Shoootz.Common.Services.App;
+using SettingsStore.Services;
 using Shoootz.Store.Types;
 
 namespace Shoootz.Models.Settings.Database;
 
 internal class DatabaseConnection
 {
-    public string ConnectionString { get; set; } = $"Data Source={AppPath.DbFile}";
+    public static string DefaultDbFile => Path.Combine(PathService.AppDataBase, PathService.AppName + ".db");
 
-    [JsonConverter(typeof(JsonStringEnumConverter))]
+    [JsonRequired]
+    public string ConnectionString { get; set; } = $"Data Source={DefaultDbFile}";
+
+    [JsonRequired]
     public ProviderType Provider { get; set; } = ProviderType.Sqlite;
 }

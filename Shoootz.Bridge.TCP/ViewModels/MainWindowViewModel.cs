@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
+using SettingsStore;
+using SettingsStore.Types;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Bridge.TCP.ViewModels.General;
 using Shoootz.Bridge.TCP.ViewModels.Info;
 using Shoootz.Bridge.TCP.ViewModels.Settings;
 using Shoootz.Bridge.TCP.Views.Types;
-using Shoootz.Common.Models.Language.Error;
 using Shoootz.Common.Services.Dialog;
-using Shoootz.Common.Services.Settings;
 using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Info;
 
@@ -20,12 +20,12 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
 {
     private readonly IServiceProvider _serviceProvider;
 
-    private readonly ISettingsWriter<SettingsModel> _settingsWriter;
+    private readonly ISettingsStore<SettingsModel> _settingsStore;
 
-    public MainWindowViewModel(IServiceProvider serviceProvider, ISettingsWriter<SettingsModel> settingsWriter)
+    public MainWindowViewModel(IServiceProvider serviceProvider, ISettingsStore<SettingsModel> settingsStore)
     {
         _serviceProvider = serviceProvider;
-        _settingsWriter = settingsWriter;
+        _settingsStore = settingsStore;
 
         CurrentPage = CreateView(NavigationPageType.General)!;
         CurrentNavigationPageType = NavigationPageType.General;
@@ -61,7 +61,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {
-        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsWriter)
+        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsStore)
         {
             EditorContent = settings,
             ErrorMessages = settingsErrors.Select(settingsError => settingsError.Message).ToList(),

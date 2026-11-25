@@ -6,9 +6,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using Result;
 using Result.Types;
+using SettingsStore;
 using Shoootz.Models.Club;
 using Shoootz.Models.Database;
 using Shoootz.Models.Error;
@@ -25,7 +25,7 @@ namespace Shoootz.Services.Store;
 
 internal class StoreService(
     IDbContextFactory<AppDbContext> contextFactory,
-    IOptionsMonitor<SettingsModel> settings,
+    ISettingsStore<SettingsModel> settings,
     IShotChecksumService shotChecksumService
 ) : IStoreService
 {
@@ -264,7 +264,7 @@ internal class StoreService(
 
     public async Task<DbStatusType> GetDbStatusAsync()
     {
-        DatabaseConnection databaseConnection = settings.CurrentValue.DatabaseConnection;
+        DatabaseConnection databaseConnection = settings.Current.DatabaseConnection;
 
         if (databaseConnection is { Provider: ProviderType.Sqlite })
         {

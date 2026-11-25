@@ -1,11 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.Extensions.Options;
+using SettingsStore;
 using Shoootz.Common.Models.Language;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.Services.Settings;
 
 namespace Shoootz.Common.ViewModels.Settings;
 
@@ -15,23 +14,19 @@ public partial class LanguageCardViewModel<TSettings> : ViewModelBase
 {
     private readonly ILocalizationService _localizationService;
 
-    private readonly ISettingsWriter<TSettings> _settingsWriter;
-
-    private TSettings _settings;
+    private readonly ISettingsStore<TSettings> _settingsStore;
 
     public LanguageCardViewModel(
         ILanguageService languageService,
         ILocalizationService localizationService,
-        IOptionsMonitor<TSettings> settings,
-        ISettingsWriter<TSettings> settingsWriter
+        ISettingsStore<TSettings> settingsStore
     )
     {
         _localizationService = localizationService;
-        _settings = settings.CurrentValue;
-        _settingsWriter = settingsWriter;
+        _settingsStore = settingsStore;
 
         LanguageOptions = languageService.GetAvailableLanguages();
-        SelectedLanguageOption = GetLanguage(_settings.CurrentLanguageCode);
+        SelectedLanguageOption = GetLanguage(_settingsStore.Current.CurrentLanguageCode);
     }
 
     public List<LanguageOptionModel> LanguageOptions { get; }
@@ -42,19 +37,19 @@ public partial class LanguageCardViewModel<TSettings> : ViewModelBase
     private LanguageOptionModel GetLanguage(string cultureCode)
     {
         return LanguageOptions.FirstOrDefault(languageOption =>
-                languageOption.CultureInfo.TwoLetterISOLanguageName == cultureCode
-            ) ?? LanguageOptions[0];
+            languageOption.CultureInfo.TwoLetterISOLanguageName == cultureCode
+        ) ?? LanguageOptions[0];
     }
 
     partial void OnSelectedLanguageOptionChanged(LanguageOptionModel? value)
     {
-        if (value is null || value.CultureInfo.TwoLetterISOLanguageName == _settings.CurrentLanguageCode)
+        if (value is null || value.CultureInfo.TwoLetterISOLanguageName == _settingsStore.Current.CurrentLanguageCode)
         {
             return;
         }
 
-        _settings.CurrentLanguageCode = value.CultureInfo.TwoLetterISOLanguageName;
-        _settingsWriter.Save(_settings);
+        _settingsStore.Current.CurrentLanguageCode = value.CultureInfo.TwoLetterISOLanguageName;
+        _settingsStore.Save();
         _localizationService.SetLanguage(value.CultureInfo.TwoLetterISOLanguageName);
     }
 }

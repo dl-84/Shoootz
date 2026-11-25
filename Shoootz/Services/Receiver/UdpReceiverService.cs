@@ -3,15 +3,15 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Options;
 using Result;
 using Result.Types;
+using SettingsStore;
 using Shoootz.Models.Error;
 using Shoootz.Models.Settings;
 
 namespace Shoootz.Services.Receiver;
 
-internal class UdpReceiverService(IOptionsMonitor<SettingsModel> settings) : ReceiverServiceBase
+internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : ReceiverServiceBase
 {
     private UdpClient? _client;
 
@@ -23,7 +23,7 @@ internal class UdpReceiverService(IOptionsMonitor<SettingsModel> settings) : Rec
         {
             UdpClient client = new();
             client.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-            client.Client.Bind(new IPEndPoint(IPAddress.Any, settings.CurrentValue.Receiver.Port));
+            client.Client.Bind(new IPEndPoint(IPAddress.Any, settings.Current.Receiver.Port));
             _client = client;
 
             CancellationToken cancellationToken = StartListening();
@@ -52,7 +52,7 @@ internal class UdpReceiverService(IOptionsMonitor<SettingsModel> settings) : Rec
     {
         try
         {
-            using UdpClient client = new(settings.CurrentValue.Receiver.Port);
+            using UdpClient client = new(settings.Current.Receiver.Port);
             return true;
         }
         catch (Exception exception)

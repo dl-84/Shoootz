@@ -2,8 +2,9 @@ using System;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
-using Shoootz.Common.Services.App;
-using Shoootz.Common.Services.Settings;
+using SettingsStore;
+using SettingsStore.Services;
+using SettingsStore.Types;
 
 namespace Shoootz.Common.ViewModels.Settings;
 
@@ -12,22 +13,22 @@ public partial class DangerZoneCardViewModel<TSettings> : DangerZoneCardViewMode
 {
     private readonly Func<Task<string?>>? _additionalDeleteFolderCleanup;
 
-    private readonly ISettingsWriter<TSettings> _settingsWriter;
+    private readonly ISettingsStore<TSettings> _settingsStore;
 
     public DangerZoneCardViewModel(
-        ISettingsWriter<TSettings> settingsWriter,
+        ISettingsStore<TSettings> settingsStore,
         Func<Task<string?>>? additionalDeleteFolderCleanup = null
     )
     {
         _additionalDeleteFolderCleanup = additionalDeleteFolderCleanup;
-        _settingsWriter = settingsWriter;
+        _settingsStore = settingsStore;
     }
 
     public override bool HasAdditionalDeleteFolderCleanup => _additionalDeleteFolderCleanup is not null;
 
     public override void ExecuteDeleteSettingsFile()
     {
-        _settingsWriter.DeleteSettingsFile();
+        _settingsStore.DeleteFile();
     }
 
     public override async Task ExecuteDeleteSettingsFolderAsync()
@@ -42,14 +43,14 @@ public partial class DangerZoneCardViewModel<TSettings> : DangerZoneCardViewMode
             return;
         }
 
-        _settingsWriter.DeleteSettingsFolder();
+        _settingsStore.DeleteFolder();
         RaiseDeleteAllCompleted(true, null);
     }
 
     [RelayCommand]
     private static void OpenSettingsFolder()
     {
-        Process.Start(new ProcessStartInfo { FileName = AppPath.AppDataBase, UseShellExecute = true });
+        Process.Start(new ProcessStartInfo { FileName = PathService.AppDataBase, UseShellExecute = true });
     }
 
     [RelayCommand]
@@ -67,9 +68,14 @@ public partial class DangerZoneCardViewModel<TSettings> : DangerZoneCardViewMode
     [RelayCommand]
     private void ShowSettingsContent()
     {
-        SettingsReader.Read.Match(
-            RaiseSettingsContentRequested,
-            error => RaiseReadSettingsFileFailed(error.Value.Message)
-        );
+        switch (_settingsStore.ReadRaw())
+        {
+            case string content:
+                RaiseSettingsContentRequested(content);
+                break;
+            case SettingsError error:
+                RaiseReadSettingsFileFailed(error.Message);
+                break;
+        }
     }
 }
