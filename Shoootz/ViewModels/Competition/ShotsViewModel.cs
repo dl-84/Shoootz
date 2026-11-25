@@ -20,6 +20,8 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 {
     private readonly IStoreService _storeService;
 
+    private bool _isSelectingAll;
+
     public ShotsViewModel(IStoreService storeService)
     {
         _storeService = storeService;
@@ -133,10 +135,16 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     partial void OnIsAllSelectedChanged(bool value)
     {
+        // Notify once after the loop instead of once per row, every notification scans all rows.
+        _isSelectingAll = true;
+
         foreach (ShotRowViewModel row in Shots)
         {
             row.IsSelected = value;
         }
+
+        _isSelectingAll = false;
+        NotifySelectionChanged();
     }
 
     private async Task LoadShotsAsync()
@@ -159,12 +167,17 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         );
     }
 
+    private void NotifySelectionChanged()
+    {
+        OnPropertyChanged(nameof(IsAnyShotSelected));
+        OnPropertyChanged(nameof(IsExactlyOneShotSelected));
+    }
+
     private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(ShotRowViewModel.IsSelected))
+        if (e.PropertyName == nameof(ShotRowViewModel.IsSelected) && !_isSelectingAll)
         {
-            OnPropertyChanged(nameof(IsAnyShotSelected));
-            OnPropertyChanged(nameof(IsExactlyOneShotSelected));
+            NotifySelectionChanged();
         }
     }
 
