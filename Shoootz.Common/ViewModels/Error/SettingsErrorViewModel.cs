@@ -4,14 +4,15 @@ using System.Diagnostics;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Result;
-using Shoootz.Common.Models.Language.Error;
-using Shoootz.Common.Services.Settings;
+using SettingsStore;
+using SettingsStore.Services;
+using SettingsStore.Types;
 
 namespace Shoootz.Common.ViewModels.Error;
 
 /// <inheritdoc/>
-public partial class SettingsErrorViewModel<TSettings>(ISettingsWriter<TSettings> settingsWriter) : ViewModelBase
+public partial class SettingsErrorViewModel<TSettings>(ISettingsStore<TSettings> settingsStore) : ViewModelBase
+    where TSettings : class, new()
 {
     [ObservableProperty]
     public partial string EditorContent { get; set; } = string.Empty;
@@ -53,24 +54,21 @@ public partial class SettingsErrorViewModel<TSettings>(ISettingsWriter<TSettings
     [RelayCommand]
     private void Save()
     {
-        settingsWriter.SaveRaw(EditorContent);
+        settingsStore.SaveRaw(EditorContent);
         IsSaved = true;
     }
 
     [RelayCommand]
     private void Validate()
     {
-        Result<string, List<SettingsError>> validationResult = SettingsValidation.Run(EditorContent);
-
-        validationResult.Match(
-            _ =>
-            {
+        switch (ValidationService.Run<TSettings>(EditorContent))
+        {
+            case TSettings:
                 IsValid = true;
-            },
-            error =>
-            {
-                ErrorMessages = error.Value.Select(settingsError => settingsError.Message).ToList();
-            }
-        );
+                break;
+            case List<SettingsError> errors:
+                ErrorMessages = errors.Select(settingsError => settingsError.Message).ToList();
+                break;
+        }
     }
 }
