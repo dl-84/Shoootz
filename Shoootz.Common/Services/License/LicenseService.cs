@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Text.Json;
+using Controls.Icons;
 using Controls.LicenseTable.Models;
 
 namespace Shoootz.Common.Services.License;
@@ -55,21 +56,33 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
 
     public List<PackageModel> GetThirdPartyPackages()
     {
+        // Lucide is no NuGet package, so the generated licenses.json does not contain it.
+        List<PackageModel> packages =
+        [
+            new(
+                "Lucide",
+                Icons.LucideVersion,
+                Icons.LicenseType,
+                null,
+                Icons.LicenseContent,
+                "Copyright (c) 2026 Lucide Icons and Contributors",
+                "https://lucide.dev"
+            ),
+        ];
+
         string? resourceName = assembly
             .GetManifestResourceNames()
             .FirstOrDefault(name => name.EndsWith(LicensesFileName));
 
-        if (resourceName is null)
+        if (resourceName is not null)
         {
-            return [];
+            using (Stream stream = assembly.GetManifestResourceStream(resourceName)!)
+            {
+                List<PackageModel>? generatedPackages = JsonSerializer.Deserialize<List<PackageModel>>(stream);
+                packages.AddRange(generatedPackages?.Where(package => !_excludedPackages.Contains(package.Name)) ?? []);
+            }
         }
 
-        using (Stream stream = assembly.GetManifestResourceStream(resourceName)!)
-        {
-            List<PackageModel>? packages = JsonSerializer.Deserialize<List<PackageModel>>(stream);
-
-            return packages?.Where(package => !_excludedPackages.Contains(package.Name)).OrderBy(p => p.Name).ToList()
-                ?? [];
-        }
+        return [.. packages.OrderBy(p => p.Name, StringComparer.Ordinal)];
     }
 }
