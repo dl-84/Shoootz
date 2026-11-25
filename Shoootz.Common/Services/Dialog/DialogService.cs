@@ -64,14 +64,11 @@ public static class DialogService
 
     public static async Task ShowAsync(Window window, Func<Window, Task> showDialog)
     {
-        await ShowAsync<object?>(
-            window,
-            async w =>
-            {
-                await showDialog(w);
-                return null;
-            }
-        );
+        await ShowAsync<object?>(window, async w =>
+        {
+            await showDialog(w);
+            return null;
+        });
     }
 
     public static async Task<TResult?> ShowAsync<TResult>(UserControl view, Func<Window, Task<TResult>> showDialog)
@@ -126,23 +123,21 @@ public static class DialogService
         bool isDanger = false
     )
     {
-        bool? result = await ShowAsync(
-            window,
-            dialogWindow =>
-                new ContentDialog
+        bool? result = await ShowAsync(window, dialogWindow =>
+            new ContentDialog
+            {
+                DialogContent = new TextBlock
                 {
-                    DialogContent = new TextBlock
-                    {
-                        MaxWidth = 360,
-                        Text = message,
-                        TextWrapping = TextWrapping.Wrap,
-                    },
-                    DialogTitle = title,
-                    IsDanger = isDanger,
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = submitIcon,
-                    SubmitText = submitText,
-                }.ShowDialog<bool?>(dialogWindow)
+                    MaxWidth = 360,
+                    Text = message,
+                    TextWrapping = TextWrapping.Wrap,
+                },
+                DialogTitle = title,
+                IsDanger = isDanger,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon = submitIcon,
+                SubmitText = submitText,
+            }.ShowDialog<bool?>(dialogWindow)
         );
 
         return result == true;
@@ -187,61 +182,52 @@ public static class DialogService
 
     public static async Task ShowErrorDialogAsync(Window window, string message)
     {
-        await ShowAsync(
-            window,
-            dialogWindow =>
-                new InfoDialog
-                {
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.Error)],
-                    IconType = IconType.Error,
-                    Message = message,
-                }.ShowDialog(dialogWindow)
+        await ShowAsync(window, dialogWindow =>
+            new InfoDialog
+            {
+                DialogTitle = LocalizationService.Instance[nameof(Messages.Error)],
+                IconType = IconType.Error,
+                Message = message,
+            }.ShowDialog(dialogWindow)
         );
     }
 
     public static async Task<bool?> ShowExitAppDialogAsync(Window window)
     {
-        return await ShowAsync(
-            window,
-            dialogWindow =>
-                new ContentDialog
+        return await ShowAsync(window, dialogWindow =>
+            new ContentDialog
+            {
+                DialogContent = new TextBlock
                 {
-                    DialogContent = new TextBlock
-                    {
-                        Text = LocalizationService.Instance[nameof(Messages.ExitAppMessage)],
-                        TextWrapping = TextWrapping.NoWrap,
-                    },
-                    DialogTitle = string.Format(
-                        LocalizationService.Instance[nameof(Messages.ExitAppTitle)],
-                        window.Title
-                    ),
-                    SecondaryIcon = Application.Current?.FindResource("PowerOutlineIcon") as Geometry,
-                    SecondaryText = LocalizationService.Instance[nameof(Messages.Exit)],
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
-                }.ShowDialog<bool?>(dialogWindow)
+                    Text = LocalizationService.Instance[nameof(Messages.ExitAppMessage)],
+                    TextWrapping = TextWrapping.NoWrap,
+                },
+                DialogTitle = string.Format(LocalizationService.Instance[nameof(Messages.ExitAppTitle)], window.Title),
+                SecondaryIcon = Application.Current?.FindResource("PowerOutlineIcon") as Geometry,
+                SecondaryText = LocalizationService.Instance[nameof(Messages.Exit)],
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
+            }.ShowDialog<bool?>(dialogWindow)
         );
     }
 
     public static async Task<bool> ShowUnsavedChangesDialogAsync(Window window)
     {
-        bool? result = await ShowAsync(
-            window,
-            dialogWindow =>
-                new ContentDialog
+        bool? result = await ShowAsync(window, dialogWindow =>
+            new ContentDialog
+            {
+                DialogContent = new TextBlock
                 {
-                    DialogContent = new TextBlock
-                    {
-                        Text = LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)],
-                        TextWrapping = TextWrapping.NoWrap,
-                    },
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
-                    IsDanger = true,
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[nameof(Messages.Leave)],
-                }.ShowDialog<bool?>(dialogWindow)
+                    Text = LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)],
+                    TextWrapping = TextWrapping.NoWrap,
+                },
+                DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
+                IsDanger = true,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Leave)],
+            }.ShowDialog<bool?>(dialogWindow)
         );
 
         return result is true;

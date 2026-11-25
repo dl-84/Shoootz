@@ -31,16 +31,14 @@ public partial class AboutView : UserControl
             TextWrapping = TextWrapping.Wrap,
         };
 
-        await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = licenseText,
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.MitLicense)],
-                    Height = 650,
-                    Width = 800,
-                }.ShowDialog(window)
+        await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                DialogContent = licenseText,
+                DialogTitle = LocalizationService.Instance[nameof(Messages.MitLicense)],
+                Height = 650,
+                Width = 800,
+            }.ShowDialog(window)
         );
     }
 }

@@ -9,9 +9,8 @@ public class PostgreSqlDesignTimeDbContextFactory : IDesignTimeDbContextFactory<
     public AppDbContext CreateDbContext(string[] args)
     {
         DbContextOptionsBuilder<AppDbContext> optionsBuilder = new();
-        optionsBuilder.UseNpgsql(
-            "Host=localhost;Database=migrations",
-            o => o.MigrationsAssembly("Shoootz.Store.Adapter.PostgreSQL")
+        optionsBuilder.UseNpgsql("Host=localhost;Database=migrations", o =>
+            o.MigrationsAssembly("Shoootz.Store.Adapter.PostgreSQL")
         );
         return new AppDbContext(optionsBuilder.Options);
     }

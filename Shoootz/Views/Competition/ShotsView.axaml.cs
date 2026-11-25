@@ -136,18 +136,16 @@ public partial class ShotsView : UserControl
         ManualShotEntryView entryView = new();
         entryView.SetShooterOptions(shooters);
 
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = entryView,
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.AddShotTitle)],
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("PlusOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[nameof(Messages.Add)],
-                    SubmitValidator = entryView.Validate,
-                }.ShowDialog<bool?>(window)
+        bool? result = await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                DialogContent = entryView,
+                DialogTitle = LocalizationService.Instance[nameof(Messages.AddShotTitle)],
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon = Application.Current?.FindResource("PlusOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Add)],
+                SubmitValidator = entryView.Validate,
+            }.ShowDialog<bool?>(window)
         );
 
         if (result is true)
@@ -161,18 +159,16 @@ public partial class ShotsView : UserControl
         ShotEditView editView = new();
         editView.LoadShot(shot);
 
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = editView,
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.EditShotTitle)],
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
-                    SubmitValidator = editView.Validate,
-                }.ShowDialog<bool?>(window)
+        bool? result = await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                DialogContent = editView,
+                DialogTitle = LocalizationService.Instance[nameof(Messages.EditShotTitle)],
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
+                SubmitValidator = editView.Validate,
+            }.ShowDialog<bool?>(window)
         );
 
         if (result is true)

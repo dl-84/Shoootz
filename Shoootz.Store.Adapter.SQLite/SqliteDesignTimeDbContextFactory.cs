@@ -9,9 +9,8 @@ public class SqliteDesignTimeDbContextFactory : IDesignTimeDbContextFactory<AppD
     public AppDbContext CreateDbContext(string[] args)
     {
         DbContextOptionsBuilder<AppDbContext> optionsBuilder = new();
-        optionsBuilder.UseSqlite(
-            "Data Source=migrations.db",
-            o => o.MigrationsAssembly("Shoootz.Store.Adapter.SQLite")
+        optionsBuilder.UseSqlite("Data Source=migrations.db", o =>
+            o.MigrationsAssembly("Shoootz.Store.Adapter.SQLite")
         );
         return new AppDbContext(optionsBuilder.Options);
     }

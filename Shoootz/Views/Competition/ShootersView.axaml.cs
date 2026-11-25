@@ -132,24 +132,22 @@ public partial class ShootersView : UserControl
         editView.SetClubOptions(clubNamesTask.Result);
         editView.LoadShooter(editingShooter);
 
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = editView,
-                    DialogTitle = string.Format(
-                        LocalizationService.Instance[
-                            isEdit ? nameof(Messages.EditShooterTitle) : nameof(Messages.AddShooterTitle)
-                        ],
-                        editingShooter.Id
-                    ),
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon =
-                        Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[isEdit ? nameof(Messages.Save) : nameof(Messages.Add)],
-                    SubmitValidator = editView.Validate,
-                }.ShowDialog<bool?>(window)
+        bool? result = await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                DialogContent = editView,
+                DialogTitle = string.Format(
+                    LocalizationService.Instance[
+                        isEdit ? nameof(Messages.EditShooterTitle) : nameof(Messages.AddShooterTitle)
+                    ],
+                    editingShooter.Id
+                ),
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon =
+                    Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[isEdit ? nameof(Messages.Save) : nameof(Messages.Add)],
+                SubmitValidator = editView.Validate,
+            }.ShowDialog<bool?>(window)
         );
 
         if (result is true)

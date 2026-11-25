@@ -109,10 +109,8 @@ public partial class DangerZoneCard : UserControl
                 : nameof(Messages.ConfirmDeleteAllMessage)
         ];
 
-        _ = OpenConfirmDialogAsync(
-            LocalizationService.Instance[nameof(Messages.DeleteAll)],
-            message,
-            () => viewModel.ExecuteDeleteSettingsFolderAsync()
+        _ = OpenConfirmDialogAsync(LocalizationService.Instance[nameof(Messages.DeleteAll)], message, () =>
+            viewModel.ExecuteDeleteSettingsFolderAsync()
         );
     }
 
@@ -145,17 +143,15 @@ public partial class DangerZoneCard : UserControl
 
     private async Task OpenDeleteAllDialogAsync(bool success, string? errorMessage)
     {
-        await DialogService.ShowAsync(
-            this,
-            window =>
-                new InfoDialog
-                {
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteAll)],
-                    IconType = success ? IconType.Info : IconType.Warning,
-                    Message = success
-                        ? LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)]
-                        : errorMessage ?? LocalizationService.Instance[nameof(Messages.Error)],
-                }.ShowDialog(window)
+        await DialogService.ShowAsync(this, window =>
+            new InfoDialog
+            {
+                DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteAll)],
+                IconType = success ? IconType.Info : IconType.Warning,
+                Message = success
+                    ? LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)]
+                    : errorMessage ?? LocalizationService.Instance[nameof(Messages.Error)],
+            }.ShowDialog(window)
         );
     }
 
@@ -170,17 +166,15 @@ public partial class DangerZoneCard : UserControl
         const double SettingsDialogMargin = 64;
         const double SettingsDialogWidth = 1000;
 
-        await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    CopyText = content,
-                    DialogContent = BuildTextEditor(content),
-                    DialogTitle = LocalizationService.Instance[nameof(Messages.Settings)],
-                    Height = Math.Min(SettingsDialogHeight, window.ClientSize.Height - SettingsDialogMargin),
-                    Width = Math.Min(SettingsDialogWidth, window.ClientSize.Width - SettingsDialogMargin),
-                }.ShowDialog(window)
+        await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                CopyText = content,
+                DialogContent = BuildTextEditor(content),
+                DialogTitle = LocalizationService.Instance[nameof(Messages.Settings)],
+                Height = Math.Min(SettingsDialogHeight, window.ClientSize.Height - SettingsDialogMargin),
+                Width = Math.Min(SettingsDialogWidth, window.ClientSize.Width - SettingsDialogMargin),
+            }.ShowDialog(window)
         );
     }
 }

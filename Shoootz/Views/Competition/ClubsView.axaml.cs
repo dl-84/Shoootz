@@ -147,23 +147,21 @@ public partial class ClubsView : UserControl
 
         FormFieldControl dialogContent = BuildClubNameField(initialName);
 
-        bool? result = await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    DialogContent = dialogContent,
-                    DialogTitle = dialogTitle,
-                    SizeToContent = SizeToContent.WidthAndHeight,
-                    SubmitIcon =
-                        Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
-                    SubmitText = LocalizationService.Instance[submitTextKey],
-                    SubmitValidator = () =>
-                        dialogContent.SetError(
-                            !string.IsNullOrWhiteSpace(dialogContent.Text),
-                            nameof(Messages.ClubNameRequiredMessage)
-                        ),
-                }.ShowDialog<bool?>(window)
+        bool? result = await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                DialogContent = dialogContent,
+                DialogTitle = dialogTitle,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitIcon =
+                    Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[submitTextKey],
+                SubmitValidator = () =>
+                    dialogContent.SetError(
+                        !string.IsNullOrWhiteSpace(dialogContent.Text),
+                        nameof(Messages.ClubNameRequiredMessage)
+                    ),
+            }.ShowDialog<bool?>(window)
         );
 
         if (result is true)

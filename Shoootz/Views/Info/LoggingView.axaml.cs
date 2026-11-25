@@ -51,18 +51,16 @@ public partial class LoggingView : UserControl
     {
         string prettyJson = PrettyPrintJson(entry.RawData);
 
-        await DialogService.ShowAsync(
-            this,
-            window =>
-                new ContentDialog
-                {
-                    CopyText = prettyJson,
-                    DialogContent = BuildTextEditor(prettyJson),
-                    DialogTitle =
-                        $"{LocalizationService.Instance[nameof(Messages.LoggingRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
-                    Height = 650,
-                    Width = 800,
-                }.ShowDialog(window)
+        await DialogService.ShowAsync(this, window =>
+            new ContentDialog
+            {
+                CopyText = prettyJson,
+                DialogContent = BuildTextEditor(prettyJson),
+                DialogTitle =
+                    $"{LocalizationService.Instance[nameof(Messages.LoggingRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
+                Height = 650,
+                Width = 800,
+            }.ShowDialog(window)
         );
     }
 }

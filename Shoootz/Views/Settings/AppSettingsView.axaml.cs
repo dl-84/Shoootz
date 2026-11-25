@@ -168,17 +168,15 @@ public partial class AppSettingsView : UserControl
 
     private async Task OpenResultDialogAsync(string title, bool success, string successMessage, string? errorMessage)
     {
-        await DialogService.ShowAsync(
-            this,
-            window =>
-                new InfoDialog
-                {
-                    DialogTitle = title,
-                    IconType = success ? IconType.Info : IconType.Warning,
-                    Message = success
-                        ? successMessage
-                        : errorMessage ?? LocalizationService.Instance[Messages.ConnectionFailed],
-                }.ShowDialog(window)
+        await DialogService.ShowAsync(this, window =>
+            new InfoDialog
+            {
+                DialogTitle = title,
+                IconType = success ? IconType.Info : IconType.Warning,
+                Message = success
+                    ? successMessage
+                    : errorMessage ?? LocalizationService.Instance[Messages.ConnectionFailed],
+            }.ShowDialog(window)
         );
     }
 }

@@ -31,8 +31,7 @@ public class ViewLocator(Assembly appAssembly) : IDataTemplate
         int viewsIndex = name.IndexOf(".Views.", StringComparison.Ordinal);
 
         // Views shared by both apps live in Shoootz.Common under the same relative namespace.
-        Type? type =
-            appAssembly.GetType(name)
+        Type? type = appAssembly.GetType(name)
             ?? (viewsIndex < 0 ? null : typeof(ViewLocator).Assembly.GetType("Shoootz.Common" + name[viewsIndex..]));
 
         if (type is not null)
