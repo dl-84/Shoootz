@@ -8,7 +8,7 @@ internal class Receiver
     [JsonRequired]
     public bool AutoConnect { get; set; }
 
-    public string? Host { get; set; } = "192.168.0.101";
+    public string Host { get; set; } = "192.168.0.101";
 
     [JsonRequired]
     [Range(1, 65535)]

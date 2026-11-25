@@ -333,7 +333,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     partial void OnSelectedReceiverTypeChanged(ReceiverType value)
     {
-        Host = value == ReceiverType.Tcp ? Receiver.DefaultHost : string.Empty;
+        Host = value == ReceiverType.Tcp ? _settingsStore.Current.Receiver.Host : string.Empty;
 
         NotifySaveStateChanged();
     }
