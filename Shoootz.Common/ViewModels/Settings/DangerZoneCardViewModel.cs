@@ -31,20 +31,16 @@ public partial class DangerZoneCardViewModel<TSettings> : DangerZoneCardViewMode
         _settingsStore.DeleteFile();
     }
 
-    public override async Task ExecuteDeleteSettingsFolderAsync()
+    public override async Task<string?> ExecuteDeleteSettingsFolderAsync()
     {
-        RaiseDeleteAllStarted();
-
         string? error = _additionalDeleteFolderCleanup is null ? null : await _additionalDeleteFolderCleanup();
 
-        if (error is not null)
+        if (error is null)
         {
-            RaiseDeleteAllCompleted(false, error);
-            return;
+            _settingsStore.DeleteFolder();
         }
 
-        _settingsStore.DeleteFolder();
-        RaiseDeleteAllCompleted(true, null);
+        return error;
     }
 
     [RelayCommand]

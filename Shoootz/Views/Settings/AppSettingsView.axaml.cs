@@ -7,7 +7,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
-using Controls.WaitingDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -19,12 +18,42 @@ namespace Shoootz.Views.Settings;
 /// <inheritdoc/>
 public partial class AppSettingsView : UserControl
 {
-    private WaitingDialog? _waitingDialog;
-
     public AppSettingsView()
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
+    }
+
+    private async Task ConnectReceiverAsync(AppSettingsViewModel viewModel)
+    {
+        await DialogService.RunWithWaitingDialogAsync(
+            this,
+            LocalizationService.Instance[Messages.Connect],
+            LocalizationService.Instance[Messages.Connecting],
+            viewModel.ConnectReceiverAsync
+        );
+    }
+
+    private async Task InitializeDbAsync(AppSettingsViewModel viewModel)
+    {
+        string? error = await DialogService.RunWithWaitingDialogAsync(
+            this,
+            LocalizationService.Instance[Messages.InitializeDb],
+            LocalizationService.Instance[Messages.DbInitializing],
+            viewModel.InitializeDatabaseAsync
+        );
+
+        if (error is not null)
+        {
+            return;
+        }
+
+        if (TopLevel.GetTopLevel(this) is Window { DataContext: MainWindowViewModel mainWindowViewModel })
+        {
+            _ = mainWindowViewModel.CheckDbConnectionAsync();
+        }
+
+        await OpenDbInitializeDialogAsync();
     }
 
     private void OnCommandIconPressed(object? sender, PointerPressedEventArgs e)
@@ -45,51 +74,18 @@ public partial class AppSettingsView : UserControl
         if (DataContext is AppSettingsViewModel viewModel)
         {
             viewModel.ConnectionTestCompleted += OnConnectionTestCompleted;
-            viewModel.DbInitializeCompleted += OnDbInitializeCompleted;
-            viewModel.DbInitializeStarted += OnDbInitializeStarted;
+            viewModel.DbInitializeRequested += OnDbInitializeRequested;
             viewModel.DbStatusDialogRequested += OnDbStatusDialogRequested;
-            viewModel.ReceiverConnectCompleted += OnReceiverConnectCompleted;
-            viewModel.ReceiverConnectStarted += OnReceiverConnectStarted;
+            viewModel.ReceiverConnectRequested += OnReceiverConnectRequested;
         }
     }
 
-    private void OnDbInitializeCompleted(bool success, string? errorMessage)
+    private void OnDbInitializeRequested()
     {
-        if (TopLevel.GetTopLevel(this) is Window { DataContext: MainWindowViewModel mainWindowViewModel })
+        if (DataContext is AppSettingsViewModel viewModel)
         {
-            mainWindowViewModel.IsDialogOpen = false;
-
-            if (success)
-            {
-                _ = mainWindowViewModel.CheckDbConnectionAsync();
-            }
+            _ = InitializeDbAsync(viewModel);
         }
-
-        _waitingDialog?.Close();
-        _waitingDialog = null;
-
-        _ = OpenDbInitializeDialogAsync(success, errorMessage);
-    }
-
-    private void OnDbInitializeStarted()
-    {
-        if (TopLevel.GetTopLevel(this) is not Window window)
-        {
-            return;
-        }
-
-        if (window.DataContext is MainWindowViewModel mainWindowViewModel)
-        {
-            mainWindowViewModel.IsDialogOpen = true;
-        }
-
-        _waitingDialog = new WaitingDialog
-        {
-            DialogTitle = LocalizationService.Instance[Messages.InitializeDb],
-            Message = LocalizationService.Instance[Messages.DbInitializing],
-        };
-
-        _ = _waitingDialog.ShowDialog(window);
     }
 
     private void OnDbStatusButtonClicked(object? sender, RoutedEventArgs e)
@@ -108,36 +104,12 @@ public partial class AppSettingsView : UserControl
         }
     }
 
-    private void OnReceiverConnectCompleted()
+    private void OnReceiverConnectRequested()
     {
-        if (TopLevel.GetTopLevel(this) is Window { DataContext: MainWindowViewModel mainWindowViewModel })
+        if (DataContext is AppSettingsViewModel viewModel)
         {
-            mainWindowViewModel.IsDialogOpen = false;
+            _ = ConnectReceiverAsync(viewModel);
         }
-
-        _waitingDialog?.Close();
-        _waitingDialog = null;
-    }
-
-    private void OnReceiverConnectStarted()
-    {
-        if (TopLevel.GetTopLevel(this) is not Window window)
-        {
-            return;
-        }
-
-        if (window.DataContext is MainWindowViewModel mainWindowViewModel)
-        {
-            mainWindowViewModel.IsDialogOpen = true;
-        }
-
-        _waitingDialog = new WaitingDialog
-        {
-            DialogTitle = LocalizationService.Instance[Messages.Connect],
-            Message = LocalizationService.Instance[Messages.Connecting],
-        };
-
-        _ = _waitingDialog.ShowDialog(window);
     }
 
     private async Task OpenConnectionTestDialogAsync(bool success, string? errorMessage) =>
@@ -148,12 +120,12 @@ public partial class AppSettingsView : UserControl
             errorMessage
         );
 
-    private async Task OpenDbInitializeDialogAsync(bool success, string? errorMessage) =>
+    private async Task OpenDbInitializeDialogAsync() =>
         await OpenResultDialogAsync(
             LocalizationService.Instance[Messages.InitializeDb],
-            success,
+            true,
             LocalizationService.Instance[Messages.DbInitializeSuccessful],
-            errorMessage
+            null
         );
 
     private async Task OpenDbStatusDialogAsync(AppSettingsViewModel viewModel)

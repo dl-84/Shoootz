@@ -36,13 +36,22 @@ public static class DialogService
         Func<Task<string?>> operation
     )
     {
+        IDialogHost? dialogHost = window.DataContext as IDialogHost;
         WaitingDialog waitingDialog = new() { DialogTitle = waitingTitle, Message = waitingMessage };
+        string? errorMessage;
 
-        _ = waitingDialog.ShowDialog(window);
+        try
+        {
+            dialogHost?.IsDialogOpen = true;
+            _ = waitingDialog.ShowDialog(window);
 
-        string? errorMessage = await operation();
-
-        waitingDialog.Close();
+            errorMessage = await operation();
+        }
+        finally
+        {
+            waitingDialog.Close();
+            dialogHost?.IsDialogOpen = false;
+        }
 
         if (errorMessage is not null)
         {

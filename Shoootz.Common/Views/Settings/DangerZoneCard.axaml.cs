@@ -7,7 +7,6 @@ using Controls.ContentDialog;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
 using Controls.JsonEditor;
-using Controls.WaitingDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -20,8 +19,6 @@ public partial class DangerZoneCard : UserControl
 {
     private DangerZoneCardViewModelBase? _viewModel;
 
-    private WaitingDialog? _waitingDialog;
-
     public DangerZoneCard()
     {
         InitializeComponent();
@@ -33,12 +30,25 @@ public partial class DangerZoneCard : UserControl
         return new JsonEditorControl { IsReadOnly = true, Text = content };
     }
 
+    private async Task DeleteAllAsync(DangerZoneCardViewModelBase viewModel)
+    {
+        string? error = await DialogService.RunWithWaitingDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.DeleteAll)],
+            LocalizationService.Instance[nameof(Messages.DeleteAllInProgress)],
+            viewModel.ExecuteDeleteSettingsFolderAsync
+        );
+
+        if (error is null)
+        {
+            await OpenDeleteAllDialogAsync();
+        }
+    }
+
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (_viewModel is not null)
         {
-            _viewModel.DeleteAllCompleted -= OnDeleteAllCompleted;
-            _viewModel.DeleteAllStarted -= OnDeleteAllStarted;
             _viewModel.DeleteSettingsFileRequested -= OnDeleteSettingsFileRequested;
             _viewModel.DeleteSettingsFolderRequested -= OnDeleteSettingsFolderRequested;
             _viewModel.ReadSettingsFileFailed -= OnReadSettingsFileFailed;
@@ -49,37 +59,11 @@ public partial class DangerZoneCard : UserControl
 
         if (_viewModel is not null)
         {
-            _viewModel.DeleteAllCompleted += OnDeleteAllCompleted;
-            _viewModel.DeleteAllStarted += OnDeleteAllStarted;
             _viewModel.DeleteSettingsFileRequested += OnDeleteSettingsFileRequested;
             _viewModel.DeleteSettingsFolderRequested += OnDeleteSettingsFolderRequested;
             _viewModel.ReadSettingsFileFailed += OnReadSettingsFileFailed;
             _viewModel.SettingsContentRequested += OnSettingsContentRequested;
         }
-    }
-
-    private void OnDeleteAllCompleted(bool success, string? errorMessage)
-    {
-        _waitingDialog?.Close();
-        _waitingDialog = null;
-
-        _ = OpenDeleteAllDialogAsync(success, errorMessage);
-    }
-
-    private void OnDeleteAllStarted()
-    {
-        if (TopLevel.GetTopLevel(this) is not Window window)
-        {
-            return;
-        }
-
-        _waitingDialog = new WaitingDialog
-        {
-            DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteAll)],
-            Message = LocalizationService.Instance[nameof(Messages.DeleteAllInProgress)],
-        };
-
-        _ = _waitingDialog.ShowDialog(window);
     }
 
     private void OnDeleteSettingsFileRequested()
@@ -110,7 +94,7 @@ public partial class DangerZoneCard : UserControl
         ];
 
         _ = OpenConfirmDialogAsync(LocalizationService.Instance[nameof(Messages.DeleteAll)], message, () =>
-            viewModel.ExecuteDeleteSettingsFolderAsync()
+            DeleteAllAsync(viewModel)
         );
     }
 
@@ -141,16 +125,14 @@ public partial class DangerZoneCard : UserControl
         }
     }
 
-    private async Task OpenDeleteAllDialogAsync(bool success, string? errorMessage)
+    private async Task OpenDeleteAllDialogAsync()
     {
         await DialogService.ShowAsync(this, window =>
             new InfoDialog
             {
                 DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteAll)],
-                IconType = success ? IconType.Info : IconType.Warning,
-                Message = success
-                    ? LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)]
-                    : errorMessage ?? LocalizationService.Instance[nameof(Messages.Error)],
+                IconType = IconType.Info,
+                Message = LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)],
             }.ShowDialog(window)
         );
     }

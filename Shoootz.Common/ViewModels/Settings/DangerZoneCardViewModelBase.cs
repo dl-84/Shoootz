@@ -5,10 +5,6 @@ namespace Shoootz.Common.ViewModels.Settings;
 
 public abstract class DangerZoneCardViewModelBase : ViewModelBase
 {
-    public event Action<bool, string?>? DeleteAllCompleted;
-
-    public event Action? DeleteAllStarted;
-
     public event Action? DeleteSettingsFileRequested;
 
     public event Action? DeleteSettingsFolderRequested;
@@ -21,12 +17,7 @@ public abstract class DangerZoneCardViewModelBase : ViewModelBase
 
     public abstract void ExecuteDeleteSettingsFile();
 
-    public abstract Task ExecuteDeleteSettingsFolderAsync();
-
-    protected void RaiseDeleteAllCompleted(bool success, string? errorMessage) =>
-        DeleteAllCompleted?.Invoke(success, errorMessage);
-
-    protected void RaiseDeleteAllStarted() => DeleteAllStarted?.Invoke();
+    public abstract Task<string?> ExecuteDeleteSettingsFolderAsync();
 
     protected void RaiseDeleteSettingsFileRequested() => DeleteSettingsFileRequested?.Invoke();
 

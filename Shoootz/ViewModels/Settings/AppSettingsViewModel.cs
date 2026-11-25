@@ -95,15 +95,11 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public event Action<bool, string?>? ConnectionTestCompleted;
 
-    public event Action<bool, string?>? DbInitializeCompleted;
-
-    public event Action? DbInitializeStarted;
+    public event Action? DbInitializeRequested;
 
     public event Action? DbStatusDialogRequested;
 
-    public event Action? ReceiverConnectCompleted;
-
-    public event Action? ReceiverConnectStarted;
+    public event Action? ReceiverConnectRequested;
 
     [ObservableProperty]
     public partial bool AutoConnect { get; set; }
@@ -192,11 +188,50 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     private IReceiverService CurrentReceiver =>
         SelectedReceiverType == ReceiverType.Tcp ? _tcpReceiverService : _udpReceiverService;
 
+    public async Task<string?> ConnectReceiverAsync()
+    {
+        _dataProcessor.Start();
+
+        Result<Unit, ReceiverConnectionErrorModel> result = await CurrentReceiver.ConnectAsync();
+
+        return result.Match<string?>(_ => null, error => error.Value.Message);
+    }
+
     public void Dispose()
     {
         _tcpReceiverService.IsListeningChanged -= OnUdpListeningChanged;
         _udpReceiverService.IsListeningChanged -= OnUdpListeningChanged;
         _storeService.ConnectionChanged -= OnStoreConnectionChanged;
+    }
+
+    public async Task<string?> InitializeDatabaseAsync()
+    {
+        bool connectAfterSuccess = !IsDbConnected;
+
+        try
+        {
+            await _storeService.InitializeAsync();
+            await Task.Delay(2000);
+
+            DbStatusType = await _storeService.GetDbStatusAsync();
+            InitializeDbCommand.NotifyCanExecuteChanged();
+
+            switch (connectAfterSuccess)
+            {
+                case true when DbStatusType == DbStatusType.NotInitialized:
+                    return LocalizationService.Instance[Messages.ConnectionFailed];
+
+                case true:
+                    _storeService.Connect();
+                    break;
+            }
+
+            return null;
+        }
+        catch (Exception exception)
+        {
+            return exception.Message;
+        }
     }
 
     private bool CanInitializeDb() => IsInitializeDbEnabled;
@@ -236,18 +271,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     }
 
     [RelayCommand]
-    private async Task ConnectReceiver()
-    {
-        _dataProcessor.Start();
-
-        ReceiverConnectStarted?.Invoke();
-
-        Result<Unit, ReceiverConnectionErrorModel> result = await CurrentReceiver.ConnectAsync();
-
-        ReceiverConnectCompleted?.Invoke();
-
-        result.Match(_ => { }, error => ConnectionTestCompleted?.Invoke(false, error.Value.Message));
-    }
+    private void ConnectReceiver() => ReceiverConnectRequested?.Invoke();
 
     [RelayCommand]
     private void DisconnectDb() => _storeService.Disconnect();
@@ -255,39 +279,8 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand]
     private void DisconnectReceiver() => CurrentReceiver.Disconnect();
 
-    private async Task InitializeDatabaseAsync(bool connectAfterSuccess)
-    {
-        DbInitializeStarted?.Invoke();
-
-        try
-        {
-            await _storeService.InitializeAsync();
-            await Task.Delay(2000);
-
-            DbStatusType = await _storeService.GetDbStatusAsync();
-            InitializeDbCommand.NotifyCanExecuteChanged();
-
-            switch (connectAfterSuccess)
-            {
-                case true when DbStatusType == DbStatusType.NotInitialized:
-                    DbInitializeCompleted?.Invoke(false, LocalizationService.Instance[Messages.ConnectionFailed]);
-                    return;
-
-                case true:
-                    _storeService.Connect();
-                    break;
-            }
-
-            DbInitializeCompleted?.Invoke(true, null);
-        }
-        catch (Exception exception)
-        {
-            DbInitializeCompleted?.Invoke(false, exception.Message);
-        }
-    }
-
     [RelayCommand(CanExecute = nameof(CanInitializeDb))]
-    private async Task InitializeDb() => await InitializeDatabaseAsync(connectAfterSuccess: !IsDbConnected);
+    private void InitializeDb() => DbInitializeRequested?.Invoke();
 
     private async Task InitializePageAsync()
     {
