@@ -5,12 +5,10 @@ namespace Shoootz.Models.Settings.Incoming;
 
 internal class Receiver
 {
-    public const string DefaultHost = "192.168.0.101";
-
     [JsonRequired]
     public bool AutoConnect { get; set; }
 
-    public string? Host { get; set; } = DefaultHost;
+    public string? Host { get; set; } = "192.168.0.101";
 
     [JsonRequired]
     [Range(1, 65535)]
