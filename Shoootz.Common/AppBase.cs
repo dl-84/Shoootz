@@ -16,7 +16,7 @@ public class AppBase : Application
 
     private MainWindowBase? _mainWindow;
 
-    protected void InitMainWindow(MainWindowBase mainWindow, bool startMinimized)
+    protected void InitMainWindow(MainWindowBase mainWindow)
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -24,11 +24,6 @@ public class AppBase : Application
             _mainWindow = mainWindow;
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             desktop.MainWindow = _mainWindow;
-
-            if (startMinimized)
-            {
-                _mainWindow.Opened += OnMainWindowOpenedWhileStartingMinimized;
-            }
         }
 
         InitTrayMenu();
@@ -78,17 +73,6 @@ public class AppBase : Application
         headerMenuItem.Header = $"{appName} - {version}";
         showMenuItem.Header = LocalizationService.Instance[nameof(Messages.Show)];
         exitMenuItem.Header = LocalizationService.Instance[nameof(Messages.Exit)];
-    }
-
-    private void OnMainWindowOpenedWhileStartingMinimized(object? sender, EventArgs e)
-    {
-        if (_mainWindow is null)
-        {
-            return;
-        }
-
-        _mainWindow.Opened -= OnMainWindowOpenedWhileStartingMinimized;
-        _mainWindow.Hide();
     }
 
     private void ShowMainWindow()

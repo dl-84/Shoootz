@@ -11,6 +11,7 @@
   </Folder>
   <Folder Name="/Libraries/">
     <Project Path="../Library/C#/Result/Result.csproj" />
+    <Project Path="../Library/C#/SettingsStore/SettingsStore.csproj" />
   </Folder>
   <Folder Name="/Controls/">
     <Project Path="../Library/Avalonia/Controls/ContentDialog/ContentDialog.csproj" />

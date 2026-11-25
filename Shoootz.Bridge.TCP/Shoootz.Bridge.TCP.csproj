@@ -19,7 +19,6 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
     <AdditionalFiles Include="..\stylecop.json" />
-    <EmbeddedResource Include="Resources\JsonSchemas\Settings.schema.json" />
     <EmbeddedResource Include="Resources\Licenses\licenses.json" />
     <EmbeddedResource Include="..\LICENSE" LogicalName="Shoootz.Bridge.TCP.LICENSE" />
   </ItemGroup>
@@ -69,10 +68,7 @@
       Version="2.2.3"
     />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" />
-    <PackageReference Include="NJsonSchema" Version="11.6.2" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
