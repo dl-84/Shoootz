@@ -16,7 +16,7 @@ using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP.ViewModels;
 
-internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
+internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INavigationHost
 {
     private readonly IServiceProvider _serviceProvider;
 
@@ -30,6 +30,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
         CurrentPage = CreateView(NavigationPageType.General)!;
         CurrentNavigationPageType = NavigationPageType.General;
     }
+
+    Enum INavigationHost.CurrentNavigationPageType => CurrentNavigationPageType;
 
     [ObservableProperty]
     public partial NavigationPageType CurrentNavigationPageType { get; set; }
@@ -58,6 +60,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
             disposable.Dispose();
         }
     }
+
+    void INavigationHost.NavigateTo(Enum pageType) => NavigateTo((NavigationPageType)pageType);
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {

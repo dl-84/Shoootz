@@ -27,7 +27,7 @@ using Shoootz.Views.Types;
 
 namespace Shoootz.ViewModels;
 
-internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
+internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INavigationHost
 {
     private readonly IConnectionTester _connectionTester;
 
@@ -83,6 +83,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
     }
 
     public event Action<bool>? DbStatusDialogRequested;
+
+    Enum INavigationHost.CurrentNavigationPageType => CurrentNavigationPageType;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ReceiverTypeText))]
@@ -196,6 +198,8 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost
             disposable.Dispose();
         }
     }
+
+    void INavigationHost.NavigateTo(Enum pageType) => NavigateTo((NavigationPageType)pageType);
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {
