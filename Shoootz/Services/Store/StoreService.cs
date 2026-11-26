@@ -306,9 +306,11 @@ internal class StoreService(
                 return pending.Count > 0 ? DbStatusType.UpdateAvailable : DbStatusType.UpToDate;
             }
         }
-        catch
+        catch (Exception)
         {
-            return DbStatusType.NotInitialized;
+            // CanConnectAsync returns false without exception for a missing database, so an exception
+            // means the database exists but cannot be reached (credentials, timeout, access denied).
+            return DbStatusType.Unreachable;
         }
     }
 
@@ -377,7 +379,7 @@ internal class StoreService(
                 await context.Database.MigrateAsync();
             }
 
-            if (await GetDbStatusAsync() == DbStatusType.NotInitialized)
+            if (await GetDbStatusAsync() is DbStatusType.NotInitialized or DbStatusType.Unreachable)
             {
                 return LocalizationService.Instance[Messages.ConnectionFailed];
             }

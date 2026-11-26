@@ -472,6 +472,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unreachable.
+        /// </summary>
+        internal static string DbUnreachable {
+            get {
+                return ResourceManager.GetString("DbUnreachable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Up to date.
         /// </summary>
         internal static string DbUpToDate {
@@ -1188,6 +1197,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string SchemaInitializeDescription {
             get {
                 return ResourceManager.GetString("SchemaInitializeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The database cannot be reached. Check the connection string and credentials..
+        /// </summary>
+        internal static string SchemaUnreachableDescription {
+            get {
+                return ResourceManager.GetString("SchemaUnreachableDescription", resourceCulture);
             }
         }
         

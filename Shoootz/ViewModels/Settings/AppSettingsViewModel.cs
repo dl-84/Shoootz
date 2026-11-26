@@ -115,6 +115,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsDbNotInitialized))]
+    [NotifyPropertyChangedFor(nameof(IsDbUnreachable))]
     [NotifyPropertyChangedFor(nameof(IsDbUpdateAvailable))]
     [NotifyPropertyChangedFor(nameof(IsDbUpToDate))]
     [NotifyPropertyChangedFor(nameof(IsInitializeDbEnabled))]
@@ -134,7 +135,9 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [ObservableProperty]
     public partial bool IsDbConnected { get; set; }
 
-    public bool IsDbNotInitialized => !IsDbUpdateAvailable && !IsDbUpToDate;
+    public bool IsDbNotInitialized => DbStatusType == DbStatusType.NotInitialized;
+
+    public bool IsDbUnreachable => DbStatusType == DbStatusType.Unreachable;
 
     public bool IsDbUpdateAvailable => DbStatusType == DbStatusType.UpdateAvailable;
 
@@ -144,7 +147,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public bool IsHostValid => !IsTcpSelected || Host.IsValidIPv4();
 
-    public bool IsInitializeDbEnabled => DbStatusType != DbStatusType.UpToDate;
+    public bool IsInitializeDbEnabled => DbStatusType is DbStatusType.NotInitialized or DbStatusType.UpdateAvailable;
 
     public bool IsPortValid => Port.IsValidPort();
 
@@ -270,7 +273,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     {
         await RefreshDbStatusAsync();
 
-        if (DbStatusType != DbStatusType.UpToDate)
+        if (IsInitializeDbEnabled)
         {
             DbStatusDialogRequested?.Invoke();
         }

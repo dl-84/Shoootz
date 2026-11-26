@@ -309,6 +309,9 @@
   <data name="DbPendingMigrationsTitle" xml:space="preserve">
     <value>Database update available</value>
   </data>
+  <data name="DbUnreachable" xml:space="preserve">
+    <value>Unreachable</value>
+  </data>
   <data name="DbUpToDate" xml:space="preserve">
     <value>Up to date</value>
   </data>
@@ -576,6 +579,9 @@
   </data>
   <data name="SchemaInitializeDescription" xml:space="preserve">
     <value>The database must be set up before first use</value>
+  </data>
+  <data name="SchemaUnreachableDescription" xml:space="preserve">
+    <value>The database cannot be reached. Check the connection string and credentials.</value>
   </data>
   <data name="SchemaUpdateDescription" xml:space="preserve">
     <value>A database update is pending for this program version</value>

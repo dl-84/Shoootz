@@ -309,6 +309,9 @@
   <data name="DbPendingMigrationsTitle" xml:space="preserve">
     <value>Datenbankupdate verfügbar</value>
   </data>
+  <data name="DbUnreachable" xml:space="preserve">
+    <value>Nicht erreichbar</value>
+  </data>
   <data name="DbUpToDate" xml:space="preserve">
     <value>Aktuell</value>
   </data>
@@ -576,6 +579,9 @@
   </data>
   <data name="SchemaInitializeDescription" xml:space="preserve">
     <value>Die Datenbank muss vor der ersten Nutzung eingerichtet werden</value>
+  </data>
+  <data name="SchemaUnreachableDescription" xml:space="preserve">
+    <value>Die Datenbank ist nicht erreichbar. Verbindungszeichenfolge und Zugangsdaten prüfen.</value>
   </data>
   <data name="SchemaUpdateDescription" xml:space="preserve">
     <value>Für diese Programmversion steht ein Datenbank-Update aus</value>

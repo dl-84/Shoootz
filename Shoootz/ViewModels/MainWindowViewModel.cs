@@ -144,7 +144,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
     {
         DbStatusType statusType = await _storeService.GetDbStatusAsync();
 
-        if (statusType != DbStatusType.UpToDate)
+        if (statusType is DbStatusType.NotInitialized or DbStatusType.UpdateAvailable)
         {
             DbStatusDialogRequested?.Invoke(statusType == DbStatusType.UpdateAvailable);
         }

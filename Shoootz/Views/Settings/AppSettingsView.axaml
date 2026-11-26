@@ -206,6 +206,9 @@
                                     <TextBlock Classes="settings-row-description"
                                                Text="{common:Localization SchemaInitializeDescription}"
                                                IsVisible="{Binding IsDbNotInitialized}" />
+                                    <TextBlock Classes="settings-row-description"
+                                               Text="{common:Localization SchemaUnreachableDescription}"
+                                               IsVisible="{Binding IsDbUnreachable}" />
                                 </StackPanel>
                                 <StackPanel Grid.Column="1"
                                             Orientation="Horizontal"
@@ -219,6 +222,20 @@
                                     </Border>
                                     <TextBlock Foreground="{DynamicResource SuccessBrush}"
                                                Text="{common:Localization DbUpToDate}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1"
+                                            Orientation="Horizontal"
+                                            Spacing="{DynamicResource SpacingSmall}"
+                                            VerticalAlignment="Center"
+                                            IsVisible="{Binding IsDbUnreachable}">
+                                    <Border Classes="db-status-unreachable"
+                                            VerticalAlignment="Center">
+                                        <Path Height="18"
+                                              Width="18" />
+                                    </Border>
+                                    <TextBlock Foreground="{DynamicResource WarningBrush}"
+                                               Text="{common:Localization DbUnreachable}"
                                                VerticalAlignment="Center" />
                                 </StackPanel>
                                 <iconButton:IconButtonControl Grid.Column="1"
