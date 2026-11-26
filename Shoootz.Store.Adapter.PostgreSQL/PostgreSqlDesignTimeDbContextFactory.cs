@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-using Shoootz.Store;
+using Shoootz.Store.Extensions;
+using Shoootz.Store.Types;
 
 namespace Shoootz.Store.Adapter.PostgreSQL;
 
@@ -9,9 +10,7 @@ public class PostgreSqlDesignTimeDbContextFactory : IDesignTimeDbContextFactory<
     public AppDbContext CreateDbContext(string[] args)
     {
         DbContextOptionsBuilder<AppDbContext> optionsBuilder = new();
-        optionsBuilder.UseNpgsql("Host=localhost;Database=migrations", o =>
-            o.MigrationsAssembly("Shoootz.Store.Adapter.PostgreSQL")
-        );
+        optionsBuilder.UseProvider(ProviderType.PostgreSql, "Host=localhost;Database=migrations");
         return new AppDbContext(optionsBuilder.Options);
     }
 }

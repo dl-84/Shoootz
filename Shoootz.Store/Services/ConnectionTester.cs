@@ -1,8 +1,8 @@
-using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Result;
 using Result.Types;
+using Shoootz.Store.Extensions;
 using Shoootz.Store.Types;
 
 namespace Shoootz.Store.Services;
@@ -23,7 +23,7 @@ public class ConnectionTester : IConnectionTester
         try
         {
             DbContextOptionsBuilder<AppDbContext> builder = new DbContextOptionsBuilder<AppDbContext>();
-            builder.UseNpgsql(connectionString);
+            builder.UseProvider(ProviderType.PostgreSql, connectionString);
 
             await using (AppDbContext context = new AppDbContext(builder.Options))
             {

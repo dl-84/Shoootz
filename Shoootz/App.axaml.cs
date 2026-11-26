@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Avalonia.Markup.Xaml;
 using Controls.LicenseTable.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using SettingsStore;
 using SettingsStore.Types;
@@ -21,8 +20,8 @@ using Shoootz.Services.Receiver;
 using Shoootz.Services.ShotIntegrity;
 using Shoootz.Services.Store;
 using Shoootz.Store;
+using Shoootz.Store.Extensions;
 using Shoootz.Store.Services;
-using Shoootz.Store.Types;
 using Shoootz.ViewModels;
 using Shoootz.ViewModels.Competition;
 using Shoootz.ViewModels.Info;
@@ -119,22 +118,7 @@ public class App : AppBase
             (_, options) =>
             {
                 DatabaseConnection databaseConnection = _settingsStore.Current.DatabaseConnection;
-
-                switch (databaseConnection.Provider)
-                {
-                    case ProviderType.PostgreSql:
-                        options.UseNpgsql(databaseConnection.ConnectionString, optionsBuilder =>
-                            optionsBuilder.MigrationsAssembly("Shoootz.Store.Adapter.PostgreSQL")
-                        );
-                        break;
-
-                    case ProviderType.Sqlite:
-                    default:
-                        options.UseSqlite(databaseConnection.ConnectionString, optionsBuilder =>
-                            optionsBuilder.MigrationsAssembly("Shoootz.Store.Adapter.SQLite")
-                        );
-                        break;
-                }
+                options.UseProvider(databaseConnection.Provider, databaseConnection.ConnectionString);
             }
         );
 

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
-using Shoootz.Store;
+using Shoootz.Store.Extensions;
+using Shoootz.Store.Types;
 
 namespace Shoootz.Store.Adapter.SQLite;
 
@@ -9,9 +10,7 @@ public class SqliteDesignTimeDbContextFactory : IDesignTimeDbContextFactory<AppD
     public AppDbContext CreateDbContext(string[] args)
     {
         DbContextOptionsBuilder<AppDbContext> optionsBuilder = new();
-        optionsBuilder.UseSqlite("Data Source=migrations.db", o =>
-            o.MigrationsAssembly("Shoootz.Store.Adapter.SQLite")
-        );
+        optionsBuilder.UseProvider(ProviderType.Sqlite, "Data Source=migrations.db");
         return new AppDbContext(optionsBuilder.Options);
     }
 }
