@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Threading.Tasks;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Result.Types;
@@ -28,7 +28,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
 
     public event Action<string>? SaveClubFailed;
 
-    public ObservableCollection<ClubModel> Clubs => Items;
+    public AvaloniaList<ClubModel> Clubs => Items;
 
     public bool IsClubSelected => SelectedClub is not null;
 

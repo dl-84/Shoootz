@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
@@ -17,7 +17,7 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
     [NotifyPropertyChangedFor(nameof(HasSearchText))]
     public partial string? SearchText { get; set; }
 
-    protected ObservableCollection<TItem> Items { get; } = [];
+    protected AvaloniaList<TItem> Items { get; } = [];
 
     protected abstract bool Matches(TItem item, string searchText);
 
@@ -34,12 +34,9 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
             ? _allItems
             : _allItems.Where(item => Matches(item, SearchText));
 
+        // AvaloniaList raises one Reset and one Add event here instead of one event per item.
         Items.Clear();
-
-        foreach (TItem item in filtered)
-        {
-            Items.Add(item);
-        }
+        Items.AddRange(filtered);
     }
 
     partial void OnSearchTextChanged(string? value)

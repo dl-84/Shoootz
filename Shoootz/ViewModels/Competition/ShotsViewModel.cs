@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Result.Types;
@@ -44,7 +44,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     public bool IsExactlyOneShotSelected => Shots.Count(row => row.IsSelected) == 1;
 
-    public ObservableCollection<ShotRowViewModel> Shots => Items;
+    public AvaloniaList<ShotRowViewModel> Shots => Items;
 
     public async Task ExecuteDeleteSelectedShotsAsync()
     {

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
+using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Result.Types;
@@ -34,7 +34,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
     [NotifyPropertyChangedFor(nameof(IsShooterSelected))]
     public partial ShooterModel? SelectedShooter { get; set; }
 
-    public ObservableCollection<ShooterModel> Shooters => Items;
+    public AvaloniaList<ShooterModel> Shooters => Items;
 
     public async Task ExecuteDeleteShooterAsync(ShooterModel shooter, bool deleteShots)
     {
