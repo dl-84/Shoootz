@@ -1,12 +1,7 @@
 using System;
 using System.Threading.Tasks;
-using System.Windows.Input;
 using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
-using Avalonia.Input;
 using Avalonia.Interactivity;
-using Controls.InfoDialog;
-using Controls.InfoDialog.Enum;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -54,14 +49,6 @@ public partial class AppSettingsView : UserControl
         }
 
         await OpenDbInitializeDialogAsync();
-    }
-
-    private void OnCommandIconPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (sender is Path { Tag: ICommand command })
-        {
-            command.Execute(null);
-        }
     }
 
     private void OnConnectionTestCompleted(bool success, string? errorMessage)
@@ -112,20 +99,30 @@ public partial class AppSettingsView : UserControl
         }
     }
 
-    private async Task OpenConnectionTestDialogAsync(bool success, string? errorMessage) =>
-        await OpenResultDialogAsync(
-            LocalizationService.Instance[Messages.TestConnection],
-            success,
-            LocalizationService.Instance[Messages.ConnectionSuccessful],
-            errorMessage
-        );
+    private async Task OpenConnectionTestDialogAsync(bool success, string? errorMessage)
+    {
+        if (success)
+        {
+            await DialogService.ShowInfoDialogAsync(
+                this,
+                LocalizationService.Instance[Messages.TestConnection],
+                LocalizationService.Instance[Messages.ConnectionSuccessful]
+            );
+        }
+        else
+        {
+            await DialogService.ShowErrorDialogAsync(
+                this,
+                errorMessage ?? LocalizationService.Instance[Messages.ConnectionFailed]
+            );
+        }
+    }
 
     private async Task OpenDbInitializeDialogAsync() =>
-        await OpenResultDialogAsync(
+        await DialogService.ShowInfoDialogAsync(
+            this,
             LocalizationService.Instance[Messages.InitializeDb],
-            true,
-            LocalizationService.Instance[Messages.DbInitializeSuccessful],
-            null
+            LocalizationService.Instance[Messages.DbInitializeSuccessful]
         );
 
     private async Task OpenDbStatusDialogAsync(AppSettingsViewModel viewModel)
@@ -136,19 +133,5 @@ public partial class AppSettingsView : UserControl
         {
             viewModel.InitializeDbCommand.Execute(null);
         }
-    }
-
-    private async Task OpenResultDialogAsync(string title, bool success, string successMessage, string? errorMessage)
-    {
-        await DialogService.ShowAsync(this, window =>
-            new InfoDialog
-            {
-                DialogTitle = title,
-                IconType = success ? IconType.Info : IconType.Warning,
-                Message = success
-                    ? successMessage
-                    : errorMessage ?? LocalizationService.Instance[Messages.ConnectionFailed],
-            }.ShowDialog(window)
-        );
     }
 }

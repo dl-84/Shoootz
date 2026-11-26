@@ -249,6 +249,28 @@ public static class DialogService
         );
     }
 
+    public static async Task ShowInfoDialogAsync(UserControl view, string title, string message)
+    {
+        if (TopLevel.GetTopLevel(view) is not Window window)
+        {
+            return;
+        }
+
+        await ShowInfoDialogAsync(window, title, message);
+    }
+
+    public static async Task ShowInfoDialogAsync(Window window, string title, string message)
+    {
+        await ShowAsync(window, dialogWindow =>
+            new InfoDialog
+            {
+                DialogTitle = title,
+                IconType = IconType.Info,
+                Message = message,
+            }.ShowDialog(dialogWindow)
+        );
+    }
+
     public static async Task<bool> ShowUnsavedChangesDialogAsync(Window window)
     {
         bool? result = await ShowAsync(window, dialogWindow =>

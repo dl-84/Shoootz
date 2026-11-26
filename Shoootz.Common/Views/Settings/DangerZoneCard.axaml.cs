@@ -4,8 +4,6 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Controls.ContentDialog;
-using Controls.InfoDialog;
-using Controls.InfoDialog.Enum;
 using Controls.JsonEditor;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -125,17 +123,12 @@ public partial class DangerZoneCard : UserControl
         }
     }
 
-    private async Task OpenDeleteAllDialogAsync()
-    {
-        await DialogService.ShowAsync(this, window =>
-            new InfoDialog
-            {
-                DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteAll)],
-                IconType = IconType.Info,
-                Message = LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)],
-            }.ShowDialog(window)
+    private async Task OpenDeleteAllDialogAsync() =>
+        await DialogService.ShowInfoDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.DeleteAll)],
+            LocalizationService.Instance[nameof(Messages.DeleteAllSuccessful)]
         );
-    }
 
     private async Task OpenReadSettingsFileFailedDialogAsync(string message)
     {
