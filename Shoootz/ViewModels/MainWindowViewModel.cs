@@ -7,7 +7,6 @@ using Result;
 using SettingsStore;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Database;
@@ -24,7 +23,7 @@ using Shoootz.Views.Types;
 
 namespace Shoootz.ViewModels;
 
-internal partial class MainWindowViewModel : Common.ViewModels.Base.MainWindowViewModelBase<NavigationPageType, SettingsModel>
+internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationPageType, SettingsModel>
 {
     private readonly IConnectionTester _connectionTester;
 
@@ -164,7 +163,7 @@ internal partial class MainWindowViewModel : Common.ViewModels.Base.MainWindowVi
         }
     }
 
-    protected override ViewModelBase? CreateView(NavigationPageType pageType)
+    protected sealed override ViewModelBase? CreateView(NavigationPageType pageType)
     {
         return pageType switch
         {

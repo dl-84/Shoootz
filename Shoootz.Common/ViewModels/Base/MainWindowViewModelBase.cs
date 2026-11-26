@@ -48,7 +48,10 @@ public abstract partial class MainWindowViewModelBase<TPage, TSettings>(ISetting
         }
     }
 
-    void INavigationHost.NavigateTo(Enum pageType) => NavigateTo((TPage)pageType);
+    void INavigationHost.NavigateTo(Enum pageType)
+    {
+        NavigateTo((TPage)pageType);
+    }
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {

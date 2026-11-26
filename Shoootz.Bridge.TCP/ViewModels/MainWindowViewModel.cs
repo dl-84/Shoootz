@@ -6,13 +6,12 @@ using Shoootz.Bridge.TCP.ViewModels.General;
 using Shoootz.Bridge.TCP.ViewModels.Info;
 using Shoootz.Bridge.TCP.ViewModels.Settings;
 using Shoootz.Bridge.TCP.Views.Types;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP.ViewModels;
 
-internal partial class MainWindowViewModel : Common.ViewModels.Base.MainWindowViewModelBase<NavigationPageType, SettingsModel>
+internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationPageType, SettingsModel>
 {
     private readonly IServiceProvider _serviceProvider;
 
@@ -25,7 +24,7 @@ internal partial class MainWindowViewModel : Common.ViewModels.Base.MainWindowVi
         CurrentNavigationPageType = NavigationPageType.General;
     }
 
-    protected override ViewModelBase? CreateView(NavigationPageType pageType)
+    protected sealed override ViewModelBase? CreateView(NavigationPageType pageType)
     {
         return pageType switch
         {
