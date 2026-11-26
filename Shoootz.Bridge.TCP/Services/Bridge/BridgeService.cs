@@ -9,6 +9,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using SettingsStore;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Common.Extensions;
+using Shoootz.Common.Factory;
 
 namespace Shoootz.Bridge.TCP.Services.Bridge;
 
@@ -136,9 +137,7 @@ internal partial class BridgeService : ObservableObject, IBridgeService
 
     private async Task RelayUdpToTcpAsync(int port, CancellationToken cancellationToken)
     {
-        using UdpClient udpClient = new();
-        udpClient.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-        udpClient.Client.Bind(new IPEndPoint(IPAddress.Any, port));
+        using UdpClient udpClient = UdpClientFactory.CreateBound(port);
 
         int packetsRelayed = 0;
 
@@ -159,19 +158,13 @@ internal partial class BridgeService : ObservableObject, IBridgeService
                 continue;
             }
 
-            byte[] lengthPrefix = BitConverter.GetBytes(result.Buffer.Length);
-
-            if (BitConverter.IsLittleEndian)
-            {
-                Array.Reverse(lengthPrefix);
-            }
+            byte[] message = result.Buffer.ToBridgeMessage();
 
             foreach ((Guid clientId, NetworkStream stream) in _clients)
             {
                 try
                 {
-                    await stream.WriteAsync(lengthPrefix, cancellationToken);
-                    await stream.WriteAsync(result.Buffer, cancellationToken);
+                    await stream.WriteAsync(message, cancellationToken);
                 }
                 catch (Exception)
                 {

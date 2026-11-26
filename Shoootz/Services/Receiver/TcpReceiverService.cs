@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Result;
 using Result.Types;
 using SettingsStore;
+using Shoootz.Common.Extensions;
 using Shoootz.Models.Error;
 using Shoootz.Models.Settings;
 
@@ -25,11 +26,7 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
             TcpClient client = new();
             using CancellationTokenSource timeoutCts = new(ConnectTimeoutMilliseconds);
 
-            await client.ConnectAsync(
-                settings.Current.Receiver.Host ?? string.Empty,
-                settings.Current.Receiver.Port,
-                timeoutCts.Token
-            );
+            await client.ConnectAsync(settings.Current.Receiver.Host, settings.Current.Receiver.Port, timeoutCts.Token);
 
             _client = client;
 
@@ -57,7 +54,7 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         try
         {
             using TcpClient client = new();
-            client.Connect(settings.Current.Receiver.Host ?? string.Empty, settings.Current.Receiver.Port);
+            client.Connect(settings.Current.Receiver.Host, settings.Current.Receiver.Port);
 
             return true;
         }
@@ -72,20 +69,10 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         try
         {
             NetworkStream stream = client.GetStream();
-            byte[] lengthBuffer = new byte[4];
 
             while (!cancellationToken.IsCancellationRequested)
             {
-                await stream.ReadExactlyAsync(lengthBuffer, cancellationToken);
-
-                if (BitConverter.IsLittleEndian)
-                {
-                    Array.Reverse(lengthBuffer);
-                }
-
-                byte[] payload = new byte[BitConverter.ToInt32(lengthBuffer, 0)];
-                await stream.ReadExactlyAsync(payload, cancellationToken);
-
+                byte[] payload = await stream.ReadBridgeMessageAsync(cancellationToken);
                 RaiseShotRawDataReceived(payload);
             }
         }

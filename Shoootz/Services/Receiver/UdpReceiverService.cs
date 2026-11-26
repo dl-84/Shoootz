@@ -1,11 +1,11 @@
 using System;
-using System.Net;
 using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using Result;
 using Result.Types;
 using SettingsStore;
+using Shoootz.Common.Factory;
 using Shoootz.Models.Error;
 using Shoootz.Models.Settings;
 
@@ -21,9 +21,7 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
 
         try
         {
-            UdpClient client = new();
-            client.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-            client.Client.Bind(new IPEndPoint(IPAddress.Any, settings.Current.Receiver.Port));
+            UdpClient client = UdpClientFactory.CreateBound(settings.Current.Receiver.Port);
             _client = client;
 
             CancellationToken cancellationToken = StartListening();
