@@ -7,7 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="vm:AppSettingsViewModel">
 
-    <Grid Margin="16,0,16,16"
+    <Grid Classes="page-content"
           RowDefinitions="Auto,*">
 
         <TextBlock Classes="h3"
@@ -54,7 +54,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{extensions:Localization AutoConnectTitle}" />
@@ -71,7 +71,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{extensions:Localization UdpPort}" />
@@ -92,7 +92,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{extensions:Localization TcpPort}" />

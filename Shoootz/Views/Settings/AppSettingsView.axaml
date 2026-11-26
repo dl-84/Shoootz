@@ -12,7 +12,7 @@
         <loc:EnumConverter x:Key="ReceiverTypeConverter" />
     </UserControl.Resources>
 
-    <Grid Margin="16,0,16,16"
+    <Grid Classes="page-content"
           RowDefinitions="Auto,*">
 
         <TextBlock Classes="h3"
@@ -73,7 +73,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization AutoConnectTitle}" />
@@ -90,7 +90,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization Transmission}" />
@@ -114,7 +114,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization Host}" />
@@ -133,7 +133,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization Port}" />
@@ -193,7 +193,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization Schema}" />
@@ -257,7 +257,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization Provider}" />
@@ -275,7 +275,7 @@
                             <Grid Classes="settings-row"
                                   ColumnDefinitions="*,Auto">
                                 <StackPanel Grid.Column="0"
-                                            Spacing="2"
+                                            Spacing="{DynamicResource SpacingXSmall}"
                                             VerticalAlignment="Center">
                                     <TextBlock Classes="settings-row-label"
                                                Text="{common:Localization ConnectionString}" />

@@ -14,7 +14,7 @@
         <loc:EnumConverter x:Key="GenderTypeConverter" />
     </UserControl.Resources>
 
-    <Grid Margin="16,0,16,16"
+    <Grid Classes="page-content"
           RowDefinitions="Auto,Auto,*">
 
         <TextBlock Classes="h3"

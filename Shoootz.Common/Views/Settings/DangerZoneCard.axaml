@@ -9,7 +9,7 @@
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0"
-                        Spacing="2"
+                        Spacing="{DynamicResource SpacingXSmall}"
                         VerticalAlignment="Center">
                 <TextBlock Classes="settings-row-label"
                            Text="{extensions:Localization OpenFolder}" />
@@ -27,7 +27,7 @@
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0"
-                        Spacing="2"
+                        Spacing="{DynamicResource SpacingXSmall}"
                         VerticalAlignment="Center">
                 <TextBlock Classes="settings-row-label"
                            Text="{extensions:Localization ShowSettings}" />
@@ -45,7 +45,7 @@
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0"
-                        Spacing="2"
+                        Spacing="{DynamicResource SpacingXSmall}"
                         VerticalAlignment="Center">
                 <TextBlock Classes="settings-row-label"
                            Text="{extensions:Localization DeleteSettingsFile}" />
@@ -63,7 +63,7 @@
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
             <StackPanel Grid.Column="0"
-                        Spacing="2"
+                        Spacing="{DynamicResource SpacingXSmall}"
                         VerticalAlignment="Center">
                 <TextBlock Classes="settings-row-label"
                            Text="{extensions:Localization DeleteAll}" />
