@@ -57,13 +57,7 @@ public partial class ClubsView : UserControl
             && (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is { DataContext: ClubModel club }
         )
         {
-            _ = OpenClubNameDialogAsync(
-                club.Name,
-                string.Format(LocalizationService.Instance[nameof(Messages.EditClubTitle)], club.Id),
-                nameof(Messages.Save),
-                isEdit: true,
-                onConfirmed: name => viewModel.ExecuteRenameClubAsync(club, name)
-            );
+            _ = OpenEditClubDialogAsync(viewModel, club);
         }
     }
 
@@ -87,13 +81,7 @@ public partial class ClubsView : UserControl
     {
         if (DataContext is ClubsViewModel { SelectedClub: { } club } viewModel)
         {
-            _ = OpenClubNameDialogAsync(
-                club.Name,
-                string.Format(LocalizationService.Instance[nameof(Messages.EditClubTitle)], club.Id),
-                nameof(Messages.Save),
-                isEdit: true,
-                onConfirmed: name => viewModel.ExecuteRenameClubAsync(club, name)
-            );
+            _ = OpenEditClubDialogAsync(viewModel, club);
         }
     }
 
@@ -161,5 +149,16 @@ public partial class ClubsView : UserControl
         {
             viewModel.SelectedClub = null;
         }
+    }
+
+    private async Task OpenEditClubDialogAsync(ClubsViewModel viewModel, ClubModel club)
+    {
+        await OpenClubNameDialogAsync(
+            club.Name,
+            string.Format(LocalizationService.Instance[nameof(Messages.EditClubTitle)], club.Id),
+            nameof(Messages.Save),
+            isEdit: true,
+            onConfirmed: name => viewModel.ExecuteRenameClubAsync(club, name)
+        );
     }
 }
