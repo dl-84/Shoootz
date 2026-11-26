@@ -25,7 +25,7 @@ internal class DataProcessor(
     IStoreService dbService
 ) : IDataProcessor, IDisposable
 {
-    private const int MaxRawLogEntries = 300;
+    public const int MaxRawLogEntries = 300;
 
     private readonly CancellationTokenSource _cancellationTokenSource = new();
 

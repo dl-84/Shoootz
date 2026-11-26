@@ -69,9 +69,19 @@ internal partial class LoggingViewModel : ViewModelBase, IDisposable
         _dataProcessor.RawDataLogged -= OnRawDataLogged;
     }
 
+    private void AddLogEntry(UdpRawModel entry)
+    {
+        Logs.Insert(0, entry);
+
+        if (Logs.Count > DataProcessor.MaxRawLogEntries)
+        {
+            Logs.RemoveAt(Logs.Count - 1);
+        }
+    }
+
     private void OnRawDataLogged(object? sender, UdpRawModel entry)
     {
-        Dispatcher.UIThread.Post(() => Logs.Insert(0, entry));
+        Dispatcher.UIThread.Post(() => AddLogEntry(entry));
     }
 
     private void OnTimerTick(object? sender, EventArgs e)
