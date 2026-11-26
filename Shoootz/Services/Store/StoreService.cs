@@ -337,6 +337,8 @@ internal class StoreService(
     public Task<Result<Unit, StoreSaveErrorModel>> SaveManualShotsAsync(IReadOnlyCollection<ShotModel> shots) =>
         SaveAsync(async context =>
         {
+            List<ShotEntity> entities = [];
+
             foreach (ShotModel shot in shots)
             {
                 ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
@@ -346,11 +348,18 @@ internal class StoreService(
                 entity.Source = Shoootz.Store.Types.ShotSourceType.Manual;
 
                 context.Shots.Add(entity);
-                await context.SaveChangesAsync().ConfigureAwait(false);
-
-                await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
-                await context.SaveChangesAsync().ConfigureAwait(false);
+                entities.Add(entity);
             }
+
+            // The checksums need the shot ids, which the database generates on save.
+            await context.SaveChangesAsync().ConfigureAwait(false);
+
+            foreach (ShotEntity entity in entities)
+            {
+                shotChecksumService.Add(context, entity);
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
 
             return Unit.Value;
         });
@@ -394,7 +403,7 @@ internal class StoreService(
             context.Shots.Add(entity);
             await context.SaveChangesAsync().ConfigureAwait(false);
 
-            await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
+            shotChecksumService.Add(context, entity);
             await context.SaveChangesAsync().ConfigureAwait(false);
 
             return Unit.Value;
@@ -415,9 +424,9 @@ internal class StoreService(
             return null;
         }
 
-        ClubEntity? entity = await context
-            .Clubs.FirstOrDefaultAsync(club => club.Name == clubName)
-            .ConfigureAwait(false);
+        // Local first: a club added earlier in the same unsaved batch is not in the database yet.
+        ClubEntity? entity = context.Clubs.Local.FirstOrDefault(club => club.Name == clubName)
+            ?? await context.Clubs.FirstOrDefaultAsync(club => club.Name == clubName).ConfigureAwait(false);
 
         if (entity is null)
         {

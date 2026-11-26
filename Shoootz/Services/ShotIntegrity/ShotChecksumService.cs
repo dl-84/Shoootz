@@ -14,19 +14,24 @@ namespace Shoootz.Services.ShotIntegrity;
 
 internal class ShotChecksumService : IShotChecksumService
 {
+    private static readonly byte[] SecretBytes = Encoding.UTF8.GetBytes(ShotHashSecret.Value);
+
+    public void Add(AppDbContext context, ShotEntity shot)
+    {
+        context.ShotChecksums.Add(new ShotChecksumEntity { Hash = ComputeHash(shot), ShotId = shot.Id });
+    }
+
     public async Task StoreAsync(AppDbContext context, ShotEntity shot)
     {
-        string hash = ComputeHash(shot);
-
         ShotChecksumEntity? entity = await context.ShotChecksums.FindAsync(shot.Id).ConfigureAwait(false);
 
         if (entity is null)
         {
-            context.ShotChecksums.Add(new ShotChecksumEntity { Hash = hash, ShotId = shot.Id });
+            Add(context, shot);
         }
         else
         {
-            entity.Hash = hash;
+            entity.Hash = ComputeHash(shot);
         }
     }
 
@@ -89,11 +94,7 @@ internal class ShotChecksumService : IShotChecksumService
             shot.Source
         );
 
-        byte[] secretBytes = Encoding.UTF8.GetBytes(ShotHashSecret.Value);
-        byte[] contentBytes = Encoding.UTF8.GetBytes(content);
-
-        using HMACSHA256 hmac = new(secretBytes);
-        byte[] hashBytes = hmac.ComputeHash(contentBytes);
+        byte[] hashBytes = HMACSHA256.HashData(SecretBytes, Encoding.UTF8.GetBytes(content));
 
         return Convert.ToHexString(hashBytes);
     }

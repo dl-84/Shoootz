@@ -8,6 +8,8 @@ namespace Shoootz.Services.ShotIntegrity;
 
 internal interface IShotChecksumService
 {
+    void Add(AppDbContext context, ShotEntity shot);
+
     Task StoreAsync(AppDbContext context, ShotEntity shot);
 
     Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context);
