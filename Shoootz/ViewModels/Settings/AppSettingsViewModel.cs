@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,7 +11,6 @@ using Shoootz.Common.Extensions;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Interface;
 using Shoootz.Common.ViewModels.Settings;
@@ -79,7 +77,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         Language = new LanguageCardViewModel<SettingsModel>(languageService, localizationService, settingsStore);
 
         AutoConnect = _settingsStore.Current.Receiver.AutoConnect;
-        Host = _settingsStore.Current.Receiver.Host ?? string.Empty;
+        Host = _settingsStore.Current.Receiver.Host;
         IsUdpListening = udpReceiverService.IsListening || tcpReceiverService.IsListening;
         Port = _settingsStore.Current.Receiver.Port.ToString();
         SelectedProvider = _settingsStore.Current.DatabaseConnection.Provider;
@@ -213,7 +211,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     {
         string? error = await _storeService.InitializeAndConnectAsync();
 
-        // Dont delete, keeps the waiting dialog visible.
+        // Don't delete, keeps the waiting dialog visible.
         await Task.Delay(2000);
 
         await RefreshDbStatusAsync();
@@ -231,7 +229,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
             || ConnectionString != _settingsStore.Current.DatabaseConnection.ConnectionString
             || (
                 SelectedReceiverType == ReceiverType.Tcp
-                && Host != (_settingsStore.Current.Receiver.Host ?? string.Empty)
+                && Host != _settingsStore.Current.Receiver.Host
             )
             || Port != _settingsStore.Current.Receiver.Port.ToString()
             || SelectedProvider != _settingsStore.Current.DatabaseConnection.Provider
@@ -320,8 +318,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     private void OnStoreConnectionChanged(object? sender, EventArgs e) => IsDbConnected = _storeService.IsConnected;
 
-    private void OnUdpListeningChanged(object? sender, bool isListening) =>
-        Dispatcher.UIThread.Post(() => IsUdpListening = isListening);
+    private void OnUdpListeningChanged(object? sender, bool isListening) => IsUdpListening = isListening;
 
     private async Task RefreshDbStatusAsync()
     {

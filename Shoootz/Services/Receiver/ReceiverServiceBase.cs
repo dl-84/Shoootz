@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia.Threading;
 using Result;
 using Result.Types;
 using Shoootz.Models.Error;
@@ -41,7 +42,9 @@ internal abstract class ReceiverServiceBase : IReceiverService
         }
 
         IsListening = value;
-        IsListeningChanged?.Invoke(this, value);
+
+        // Raised on the UI thread, the reception loops run on background threads and subscribers update bindings.
+        Dispatcher.UIThread.Post(() => IsListeningChanged?.Invoke(this, value));
     }
 
     protected CancellationToken StartListening()

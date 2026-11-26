@@ -1,6 +1,5 @@
 using System;
 using System.Threading.Tasks;
-using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Result;
@@ -66,10 +65,8 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
         _tcpListenerService = tcpListenerService;
         _udpListenerService = udpListenerService;
 
-        _tcpListenerService.IsListeningChanged += (_, isListening) =>
-            Dispatcher.UIThread.Post(() => IsReceiverConnected = isListening);
-        _udpListenerService.IsListeningChanged += (_, isListening) =>
-            Dispatcher.UIThread.Post(() => IsReceiverConnected = isListening);
+        _tcpListenerService.IsListeningChanged += (_, isListening) => IsReceiverConnected = isListening;
+        _udpListenerService.IsListeningChanged += (_, isListening) => IsReceiverConnected = isListening;
 
         _storeService = storeService;
         IsDbConnected = _storeService.IsConnected;
