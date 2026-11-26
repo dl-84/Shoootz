@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.ViewModels.Services;
 

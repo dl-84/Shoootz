@@ -8,6 +8,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.LogicalTree;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Interface;
 
 namespace Shoootz.Common.Views;
 

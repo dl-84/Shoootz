@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.Common.ViewModels.Settings;
 

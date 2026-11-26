@@ -1,17 +1,14 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Result;
 using SettingsStore;
-using SettingsStore.Types;
 using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Database;
 using Shoootz.Models.Settings;
@@ -27,7 +24,7 @@ using Shoootz.Views.Types;
 
 namespace Shoootz.ViewModels;
 
-internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INavigationHost
+internal partial class MainWindowViewModel : Common.ViewModels.Base.MainWindowViewModelBase<NavigationPageType, SettingsModel>
 {
     private readonly IConnectionTester _connectionTester;
 
@@ -52,6 +49,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INaviga
         [FromKeyedServices(ReceiverType.Tcp)] IReceiverService tcpListenerService,
         [FromKeyedServices(ReceiverType.Udp)] IReceiverService udpListenerService
     )
+        : base(settingsStore)
     {
         _connectionTester = connectionTester;
         _localizationService = localizationService;
@@ -84,18 +82,9 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INaviga
 
     public event Action<bool>? DbStatusDialogRequested;
 
-    Enum INavigationHost.CurrentNavigationPageType => CurrentNavigationPageType;
-
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ReceiverTypeText))]
     public partial ReceiverType ConfiguredReceiverType { get; set; }
-
-    [ObservableProperty]
-    public partial NavigationPageType CurrentNavigationPageType { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsNavbarEnabled))]
-    public partial ViewModelBase CurrentPage { get; set; }
 
     public string DbBadgeText
     {
@@ -116,11 +105,6 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INaviga
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(DbBadgeText))]
     public partial bool IsDbConnected { get; set; }
-
-    [ObservableProperty]
-    public partial bool IsDialogOpen { get; set; }
-
-    public bool IsNavbarEnabled => CurrentPage is not Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ReceiverBadgeText))]
@@ -180,37 +164,7 @@ internal partial class MainWindowViewModel : ViewModelBase, IDialogHost, INaviga
         }
     }
 
-    public void NavigateTo(NavigationPageType pageType)
-    {
-        ViewModelBase? next = CreateView(pageType);
-
-        if (next is null)
-        {
-            return;
-        }
-
-        ViewModelBase previous = CurrentPage;
-        CurrentPage = next;
-        CurrentNavigationPageType = pageType;
-
-        if (!ReferenceEquals(previous, CurrentPage) && previous is IDisposable disposable)
-        {
-            disposable.Dispose();
-        }
-    }
-
-    void INavigationHost.NavigateTo(Enum pageType) => NavigateTo((NavigationPageType)pageType);
-
-    public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
-    {
-        CurrentPage = new Common.ViewModels.Error.SettingsErrorViewModel<SettingsModel>(_settingsStore)
-        {
-            EditorContent = settings,
-            ErrorMessages = settingsErrors.Select(settingsError => settingsError.Message).ToList(),
-        };
-    }
-
-    private ViewModelBase? CreateView(NavigationPageType pageType)
+    protected override ViewModelBase? CreateView(NavigationPageType pageType)
     {
         return pageType switch
         {

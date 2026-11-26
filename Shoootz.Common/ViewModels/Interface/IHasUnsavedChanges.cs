@@ -1,4 +1,4 @@
-namespace Shoootz.Common.ViewModels;
+namespace Shoootz.Common.ViewModels.Interface;
 
 public interface IHasUnsavedChanges
 {

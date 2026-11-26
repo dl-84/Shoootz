@@ -3,6 +3,7 @@ using System.Reflection;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Error;
 
 namespace Shoootz.Common.Views;

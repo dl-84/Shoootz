@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Controls.LicenseTable.Models;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.Common.ViewModels.Info;
 

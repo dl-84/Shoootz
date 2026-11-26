@@ -7,6 +7,7 @@ using CommunityToolkit.Mvvm.Input;
 using SettingsStore;
 using SettingsStore.Services;
 using SettingsStore.Types;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.Common.ViewModels.Error;
 

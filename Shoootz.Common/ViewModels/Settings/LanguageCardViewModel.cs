@@ -5,6 +5,7 @@ using SettingsStore;
 using Shoootz.Common.Models.Language;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.Common.ViewModels.Settings;
 

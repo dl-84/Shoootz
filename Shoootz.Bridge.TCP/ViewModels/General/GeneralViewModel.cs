@@ -9,6 +9,7 @@ using Shoootz.Bridge.TCP.Services.Bridge;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.Bridge.TCP.ViewModels.General;
 

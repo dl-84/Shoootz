@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
 using Shoootz.Models.Udp;
 using Shoootz.Services.Data;
 

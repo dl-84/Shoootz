@@ -13,6 +13,8 @@ using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels;
+using Shoootz.Common.ViewModels.Base;
+using Shoootz.Common.ViewModels.Interface;
 using Shoootz.Common.ViewModels.Settings;
 using Shoootz.Models.Database;
 using Shoootz.Models.Error;
