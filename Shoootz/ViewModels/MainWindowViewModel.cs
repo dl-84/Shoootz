@@ -128,20 +128,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
 
     public string ReceiverTypeText => ConfiguredReceiverType.ToString().ToUpperInvariant();
 
-    public async Task<string?> ApplyDbUpdateAsync()
-    {
-        try
-        {
-            await _storeService.InitializeAsync();
-            _storeService.Connect();
-
-            return null;
-        }
-        catch (Exception exception)
-        {
-            return exception.Message;
-        }
-    }
+    public Task<string?> ApplyDbUpdateAsync() => _storeService.InitializeAndConnectAsync();
 
     public async Task CheckDbConnectionAsync()
     {

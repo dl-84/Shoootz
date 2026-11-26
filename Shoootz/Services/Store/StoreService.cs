@@ -9,6 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using Result;
 using Result.Types;
 using SettingsStore;
+using Shoootz.Common.Resources.Lang;
+using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Club;
 using Shoootz.Models.Database;
 using Shoootz.Models.Error;
@@ -364,13 +366,28 @@ internal class StoreService(
         }
     }
 
-    public async Task InitializeAsync()
+    public async Task<string?> InitializeAndConnectAsync()
     {
-        SqliteConnection.ClearAllPools();
-
-        await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
+        try
         {
-            await context.Database.MigrateAsync().ConfigureAwait(false);
+            SqliteConnection.ClearAllPools();
+
+            await using (AppDbContext context = await contextFactory.CreateDbContextAsync())
+            {
+                await context.Database.MigrateAsync();
+            }
+
+            if (await GetDbStatusAsync() == DbStatusType.NotInitialized)
+            {
+                return LocalizationService.Instance[Messages.ConnectionFailed];
+            }
+
+            Connect();
+            return null;
+        }
+        catch (Exception exception)
+        {
+            return exception.Message;
         }
     }
 

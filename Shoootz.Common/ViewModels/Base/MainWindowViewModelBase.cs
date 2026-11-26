@@ -11,7 +11,9 @@ using Shoootz.Common.ViewModels.Interface;
 namespace Shoootz.Common.ViewModels.Base;
 
 public abstract partial class MainWindowViewModelBase<TPage, TSettings>(ISettingsStore<TSettings> settingsStore)
-    : ViewModelBase, IDialogHost, INavigationHost
+    : ViewModelBase,
+        IDialogHost,
+        INavigationHost
     where TPage : struct, Enum
     where TSettings : class, new()
 {

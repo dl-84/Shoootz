@@ -208,32 +208,14 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public async Task<string?> InitializeDatabaseAsync()
     {
-        bool connectAfterSuccess = !IsDbConnected;
+        string? error = await _storeService.InitializeAndConnectAsync();
 
-        try
-        {
-            await _storeService.InitializeAsync();
-            await Task.Delay(2000);
+        // Dont delete, keeps the waiting dialog visible.
+        await Task.Delay(2000);
 
-            DbStatusType = await _storeService.GetDbStatusAsync();
-            InitializeDbCommand.NotifyCanExecuteChanged();
+        await RefreshDbStatusAsync();
 
-            switch (connectAfterSuccess)
-            {
-                case true when DbStatusType == DbStatusType.NotInitialized:
-                    return LocalizationService.Instance[Messages.ConnectionFailed];
-
-                case true:
-                    _storeService.Connect();
-                    break;
-            }
-
-            return null;
-        }
-        catch (Exception exception)
-        {
-            return exception.Message;
-        }
+        return error;
     }
 
     private bool CanInitializeDb() => IsInitializeDbEnabled;
