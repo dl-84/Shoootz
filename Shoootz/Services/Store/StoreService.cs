@@ -252,8 +252,7 @@ internal class StoreService(
         ReadAsync<List<ShooterModel>>(async context =>
         {
             List<ShooterModel> shooters = await context
-                .Shooters.Include(shooter => shooter.Club)
-                .OrderBy(shooter => shooter.Lastname)
+                .Shooters.OrderBy(shooter => shooter.Lastname)
                 .ThenBy(shooter => shooter.Firstname)
                 .Select(shooter => new ShooterModel
                 {

@@ -19,7 +19,7 @@
 
     <TrayIcon.Icons>
         <TrayIcons>
-            <TrayIcon Clicked="OnTrayIconClicked"
+            <TrayIcon Clicked="OnTrayShowClicked"
                       Icon="/Assets/Logo.png"
                       ToolTipText="Shoootz TCP Bridge">
                 <TrayIcon.Menu>

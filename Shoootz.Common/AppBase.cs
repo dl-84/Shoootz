@@ -40,11 +40,6 @@ public class AppBase : Application
         _desktop?.Shutdown();
     }
 
-    protected void OnTrayIconClicked(object? sender, EventArgs e)
-    {
-        ShowMainWindow();
-    }
-
     protected void OnTrayShowClicked(object? sender, EventArgs e)
     {
         ShowMainWindow();

@@ -80,7 +80,7 @@ public class App : AppBase
             [
                 new PackageModel(
                     serviceProvider.GetRequiredService<ILocalizationService>()["Database"],
-                    serviceProvider.GetService<IStoreService>()?.DbVersion ?? "n/a",
+                    serviceProvider.GetRequiredService<IStoreService>().DbVersion,
                     LicenseService.LicenseType,
                     null,
                     null,

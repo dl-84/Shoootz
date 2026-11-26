@@ -20,7 +20,7 @@
 
     <TrayIcon.Icons>
         <TrayIcons>
-            <TrayIcon Clicked="OnTrayIconClicked"
+            <TrayIcon Clicked="OnTrayShowClicked"
                       Icon="/Assets/Logo/Logo.png"
                       ToolTipText="Shoootz">
                 <TrayIcon.Menu>
