@@ -227,10 +227,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         && (
             AutoConnect != _settingsStore.Current.Receiver.AutoConnect
             || ConnectionString != _settingsStore.Current.DatabaseConnection.ConnectionString
-            || (
-                SelectedReceiverType == ReceiverType.Tcp
-                && Host != _settingsStore.Current.Receiver.Host
-            )
+            || (SelectedReceiverType == ReceiverType.Tcp && Host != _settingsStore.Current.Receiver.Host)
             || Port != _settingsStore.Current.Receiver.Port.ToString()
             || SelectedProvider != _settingsStore.Current.DatabaseConnection.Provider
             || SelectedReceiverType != _settingsStore.Current.Receiver.Type

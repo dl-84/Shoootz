@@ -15,27 +15,17 @@ namespace Shoootz.Common.Services.Dialog;
 public static class DialogService
 {
     public static async Task<string?> RunWithWaitingDialogAsync(
-        UserControl view,
+        Visual visual,
         string waitingTitle,
         string waitingMessage,
         Func<Task<string?>> operation
     )
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
+        if (TopLevel.GetTopLevel(visual) is not Window window)
         {
             return null;
         }
 
-        return await RunWithWaitingDialogAsync(window, waitingTitle, waitingMessage, operation);
-    }
-
-    public static async Task<string?> RunWithWaitingDialogAsync(
-        Window window,
-        string waitingTitle,
-        string waitingMessage,
-        Func<Task<string?>> operation
-    )
-    {
         IDialogHost? dialogHost = window.DataContext as IDialogHost;
         WaitingDialog waitingDialog = new() { DialogTitle = waitingTitle, Message = waitingMessage };
         string? errorMessage;
@@ -61,37 +51,22 @@ public static class DialogService
         return errorMessage;
     }
 
-    public static async Task ShowAsync(UserControl view, Func<Window, Task> showDialog)
+    public static async Task ShowAsync(Visual visual, Func<Window, Task> showDialog)
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return;
-        }
-
-        await ShowAsync(window, showDialog);
-    }
-
-    public static async Task ShowAsync(Window window, Func<Window, Task> showDialog)
-    {
-        await ShowAsync<object?>(window, async w =>
+        await ShowAsync<object?>(visual, async w =>
         {
             await showDialog(w);
             return null;
         });
     }
 
-    public static async Task<TResult?> ShowAsync<TResult>(UserControl view, Func<Window, Task<TResult>> showDialog)
+    public static async Task<TResult?> ShowAsync<TResult>(Visual visual, Func<Window, Task<TResult>> showDialog)
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
+        if (TopLevel.GetTopLevel(visual) is not Window window)
         {
             return default;
         }
 
-        return await ShowAsync(window, showDialog);
-    }
-
-    public static async Task<TResult?> ShowAsync<TResult>(Window window, Func<Window, Task<TResult>> showDialog)
-    {
         IDialogHost? dialogHost = window.DataContext as IDialogHost;
 
         try
@@ -107,7 +82,7 @@ public static class DialogService
     }
 
     public static async Task<bool> ShowConfirmDialogAsync(
-        UserControl view,
+        Visual visual,
         string title,
         string message,
         string submitText,
@@ -115,24 +90,7 @@ public static class DialogService
         bool isDanger = false
     )
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return false;
-        }
-
-        return await ShowConfirmDialogAsync(window, title, message, submitText, submitIcon, isDanger);
-    }
-
-    public static async Task<bool> ShowConfirmDialogAsync(
-        Window window,
-        string title,
-        string message,
-        string submitText,
-        Geometry? submitIcon,
-        bool isDanger = false
-    )
-    {
-        bool? result = await ShowAsync(window, dialogWindow =>
+        bool? result = await ShowAsync(visual, dialogWindow =>
             new ContentDialog
             {
                 DialogContent = new TextBlock
@@ -152,17 +110,7 @@ public static class DialogService
         return result == true;
     }
 
-    public static async Task<bool> ShowDbStatusDialogAsync(UserControl view, bool isUpdate)
-    {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return false;
-        }
-
-        return await ShowDbStatusDialogAsync(window, isUpdate);
-    }
-
-    public static async Task<bool> ShowDbStatusDialogAsync(Window window, bool isUpdate)
+    public static async Task<bool> ShowDbStatusDialogAsync(Visual visual, bool isUpdate)
     {
         string title = LocalizationService.Instance[
             isUpdate ? Messages.DbPendingMigrationsTitle : Messages.DbNotInitializedDialogTitle
@@ -176,22 +124,12 @@ public static class DialogService
         Geometry? submitIcon =
             Application.Current?.FindResource(isUpdate ? "RefreshCwOutlineIcon" : "DatabaseOutlineIcon") as Geometry;
 
-        return await ShowConfirmDialogAsync(window, title, message, submitText, submitIcon);
+        return await ShowConfirmDialogAsync(visual, title, message, submitText, submitIcon);
     }
 
-    public static async Task<bool> ShowDeleteConfirmDialogAsync(UserControl view, string title, object content)
+    public static async Task<bool> ShowDeleteConfirmDialogAsync(Visual visual, string title, object content)
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return false;
-        }
-
-        return await ShowDeleteConfirmDialogAsync(window, title, content);
-    }
-
-    public static async Task<bool> ShowDeleteConfirmDialogAsync(Window window, string title, object content)
-    {
-        bool? result = await ShowAsync(window, dialogWindow =>
+        bool? result = await ShowAsync(visual, dialogWindow =>
             new ContentDialog
             {
                 DialogContent = content,
@@ -207,19 +145,9 @@ public static class DialogService
         return result == true;
     }
 
-    public static async Task ShowErrorDialogAsync(UserControl view, string message)
+    public static async Task ShowErrorDialogAsync(Visual visual, string message)
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return;
-        }
-
-        await ShowErrorDialogAsync(window, message);
-    }
-
-    public static async Task ShowErrorDialogAsync(Window window, string message)
-    {
-        await ShowAsync(window, dialogWindow =>
+        await ShowAsync(visual, dialogWindow =>
             new InfoDialog
             {
                 DialogTitle = LocalizationService.Instance[nameof(Messages.Error)],
@@ -249,19 +177,9 @@ public static class DialogService
         );
     }
 
-    public static async Task ShowInfoDialogAsync(UserControl view, string title, string message)
+    public static async Task ShowInfoDialogAsync(Visual visual, string title, string message)
     {
-        if (TopLevel.GetTopLevel(view) is not Window window)
-        {
-            return;
-        }
-
-        await ShowInfoDialogAsync(window, title, message);
-    }
-
-    public static async Task ShowInfoDialogAsync(Window window, string title, string message)
-    {
-        await ShowAsync(window, dialogWindow =>
+        await ShowAsync(visual, dialogWindow =>
             new InfoDialog
             {
                 DialogTitle = title,
