@@ -46,12 +46,12 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         base.Disconnect();
     }
 
-    public override Result<bool, ReceiverConnectionErrorModel> TestConnection()
+    public override Result<Unit, ReceiverConnectionErrorModel> TestConnection()
     {
         try
         {
             using UdpClient client = new(settings.Current.Receiver.Port);
-            return true;
+            return Unit.Value;
         }
         catch (Exception exception)
         {

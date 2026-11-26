@@ -49,14 +49,14 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         base.Disconnect();
     }
 
-    public override Result<bool, ReceiverConnectionErrorModel> TestConnection()
+    public override Result<Unit, ReceiverConnectionErrorModel> TestConnection()
     {
         try
         {
             using TcpClient client = new();
             client.Connect(settings.Current.Receiver.Host, settings.Current.Receiver.Port);
 
-            return true;
+            return Unit.Value;
         }
         catch (Exception exception)
         {

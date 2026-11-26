@@ -18,5 +18,5 @@ internal interface IReceiverService : IDisposable
 
     void Disconnect();
 
-    Result<bool, ReceiverConnectionErrorModel> TestConnection();
+    Result<Unit, ReceiverConnectionErrorModel> TestConnection();
 }

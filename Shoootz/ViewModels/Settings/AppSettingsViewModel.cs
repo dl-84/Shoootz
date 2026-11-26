@@ -232,7 +232,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand]
     private async Task ConnectDb()
     {
-        Result<bool, DbConnectionError> result = await _connectionTester.Run(SelectedProvider, ConnectionString);
+        Result<Unit, DbConnectionError> result = await _connectionTester.Run(SelectedProvider, ConnectionString);
 
         await result.Match(
             async _ =>

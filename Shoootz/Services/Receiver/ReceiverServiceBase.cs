@@ -30,7 +30,7 @@ internal abstract class ReceiverServiceBase : IReceiverService
 
     public void Dispose() => Disconnect();
 
-    public abstract Result<bool, ReceiverConnectionErrorModel> TestConnection();
+    public abstract Result<Unit, ReceiverConnectionErrorModel> TestConnection();
 
     protected void RaiseShotRawDataReceived(byte[] data) => ShotRawDataReceived?.Invoke(this, data);
 

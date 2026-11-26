@@ -9,16 +9,16 @@ namespace Shoootz.Store.Services;
 
 public class ConnectionTester : IConnectionTester
 {
-    public Task<Result<bool, DbConnectionError>> Run(ProviderType provider, string connectionString)
+    public Task<Result<Unit, DbConnectionError>> Run(ProviderType provider, string connectionString)
     {
         return provider switch
         {
             ProviderType.PostgreSql => PostgreSql(connectionString),
-            _ => Sqlite(connectionString),
+            _ => Task.FromResult(Sqlite(connectionString)),
         };
     }
 
-    private static async Task<Result<bool, DbConnectionError>> PostgreSql(string connectionString)
+    private static async Task<Result<Unit, DbConnectionError>> PostgreSql(string connectionString)
     {
         try
         {
@@ -29,7 +29,12 @@ public class ConnectionTester : IConnectionTester
             {
                 bool canConnect = await context.Database.CanConnectAsync().ConfigureAwait(false);
 
-                return canConnect ? true : new Error<DbConnectionError>(new DbConnectionError("Connection failed."));
+                if (!canConnect)
+                {
+                    return new Error<DbConnectionError>(new DbConnectionError("Connection failed."));
+                }
+
+                return Unit.Value;
             }
         }
         catch (Exception exception)
@@ -38,7 +43,7 @@ public class ConnectionTester : IConnectionTester
         }
     }
 
-    private static Task<Result<bool, DbConnectionError>> Sqlite(string connectionString)
+    private static Result<Unit, DbConnectionError> Sqlite(string connectionString)
     {
         try
         {
@@ -46,9 +51,7 @@ public class ConnectionTester : IConnectionTester
 
             if (!File.Exists(dataSource))
             {
-                return Task.FromResult<Result<bool, DbConnectionError>>(
-                    new Error<DbConnectionError>(new DbConnectionError($"Database file not found: {dataSource}"))
-                );
+                return new Error<DbConnectionError>(new DbConnectionError($"Database file not found: {dataSource}"));
             }
 
             using (SqliteConnection connection = new SqliteConnection(connectionString))
@@ -59,14 +62,12 @@ public class ConnectionTester : IConnectionTester
                 // Language=SQLite
                 command.CommandText = "SELECT 1";
                 command.ExecuteScalar();
-                return Task.FromResult<Result<bool, DbConnectionError>>(true);
+                return Unit.Value;
             }
         }
         catch (Exception exception)
         {
-            return Task.FromResult<Result<bool, DbConnectionError>>(
-                new Error<DbConnectionError>(new DbConnectionError(exception.Message))
-            );
+            return new Error<DbConnectionError>(new DbConnectionError(exception.Message));
         }
     }
 }

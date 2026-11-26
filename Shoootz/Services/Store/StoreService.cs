@@ -170,11 +170,10 @@ internal class StoreService(
                 .ToListAsync()
                 .ConfigureAwait(false);
 
+            // IDs without a number after the "M" count as 0, so they never raise the maximum.
             int nextNumber =
                 existingIds
-                    .Select(id => int.TryParse(id.AsSpan(1), out int number) ? number : (int?)null)
-                    .Where(number => number is not null)
-                    .Select(number => number!.Value)
+                    .Select(id => int.TryParse(id.AsSpan(1), out int number) ? number : 0)
                     .DefaultIfEmpty(0)
                     .Max() + 1;
 

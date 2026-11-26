@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Result;
+using Result.Types;
 using SettingsStore;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
@@ -129,7 +130,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
 
     public async Task CheckDbConnectionAsync()
     {
-        Result<bool, DbConnectionError> result = await _connectionTester.Run(
+        Result<Unit, DbConnectionError> result = await _connectionTester.Run(
             _settingsStore.Current.DatabaseConnection.Provider,
             _settingsStore.Current.DatabaseConnection.ConnectionString
         );
