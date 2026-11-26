@@ -277,7 +277,8 @@ internal class StoreService(
         ReadAsync<List<ShotModel>>(async context =>
         {
             List<ShotEntity> entities = await context
-                .Shots.Include(s => s.Shooter)
+                .Shots.AsNoTracking()
+                .Include(s => s.Shooter)
                 .Include(s => s.ShotInfo)
                 .ToListAsync()
                 .ConfigureAwait(false);

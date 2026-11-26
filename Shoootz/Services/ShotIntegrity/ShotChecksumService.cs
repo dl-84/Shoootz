@@ -32,9 +32,16 @@ internal class ShotChecksumService : IShotChecksumService
 
     public async Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context)
     {
-        List<ShotEntity> shots = await context.Shots.Include(shot => shot.Shooter).ToListAsync().ConfigureAwait(false);
+        List<ShotEntity> shots = await context
+            .Shots.AsNoTracking()
+            .Include(shot => shot.Shooter)
+            .ToListAsync()
+            .ConfigureAwait(false);
 
-        List<ShotChecksumEntity> checksums = await context.ShotChecksums.ToListAsync().ConfigureAwait(false);
+        List<ShotChecksumEntity> checksums = await context
+            .ShotChecksums.AsNoTracking()
+            .ToListAsync()
+            .ConfigureAwait(false);
 
         Dictionary<int, string> hashByShotId = checksums.ToDictionary(
             checksum => checksum.ShotId,
