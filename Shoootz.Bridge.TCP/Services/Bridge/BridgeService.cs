@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
@@ -160,17 +161,9 @@ internal partial class BridgeService : ObservableObject, IBridgeService
 
             byte[] message = result.Buffer.ToBridgeMessage();
 
-            foreach ((Guid clientId, NetworkStream stream) in _clients)
-            {
-                try
-                {
-                    await stream.WriteAsync(message, cancellationToken);
-                }
-                catch (Exception)
-                {
-                    _clients.TryRemove(clientId, out _);
-                }
-            }
+            await Task.WhenAll(
+                _clients.Select(client => SendToClientAsync(client.Key, client.Value, message, cancellationToken))
+            );
 
             packetsRelayed++;
             int relayedCount = packetsRelayed;
@@ -193,6 +186,23 @@ internal partial class BridgeService : ObservableObject, IBridgeService
             string message = $"{name}: {exception.Message}";
             Dispatcher.UIThread.Post(() => LastError = message);
             await cancellationTokenSource.CancelAsync();
+        }
+    }
+
+    private async Task SendToClientAsync(
+        Guid clientId,
+        NetworkStream stream,
+        byte[] message,
+        CancellationToken cancellationToken
+    )
+    {
+        try
+        {
+            await stream.WriteAsync(message, cancellationToken);
+        }
+        catch (Exception)
+        {
+            _clients.TryRemove(clientId, out _);
         }
     }
 
