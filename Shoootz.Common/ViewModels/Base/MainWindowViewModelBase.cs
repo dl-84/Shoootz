@@ -20,13 +20,13 @@ public abstract partial class MainWindowViewModelBase<TPage, TSettings>(ISetting
     Enum INavigationHost.CurrentNavigationPageType => CurrentNavigationPageType;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsNavbarEnabled))]
     public partial ViewModelBase CurrentPage { get; set; } = null!;
 
     [ObservableProperty]
     public partial bool IsDialogOpen { get; set; }
 
-    public bool IsNavbarEnabled => CurrentPage is not SettingsErrorViewModel<TSettings>;
+    [ObservableProperty]
+    public partial bool IsNavbarEnabled { get; private set; } = true;
 
     [ObservableProperty]
     protected partial TPage CurrentNavigationPageType { get; set; }
@@ -57,6 +57,7 @@ public abstract partial class MainWindowViewModelBase<TPage, TSettings>(ISetting
 
     public void RedirectToSettingsError(List<SettingsError> settingsErrors, string settings)
     {
+        IsNavbarEnabled = false;
         CurrentPage = new SettingsErrorViewModel<TSettings>(settingsStore)
         {
             EditorContent = settings,
