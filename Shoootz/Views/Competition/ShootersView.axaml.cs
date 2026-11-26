@@ -4,14 +4,12 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Extensions;
 using Shoootz.Models.Shooter;
 using Shoootz.ViewModels.Competition;
 using Shoootz.Views.Extensions;
@@ -98,20 +96,13 @@ public partial class ShootersView : UserControl
 
         StackPanel dialogContent = new() { Children = { confirmationText, deleteShotsCheckBox } };
 
-        ContentDialog dialog = new()
-        {
-            DialogContent = dialogContent,
-            DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteShooterTitle)],
-            IsDanger = true,
-            SizeToContent = SizeToContent.Height,
-            SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
-            SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
-            Width = 460,
-        };
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.DeleteShooterTitle)],
+            dialogContent
+        );
 
-        bool? result = await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
-
-        if (result is true)
+        if (confirmed)
         {
             await viewModel.ExecuteDeleteShooterAsync(shooter, deleteShotsCheckBox.IsChecked ?? true);
         }

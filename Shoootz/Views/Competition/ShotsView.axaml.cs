@@ -110,20 +110,13 @@ public partial class ShotsView : UserControl
             return;
         }
 
-        ContentDialog dialog = new()
-        {
-            DialogContent = LocalizationService.Instance[nameof(Messages.ConfirmDeleteShotsMessage)],
-            DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteShotsTitle)],
-            IsDanger = true,
-            SizeToContent = SizeToContent.Height,
-            SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
-            SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
-            Width = 460,
-        };
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.DeleteShotsTitle)],
+            LocalizationService.Instance[nameof(Messages.ConfirmDeleteShotsMessage)]
+        );
 
-        bool? result = await DialogService.ShowAsync(this, window => dialog.ShowDialog<bool?>(window));
-
-        if (result is true)
+        if (confirmed)
         {
             await viewModel.ExecuteDeleteSelectedShotsAsync();
         }

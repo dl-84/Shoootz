@@ -179,6 +179,34 @@ public static class DialogService
         return await ShowConfirmDialogAsync(window, title, message, submitText, submitIcon);
     }
 
+    public static async Task<bool> ShowDeleteConfirmDialogAsync(UserControl view, string title, object content)
+    {
+        if (TopLevel.GetTopLevel(view) is not Window window)
+        {
+            return false;
+        }
+
+        return await ShowDeleteConfirmDialogAsync(window, title, content);
+    }
+
+    public static async Task<bool> ShowDeleteConfirmDialogAsync(Window window, string title, object content)
+    {
+        bool? result = await ShowAsync(window, dialogWindow =>
+            new ContentDialog
+            {
+                DialogContent = content,
+                DialogTitle = title,
+                IsDanger = true,
+                SizeToContent = SizeToContent.Height,
+                SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
+                Width = 460,
+            }.ShowDialog<bool?>(dialogWindow)
+        );
+
+        return result == true;
+    }
+
     public static async Task ShowErrorDialogAsync(UserControl view, string message)
     {
         if (TopLevel.GetTopLevel(view) is not Window window)

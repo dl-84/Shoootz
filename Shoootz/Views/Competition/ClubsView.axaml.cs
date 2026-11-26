@@ -3,7 +3,6 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
@@ -11,7 +10,6 @@ using Controls.FormField;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Extensions;
 using Shoootz.Models.Club;
 using Shoootz.ViewModels.Competition;
 using Shoootz.Views.Extensions;
@@ -111,22 +109,13 @@ public partial class ClubsView : UserControl
             return;
         }
 
-        ContentDialog dialog = new()
-        {
-            DialogContent = LocalizationService
-                .Instance[nameof(Messages.ConfirmDeleteClubMessage)]
-                .Highlight(club.Name),
-            DialogTitle = LocalizationService.Instance[nameof(Messages.DeleteClubTitle)],
-            IsDanger = true,
-            SizeToContent = SizeToContent.Height,
-            SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
-            SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
-            Width = 460,
-        };
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.DeleteClubTitle)],
+            LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubMessage)].Highlight(club.Name)
+        );
 
-        bool? result = await DialogService.ShowAsync(this, window => dialog.ShowDialog<bool?>(window));
-
-        if (result is true)
+        if (confirmed)
         {
             await viewModel.ExecuteDeleteClubAsync(club);
         }
