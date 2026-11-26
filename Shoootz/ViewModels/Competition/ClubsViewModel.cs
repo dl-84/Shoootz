@@ -26,7 +26,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
         _ = LoadClubsAsync();
     }
 
-    public event Action<string>? SaveClubFailed;
+    public event Action<string>? ErrorOccurred;
 
     public AvaloniaList<ClubModel> Clubs => Items;
 
@@ -49,7 +49,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
             async _ => await LoadClubsAsync(),
             error =>
             {
-                SaveClubFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -59,7 +59,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
     {
         if (club.ShooterCount > 0)
         {
-            SaveClubFailed?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
+            ErrorOccurred?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
             return;
         }
 
@@ -70,7 +70,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
             {
                 if (hasShooters)
                 {
-                    SaveClubFailed?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
+                    ErrorOccurred?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
                     return;
                 }
 
@@ -84,14 +84,14 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
                     },
                     error =>
                     {
-                        SaveClubFailed?.Invoke(error.Value.Message);
+                        ErrorOccurred?.Invoke(error.Value.Message);
                         return Task.CompletedTask;
                     }
                 );
             },
             error =>
             {
-                SaveClubFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -116,7 +116,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
             },
             error =>
             {
-                SaveClubFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -133,6 +133,6 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
     {
         Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
 
-        result.Match(SetItems, error => SaveClubFailed?.Invoke(error.Value.Message));
+        result.Match(SetItems, error => ErrorOccurred?.Invoke(error.Value.Message));
     }
 }

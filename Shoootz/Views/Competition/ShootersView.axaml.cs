@@ -37,7 +37,7 @@ public partial class ShootersView : UserControl
     {
         if (DataContext is ShootersViewModel viewModel)
         {
-            viewModel.SaveShooterFailed += OnSaveShooterFailed;
+            viewModel.ErrorOccurred += OnErrorOccurred;
         }
     }
 
@@ -57,7 +57,7 @@ public partial class ShootersView : UserControl
         }
     }
 
-    private void OnSaveShooterFailed(string message)
+    private void OnErrorOccurred(string message)
     {
         _ = DialogService.ShowErrorDialogAsync(this, message);
     }

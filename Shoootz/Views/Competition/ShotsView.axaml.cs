@@ -41,10 +41,8 @@ public partial class ShotsView : UserControl
     {
         if (DataContext is ShotsViewModel viewModel)
         {
-            viewModel.DeleteShotsFailed += OnDeleteShotsFailed;
+            viewModel.ErrorOccurred += OnErrorOccurred;
             viewModel.IntegrityIssuesFound += OnIntegrityIssuesFound;
-            viewModel.LoadShotsFailed += OnDeleteShotsFailed;
-            viewModel.SaveShotsFailed += OnDeleteShotsFailed;
         }
     }
 
@@ -56,17 +54,17 @@ public partial class ShotsView : UserControl
         }
     }
 
-    private void OnDeleteShotsFailed(string message)
-    {
-        _ = DialogService.ShowErrorDialogAsync(this, message);
-    }
-
     private void OnEditIconPressed(object? sender, EventArgs e)
     {
         if (DataContext is ShotsViewModel { } viewModel && viewModel.GetSelectedShot() is { } shot)
         {
             _ = OpenShotEditDialogAsync(viewModel, shot);
         }
+    }
+
+    private void OnErrorOccurred(string message)
+    {
+        _ = DialogService.ShowErrorDialogAsync(this, message);
     }
 
     private void OnIntegrityIssuesFound(List<ShotIntegrityError> issues)

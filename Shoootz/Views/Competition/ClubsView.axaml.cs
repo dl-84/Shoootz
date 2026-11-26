@@ -71,7 +71,7 @@ public partial class ClubsView : UserControl
     {
         if (DataContext is ClubsViewModel viewModel)
         {
-            viewModel.SaveClubFailed += OnSaveClubFailed;
+            viewModel.ErrorOccurred += OnErrorOccurred;
         }
     }
 
@@ -97,7 +97,7 @@ public partial class ClubsView : UserControl
         }
     }
 
-    private void OnSaveClubFailed(string message)
+    private void OnErrorOccurred(string message)
     {
         _ = DialogService.ShowErrorDialogAsync(this, message);
     }

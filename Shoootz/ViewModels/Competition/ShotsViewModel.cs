@@ -29,13 +29,9 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         _ = ExecuteRefreshAsync();
     }
 
-    public event Action<string>? DeleteShotsFailed;
+    public event Action<string>? ErrorOccurred;
 
     public event Action<List<ShotIntegrityError>>? IntegrityIssuesFound;
-
-    public event Action<string>? LoadShotsFailed;
-
-    public event Action<string>? SaveShotsFailed;
 
     [ObservableProperty]
     public partial bool IsAllSelected { get; set; }
@@ -61,7 +57,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             async _ => await LoadShotsAsync(),
             error =>
             {
-                DeleteShotsFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -75,7 +71,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             async _ => await LoadShotsAsync(),
             error =>
             {
-                SaveShotsFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -95,7 +91,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             async _ => await LoadShotsAsync(),
             error =>
             {
-                SaveShotsFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -114,7 +110,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             shooters => shooters,
             error =>
             {
-                LoadShotsFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return [];
             }
         );
@@ -163,7 +159,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
                 SetItems(rows);
             },
-            error => LoadShotsFailed?.Invoke(error.Value.Message)
+            error => ErrorOccurred?.Invoke(error.Value.Message)
         );
     }
 

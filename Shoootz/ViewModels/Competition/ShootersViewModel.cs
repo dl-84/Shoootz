@@ -26,7 +26,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
         _ = LoadShootersAsync();
     }
 
-    public event Action<string>? SaveShooterFailed;
+    public event Action<string>? ErrorOccurred;
 
     public bool IsShooterSelected => SelectedShooter is not null;
 
@@ -48,7 +48,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
             },
             error =>
             {
-                SaveShooterFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -71,7 +71,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
             },
             error =>
             {
-                SaveShooterFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return Task.CompletedTask;
             }
         );
@@ -90,7 +90,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
             clubs => clubs.Select(club => club.Name).ToList(),
             error =>
             {
-                SaveShooterFailed?.Invoke(error.Value.Message);
+                ErrorOccurred?.Invoke(error.Value.Message);
                 return [];
             }
         );
@@ -110,6 +110,6 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
     {
         Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
 
-        result.Match(SetItems, error => SaveShooterFailed?.Invoke(error.Value.Message));
+        result.Match(SetItems, error => ErrorOccurred?.Invoke(error.Value.Message));
     }
 }
