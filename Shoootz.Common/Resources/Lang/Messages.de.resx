@@ -36,9 +36,6 @@
   <data name="Exit" xml:space="preserve">
     <value>Beenden</value>
   </data>
-  <data name="GeneralSettings" xml:space="preserve">
-    <value>Allgemein</value>
-  </data>
   <data name="Groups" xml:space="preserve">
     <value>Gruppen</value>
   </data>
