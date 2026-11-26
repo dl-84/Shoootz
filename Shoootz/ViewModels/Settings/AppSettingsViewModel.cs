@@ -149,7 +149,17 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public bool IsPortValid => Port.IsValidPort();
 
-    public bool IsSaveEnabled => CanSave();
+    public bool IsSaveEnabled =>
+        IsPortValid
+        && IsHostValid
+        && (
+            AutoConnect != _settingsStore.Current.Receiver.AutoConnect
+            || ConnectionString != _settingsStore.Current.DatabaseConnection.ConnectionString
+            || (SelectedReceiverType == ReceiverType.Tcp && Host != _settingsStore.Current.Receiver.Host)
+            || Port != _settingsStore.Current.Receiver.Port.ToString()
+            || SelectedProvider != _settingsStore.Current.DatabaseConnection.Provider
+            || SelectedReceiverType != _settingsStore.Current.Receiver.Type
+        );
 
     public bool IsTcpSelected => SelectedReceiverType == ReceiverType.Tcp;
 
@@ -219,20 +229,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         return error;
     }
 
-    private bool CanInitializeDb() => IsInitializeDbEnabled;
-
-    private bool CanSave() =>
-        Port.IsValidPort()
-        && IsHostValid
-        && (
-            AutoConnect != _settingsStore.Current.Receiver.AutoConnect
-            || ConnectionString != _settingsStore.Current.DatabaseConnection.ConnectionString
-            || (SelectedReceiverType == ReceiverType.Tcp && Host != _settingsStore.Current.Receiver.Host)
-            || Port != _settingsStore.Current.Receiver.Port.ToString()
-            || SelectedProvider != _settingsStore.Current.DatabaseConnection.Provider
-            || SelectedReceiverType != _settingsStore.Current.Receiver.Type
-        );
-
     [RelayCommand]
     private async Task ConnectDb()
     {
@@ -261,7 +257,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand]
     private void DisconnectReceiver() => CurrentReceiver.Disconnect();
 
-    [RelayCommand(CanExecute = nameof(CanInitializeDb))]
+    [RelayCommand(CanExecute = nameof(IsInitializeDbEnabled))]
     private void InitializeDb() => DbInitializeRequested?.Invoke();
 
     private async Task InitializePageAsync()
@@ -323,7 +319,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         InitializeDbCommand.NotifyCanExecuteChanged();
     }
 
-    [RelayCommand(CanExecute = nameof(CanSave))]
+    [RelayCommand(CanExecute = nameof(IsSaveEnabled))]
     private void Save()
     {
         _settingsStore.Current.DatabaseConnection.ConnectionString = ConnectionString;
