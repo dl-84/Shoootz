@@ -31,6 +31,8 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
         }
     });
 
+    private readonly Lazy<List<PackageModel>> _thirdPartyPackages = new(() => LoadThirdPartyPackages(assembly));
+
     public List<PackageModel> GetAppPackages()
     {
         List<PackageModel> packages =
@@ -55,6 +57,11 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
     }
 
     public List<PackageModel> GetThirdPartyPackages()
+    {
+        return _thirdPartyPackages.Value;
+    }
+
+    private static List<PackageModel> LoadThirdPartyPackages(Assembly assembly)
     {
         // Lucide is no NuGet package, so the generated licenses.json does not contain it.
         List<PackageModel> packages =
