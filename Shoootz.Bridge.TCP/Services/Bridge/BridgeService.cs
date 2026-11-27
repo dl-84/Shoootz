@@ -20,6 +20,8 @@ internal partial class BridgeService : ObservableObject, IBridgeService
 
     private CancellationTokenSource? _cancellationTokenSource;
 
+    private TcpListener? _tcpListener;
+
     public BridgeService(ISettingsStore<SettingsModel> settings)
     {
         TcpPort = settings.Current.TcpPort.ToString();
@@ -103,6 +105,9 @@ internal partial class BridgeService : ObservableObject, IBridgeService
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = null;
 
+        _tcpListener?.Stop();
+        _tcpListener = null;
+
         foreach (NetworkStream stream in _clients.Values)
         {
             stream.Dispose();
@@ -116,6 +121,7 @@ internal partial class BridgeService : ObservableObject, IBridgeService
     private async Task AcceptTcpClientsAsync(int port, CancellationToken cancellationToken)
     {
         TcpListener listener = new(IPAddress.Any, port);
+        _tcpListener = listener;
         listener.Start();
 
         try
@@ -196,6 +202,11 @@ internal partial class BridgeService : ObservableObject, IBridgeService
         }
         catch (Exception exception)
         {
+            if (cancellationTokenSource.IsCancellationRequested)
+            {
+                return;
+            }
+
             string message = $"{name}: {exception.Message}";
             Dispatcher.UIThread.Post(() => LastError = message);
             await cancellationTokenSource.CancelAsync();
@@ -224,13 +235,11 @@ internal partial class BridgeService : ObservableObject, IBridgeService
         try
         {
             byte[] buffer = new byte[1];
-
-            // Only used to detect disconnect (0 bytes / exception) — the actual byte count is irrelevant.
             _ = await tcpClient.GetStream().ReadAsync(buffer, cancellationToken);
         }
         catch (Exception)
         {
-            // Client gone — fall through to clean up below.
+            // Client gone, fall through to clean up below.
         }
 
         _clients.TryRemove(clientId, out _);
