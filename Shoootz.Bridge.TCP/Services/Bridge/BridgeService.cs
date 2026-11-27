@@ -81,7 +81,20 @@ internal partial class BridgeService : ObservableObject, IBridgeService
         IsRunning = true;
 
         _ = Task.WhenAll(tcpTask, udpTask)
-            .ContinueWith(_ => Dispatcher.UIThread.Post(() => IsRunning = false), cancellationTokenSource.Token);
+            .ContinueWith(
+                _ =>
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        // Only the current run resets the state, Stop() already did that for an older run.
+                        if (ReferenceEquals(_cancellationTokenSource, cancellationTokenSource))
+                        {
+                            IsRunning = false;
+                        }
+                    }),
+                CancellationToken.None,
+                TaskContinuationOptions.None,
+                TaskScheduler.Default
+            );
     }
 
     public void Stop()
