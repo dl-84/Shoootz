@@ -107,6 +107,9 @@ internal class StoreService(
                     foreach (ShotEntity shot in shots)
                     {
                         shot.ShooterId = null;
+                        shot.Shooter = null;
+
+                        await shotChecksumService.StoreAsync(context, shot).ConfigureAwait(false);
                     }
                 }
 
@@ -379,11 +382,18 @@ internal class StoreService(
                 context.Shooters.Add(entity);
             }
 
+            bool isNameChanged = entity.Firstname != shooter.Firstname || entity.Lastname != shooter.Lastname;
+
             entity.Birthyear = shooter.Birthyear;
             entity.Club = club;
             entity.Firstname = shooter.Firstname;
             entity.Gender = MapToGenderStore(shooter.Gender);
             entity.Lastname = shooter.Lastname;
+
+            if (isNameChanged)
+            {
+                await RefreshShooterChecksumsAsync(context, entity.Id).ConfigureAwait(false);
+            }
 
             await context.SaveChangesAsync().ConfigureAwait(false);
             return Unit.Value;
@@ -431,32 +441,6 @@ internal class StoreService(
             entity = new ClubEntity { Name = clubName };
             context.Clubs.Add(entity);
         }
-
-        return entity;
-    }
-
-    private static async Task<ShooterEntity?> FindOrCreateShooterAsync(AppDbContext context, ShooterModel? shooter)
-    {
-        if (shooter?.Id is null)
-        {
-            return null;
-        }
-
-        ShooterEntity? entity = await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
-        ClubEntity? club = await FindOrCreateClubAsync(context, shooter.Club).ConfigureAwait(false);
-
-        if (entity is null)
-        {
-            entity = new ShooterEntity { Gender = MapToGenderStore(shooter.Gender), Id = shooter.Id };
-            context.Shooters.Add(entity);
-        }
-
-        entity.Birthyear = shooter.Birthyear;
-        entity.Club = club;
-        entity.Firstname = shooter.Firstname;
-        entity.Lastname = shooter.Lastname;
-        entity.Startnumber = shooter.Startnumber;
-        entity.Team = shooter.Team;
 
         return entity;
     }
@@ -601,6 +585,39 @@ internal class StoreService(
         };
     }
 
+    private async Task<ShooterEntity?> FindOrCreateShooterAsync(AppDbContext context, ShooterModel? shooter)
+    {
+        if (shooter?.Id is null)
+        {
+            return null;
+        }
+
+        ShooterEntity? entity = await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
+        ClubEntity? club = await FindOrCreateClubAsync(context, shooter.Club).ConfigureAwait(false);
+
+        if (entity is null)
+        {
+            entity = new ShooterEntity { Gender = MapToGenderStore(shooter.Gender), Id = shooter.Id };
+            context.Shooters.Add(entity);
+        }
+
+        bool isNameChanged = entity.Firstname != shooter.Firstname || entity.Lastname != shooter.Lastname;
+
+        entity.Birthyear = shooter.Birthyear;
+        entity.Club = club;
+        entity.Firstname = shooter.Firstname;
+        entity.Lastname = shooter.Lastname;
+        entity.Startnumber = shooter.Startnumber;
+        entity.Team = shooter.Team;
+
+        if (isNameChanged)
+        {
+            await RefreshShooterChecksumsAsync(context, entity.Id).ConfigureAwait(false);
+        }
+
+        return entity;
+    }
+
     private async Task<Result<TValue, StoreReadErrorModel>> ReadAsync<TValue>(
         Func<AppDbContext, Task<Result<TValue, StoreReadErrorModel>>> query
     )
@@ -615,6 +632,23 @@ internal class StoreService(
         catch (Exception exception)
         {
             return new Error<StoreReadErrorModel>(new StoreReadErrorModel(GetFullMessage(exception)));
+        }
+    }
+
+    /// <summary>
+    /// Recomputes the checksums of all saved shots of a shooter, because the shooter's name is part of the hash.
+    /// </summary>
+    private async Task RefreshShooterChecksumsAsync(AppDbContext context, string shooterId)
+    {
+        List<ShotEntity> shots = await context
+            .Shots.Include(shot => shot.Shooter)
+            .Where(shot => shot.ShooterId == shooterId)
+            .ToListAsync()
+            .ConfigureAwait(false);
+
+        foreach (ShotEntity shot in shots)
+        {
+            await shotChecksumService.StoreAsync(context, shot).ConfigureAwait(false);
         }
     }
 

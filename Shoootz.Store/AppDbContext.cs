@@ -41,6 +41,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Source).HasDefaultValue(ShotSourceType.Receiver).ValueGeneratedNever();
+
+            // Shots carry local time like in SQLite; Npgsql only accepts UTC for "timestamp with time zone".
+            if (Database.IsNpgsql())
+            {
+                entity.Property(e => e.ShotDateTime).HasColumnType("timestamp without time zone");
+            }
         });
 
         modelBuilder.Entity<ShotChecksumEntity>(entity =>
