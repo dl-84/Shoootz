@@ -16,6 +16,8 @@ namespace Shoootz.Bridge.TCP.Services.Bridge;
 
 internal partial class BridgeService : ObservableObject, IBridgeService
 {
+    private const int ClientWriteTimeoutMilliseconds = 4000;
+
     private readonly ConcurrentDictionary<Guid, NetworkStream> _clients = new();
 
     private CancellationTokenSource? _cancellationTokenSource;
@@ -220,13 +222,19 @@ internal partial class BridgeService : ObservableObject, IBridgeService
         CancellationToken cancellationToken
     )
     {
+        using CancellationTokenSource timeoutTokenSource = CancellationTokenSource.CreateLinkedTokenSource(
+            cancellationToken
+        );
+        timeoutTokenSource.CancelAfter(ClientWriteTimeoutMilliseconds);
+
         try
         {
-            await stream.WriteAsync(message, cancellationToken);
+            await stream.WriteAsync(message, timeoutTokenSource.Token);
         }
         catch (Exception)
         {
             _clients.TryRemove(clientId, out _);
+            await stream.DisposeAsync();
         }
     }
 
