@@ -160,6 +160,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
 
         if (statusType is DbStatusType.NotInitialized or DbStatusType.UpdateAvailable)
         {
+            _storeService.Disconnect();
             DbStatusDialogRequested?.Invoke(statusType == DbStatusType.UpdateAvailable);
         }
     }

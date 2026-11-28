@@ -237,8 +237,12 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         await result.Match(
             async _ =>
             {
-                _storeService.Connect();
                 await RefreshDbStatusAsync();
+
+                if (DbStatusType is DbStatusType.UpToDate)
+                {
+                    _storeService.Connect();
+                }
             },
             error =>
             {
