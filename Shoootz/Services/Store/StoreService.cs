@@ -557,6 +557,8 @@ internal class StoreService(
             ShooterId = shooter?.Id,
             ShotInfoMenuId = shotInfo?.MenuId,
             Source = Shoootz.Store.Types.ShotSourceType.Receiver,
+            X = shot.X,
+            Y = shot.Y,
         };
     }
 
@@ -594,6 +596,8 @@ internal class StoreService(
                     MenuPointName = entity.ShotInfo.MenuPointName,
                 },
             Source = MapToShotSourceModel(entity.Source),
+            X = entity.X,
+            Y = entity.Y,
         };
     }
 

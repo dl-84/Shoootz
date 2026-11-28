@@ -97,6 +97,8 @@ internal class ShotDataParser : IShotDataParser
             ShotDateTime = DateTime.Now,
             ShotInfo = MapToShotInfo(disagShot.MenuItem),
             Shooter = MapToShooter(disagShot.Shooter),
+            X = disagShot.X,
+            Y = disagShot.Y,
         };
     }
 }

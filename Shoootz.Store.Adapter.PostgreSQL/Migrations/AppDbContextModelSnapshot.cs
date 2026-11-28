@@ -2,7 +2,6 @@
 using System;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 using Shoootz.Store;
@@ -14,7 +13,10 @@ namespace Shoootz.Store.Adapter.PostgreSQL.Migrations;
 [DbContext(typeof(AppDbContext))]
 partial class AppDbContextModelSnapshot : ModelSnapshot
 {
-    public override string LastMigrationId => "20261126211524_AddShotIntegrity";
+    // If you encounter a merge conflict in the line below, it means you need to
+    // discard one of the migration branches and recreate its migrations on top of
+    // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
+    public override string LastMigrationId => "20261128180504_AddShotPosition";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,7 +29,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Shoootz.Store.Entities.ClubEntity", b =>
             {
-                PropertyBuilder<int> id = b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("integer");
 
@@ -100,7 +102,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Shoootz.Store.Entities.ShotEntity", b =>
             {
-                PropertyBuilder<int> id = b.Property<int>("Id")
+                var id = b.Property<int>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("integer");
 
@@ -142,6 +144,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Source")
                     .HasColumnType("integer")
                     .HasDefaultValue(1);
+
+                b.Property<int>("X")
+                    .HasColumnType("integer");
+
+                b.Property<int>("Y")
+                    .HasColumnType("integer");
 
                 b.HasKey("Id");
 
