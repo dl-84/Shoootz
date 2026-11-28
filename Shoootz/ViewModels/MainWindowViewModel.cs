@@ -39,6 +39,8 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
 
     private readonly IReceiverService _udpListenerService;
 
+    private bool _isDisconnectedByConnectionCheck;
+
     public MainWindowViewModel(
         IConnectionTester connectionTester,
         ILocalizationService localizationService,
@@ -135,7 +137,21 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
             _settingsStore.Current.DatabaseConnection.ConnectionString
         );
 
-        result.Match(_ => { }, _ => _storeService.Disconnect());
+        result.Match(
+            _ =>
+            {
+                if (_isDisconnectedByConnectionCheck)
+                {
+                    _isDisconnectedByConnectionCheck = false;
+                    _storeService.Connect();
+                }
+            },
+            _ =>
+            {
+                _isDisconnectedByConnectionCheck = true;
+                _storeService.Disconnect();
+            }
+        );
     }
 
     public async Task CheckPendingMigrationsAsync()
