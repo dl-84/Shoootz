@@ -1255,6 +1255,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The value is not allowed..
+        /// </summary>
+        internal static string SettingsAllowedValuesError {
+            get {
+                return ResourceManager.GetString("SettingsAllowedValuesError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fix the following error and validate the file again..
         /// </summary>
         internal static string SettingsErrorHint {
@@ -1269,6 +1278,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string SettingsFileError {
             get {
                 return ResourceManager.GetString("SettingsFileError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value must be between {1} and {2}..
+        /// </summary>
+        internal static string SettingsRangeError {
+            get {
+                return ResourceManager.GetString("SettingsRangeError", resourceCulture);
             }
         }
         

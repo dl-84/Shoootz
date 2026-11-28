@@ -592,4 +592,10 @@
   <data name="UdpPortDescription" xml:space="preserve">
     <value>Port on which the shots are received</value>
   </data>
+  <data name="SettingsAllowedValuesError" xml:space="preserve">
+    <value>The value is not allowed.</value>
+  </data>
+  <data name="SettingsRangeError" xml:space="preserve">
+    <value>The value must be between {1} and {2}.</value>
+  </data>
 </root>
