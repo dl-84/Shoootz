@@ -22,8 +22,8 @@ public partial class ShotEditView : UserControl
 
     internal void LoadShot(ShotModel shot)
     {
-        DecValueField.Text = shot.DecValue.ToString(CultureInfo.InvariantCulture);
-        DistanceField.Text = shot.Distance.ToString(CultureInfo.InvariantCulture);
+        DecValueField.Text = shot.DecValue.ToString("0.0", CultureInfo.CurrentCulture);
+        DistanceField.Text = shot.Distance.ToString("0.0", CultureInfo.CurrentCulture);
     }
 
     internal bool Validate()

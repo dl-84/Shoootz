@@ -161,7 +161,7 @@
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="5"
                                            FontFeatures="+tnum"
-                                           Text="{Binding Shot.DecValue}"
+                                           Text="{Binding Shot.DecValue, StringFormat='{}{0:0.0}'}"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="6"
