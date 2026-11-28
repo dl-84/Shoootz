@@ -153,8 +153,8 @@ internal class StoreService(
         SaveAsync(async context =>
         {
             ShotEntity? entity = await context
-                .Shots.Include(s => s.Shooter)
-                .FirstOrDefaultAsync(s => s.Id == shot.Id)
+                .Shots.Include(shotEntity => shotEntity.Shooter)
+                .FirstOrDefaultAsync(shotEntity => shotEntity.Id == shot.Id)
                 .ConfigureAwait(false);
 
             if (entity is null)
@@ -288,8 +288,8 @@ internal class StoreService(
         {
             List<ShotEntity> entities = await context
                 .Shots.AsNoTracking()
-                .Include(s => s.Shooter)
-                .Include(s => s.ShotInfo)
+                .Include(shot => shot.Shooter)
+                .Include(shot => shot.ShotInfo)
                 .ToListAsync()
                 .ConfigureAwait(false);
 

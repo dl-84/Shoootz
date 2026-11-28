@@ -90,6 +90,6 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
             }
         }
 
-        return [.. packages.OrderBy(p => p.Name, StringComparer.Ordinal)];
+        return [.. packages.OrderBy(package => package.Name, StringComparer.Ordinal)];
     }
 }

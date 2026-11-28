@@ -20,39 +20,48 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     {
         modelBuilder.Entity<ClubEntity>(entity =>
         {
-            entity.HasKey(e => e.Id);
-            entity.HasIndex(e => e.Name).IsUnique();
-            entity.HasMany(e => e.Shooters).WithOne(e => e.Club).HasForeignKey(e => e.ClubId);
+            entity.HasKey(club => club.Id);
+            entity.HasIndex(club => club.Name).IsUnique();
+            entity
+                .HasMany(club => club.Shooters)
+                .WithOne(shooter => shooter.Club)
+                .HasForeignKey(shooter => shooter.ClubId);
         });
 
         modelBuilder.Entity<ShooterEntity>(entity =>
         {
-            entity.HasKey(e => e.Id);
-            entity.HasMany(e => e.Shots).WithOne(e => e.Shooter).HasForeignKey(e => e.ShooterId);
+            entity.HasKey(shooter => shooter.Id);
+            entity
+                .HasMany(shooter => shooter.Shots)
+                .WithOne(shot => shot.Shooter)
+                .HasForeignKey(shot => shot.ShooterId);
         });
 
         modelBuilder.Entity<ShotInfoEntity>(entity =>
         {
-            entity.HasKey(e => e.MenuId);
-            entity.HasMany(e => e.Shots).WithOne(e => e.ShotInfo).HasForeignKey(e => e.ShotInfoMenuId);
+            entity.HasKey(shotInfo => shotInfo.MenuId);
+            entity
+                .HasMany(shotInfo => shotInfo.Shots)
+                .WithOne(shot => shot.ShotInfo)
+                .HasForeignKey(shot => shot.ShotInfoMenuId);
         });
 
         modelBuilder.Entity<ShotEntity>(entity =>
         {
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Source).HasDefaultValue(ShotSourceType.Receiver).ValueGeneratedNever();
+            entity.HasKey(shot => shot.Id);
+            entity.Property(shot => shot.Source).HasDefaultValue(ShotSourceType.Receiver).ValueGeneratedNever();
 
             // Shots carry local time like in SQLite; Npgsql only accepts UTC for "timestamp with time zone".
             if (Database.IsNpgsql())
             {
-                entity.Property(e => e.ShotDateTime).HasColumnType("timestamp without time zone");
+                entity.Property(shot => shot.ShotDateTime).HasColumnType("timestamp without time zone");
             }
         });
 
         modelBuilder.Entity<ShotChecksumEntity>(entity =>
         {
-            entity.HasKey(e => e.ShotId);
-            entity.Property(e => e.ShotId).ValueGeneratedNever();
+            entity.HasKey(checksum => checksum.ShotId);
+            entity.Property(checksum => checksum.ShotId).ValueGeneratedNever();
         });
     }
 }

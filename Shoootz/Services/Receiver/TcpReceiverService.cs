@@ -21,12 +21,17 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
     {
         Disconnect();
 
+        TcpClient client = new();
+
         try
         {
-            TcpClient client = new();
-            using CancellationTokenSource timeoutCts = new(ConnectTimeoutMilliseconds);
+            using CancellationTokenSource timeoutTokenSource = new(ConnectTimeoutMilliseconds);
 
-            await client.ConnectAsync(settings.Current.Receiver.Host, settings.Current.Receiver.Port, timeoutCts.Token);
+            await client.ConnectAsync(
+                settings.Current.Receiver.Host,
+                settings.Current.Receiver.Port,
+                timeoutTokenSource.Token
+            );
 
             _client = client;
 
@@ -37,6 +42,7 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         }
         catch (Exception exception)
         {
+            client.Dispose();
             SetIsListening(false);
             return new Error<ReceiverConnectionErrorModel>(new ReceiverConnectionErrorModel(exception.Message));
         }
