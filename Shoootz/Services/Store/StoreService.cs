@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using Result;
 using Result.Types;
 using SettingsStore;
@@ -346,29 +347,35 @@ internal class StoreService(
     public Task<Result<Unit, StoreSaveErrorModel>> SaveManualShotsAsync(IReadOnlyCollection<ShotModel> shots) =>
         SaveAsync(async context =>
         {
-            List<ShotEntity> entities = [];
-
-            foreach (ShotModel shot in shots)
+            await using (
+                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
+            )
             {
-                ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
-                    .ConfigureAwait(false);
+                List<ShotEntity> entities = [];
 
-                ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfo: null);
-                entity.Source = Shoootz.Store.Types.ShotSourceType.Manual;
+                foreach (ShotModel shot in shots)
+                {
+                    ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
+                        .ConfigureAwait(false);
 
-                context.Shots.Add(entity);
-                entities.Add(entity);
+                    ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfo: null);
+                    entity.Source = Shoootz.Store.Types.ShotSourceType.Manual;
+
+                    context.Shots.Add(entity);
+                    entities.Add(entity);
+                }
+
+                await context.SaveChangesAsync().ConfigureAwait(false);
+
+                foreach (ShotEntity entity in entities)
+                {
+                    shotChecksumService.Add(context, entity);
+                }
+
+                await context.SaveChangesAsync().ConfigureAwait(false);
+
+                await transaction.CommitAsync().ConfigureAwait(false);
             }
-
-            // The checksums need the shot ids, which the database generates on save.
-            await context.SaveChangesAsync().ConfigureAwait(false);
-
-            foreach (ShotEntity entity in entities)
-            {
-                shotChecksumService.Add(context, entity);
-            }
-
-            await context.SaveChangesAsync().ConfigureAwait(false);
 
             return Unit.Value;
         });
@@ -410,17 +417,26 @@ internal class StoreService(
     public Task<Result<Unit, StoreSaveErrorModel>> SaveShotAsync(ShotModel shot) =>
         SaveAsync(async context =>
         {
-            ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter).ConfigureAwait(false);
+            // Shot and checksum are saved together or not at all.
+            await using (
+                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
+            )
+            {
+                ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
+                    .ConfigureAwait(false);
 
-            ShotInfoEntity? shotInfoEntity = await FindOrCreateShotInfoAsync(context, shot.ShotInfo)
-                .ConfigureAwait(false);
+                ShotInfoEntity? shotInfoEntity = await FindOrCreateShotInfoAsync(context, shot.ShotInfo)
+                    .ConfigureAwait(false);
 
-            ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfoEntity);
-            context.Shots.Add(entity);
-            await context.SaveChangesAsync().ConfigureAwait(false);
+                ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfoEntity);
+                context.Shots.Add(entity);
+                await context.SaveChangesAsync().ConfigureAwait(false);
 
-            shotChecksumService.Add(context, entity);
-            await context.SaveChangesAsync().ConfigureAwait(false);
+                shotChecksumService.Add(context, entity);
+                await context.SaveChangesAsync().ConfigureAwait(false);
+
+                await transaction.CommitAsync().ConfigureAwait(false);
+            }
 
             return Unit.Value;
         });
