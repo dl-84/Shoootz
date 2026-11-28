@@ -476,7 +476,7 @@
     <value>Bitte einen Waffentyp auswählen.</value>
   </data>
   <data name="ShotValueInvalidMessage" xml:space="preserve">
-    <value>Bitte einen gültigen Schusswert eingeben.</value>
+    <value>Bitte einen gültigen Schusswert eingeben (0-10,9).</value>
   </data>
   <data name="DistanceInvalidMessage" xml:space="preserve">
     <value>Bitte einen gültigen Teiler eingeben.</value>

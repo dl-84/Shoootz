@@ -156,14 +156,21 @@ public partial class ManualShotEntryView : UserControl
     private bool ValidateSingleShot()
     {
         bool isDecValueValid = SingleDecValueField.SetError(
-            TryParseDecimal(SingleDecValueField.Text, out _),
+            TryParseDecimal(SingleDecValueField.Text, out double decValue)
+                && decValue >= 0
+                && decValue <= ShotModel.MaxDecValue,
             nameof(Messages.ShotValueInvalidMessage)
         );
 
         bool isDistanceProvided = !string.IsNullOrWhiteSpace(SingleDistanceField.Text);
 
         bool isDistanceValid = SingleDistanceField.SetError(
-            !isDistanceProvided || TryParseDecimal(SingleDistanceField.Text, out _),
+            !isDistanceProvided
+                || (
+                    TryParseDecimal(SingleDistanceField.Text, out double distance)
+                    && distance >= 0
+                    && double.IsFinite(distance)
+                ),
             nameof(Messages.DistanceInvalidMessage)
         );
 

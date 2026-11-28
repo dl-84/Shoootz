@@ -29,12 +29,14 @@ public partial class ShotEditView : UserControl
     internal bool Validate()
     {
         bool isDecValueValid = DecValueField.SetError(
-            TryParseDecimal(DecValueField.Text, out _),
+            TryParseDecimal(DecValueField.Text, out double decValue)
+                && decValue >= 0
+                && decValue <= ShotModel.MaxDecValue,
             nameof(Messages.ShotValueInvalidMessage)
         );
 
         bool isDistanceValid = DistanceField.SetError(
-            TryParseDecimal(DistanceField.Text, out _),
+            TryParseDecimal(DistanceField.Text, out double distance) && distance >= 0 && double.IsFinite(distance),
             nameof(Messages.DistanceInvalidMessage)
         );
 

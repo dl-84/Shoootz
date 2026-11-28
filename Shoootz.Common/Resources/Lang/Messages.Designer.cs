@@ -1543,7 +1543,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid shot value..
+        ///   Looks up a localized string similar to Please enter a valid shot value (0-10.9)..
         /// </summary>
         internal static string ShotValueInvalidMessage {
             get {
