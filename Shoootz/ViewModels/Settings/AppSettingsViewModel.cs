@@ -199,7 +199,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         LocalizationService.Instance[IsUdpListening ? nameof(Messages.Connected) : nameof(Messages.NotConnected)];
 
     private IReceiverService CurrentReceiver =>
-        SelectedReceiverType == ReceiverType.Tcp ? _tcpReceiverService : _udpReceiverService;
+        _settingsStore.Current.Receiver.Type == ReceiverType.Tcp ? _tcpReceiverService : _udpReceiverService;
 
     public async Task<string?> ConnectReceiverAsync()
     {
@@ -332,6 +332,13 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         }
 
         _settingsStore.Current.Receiver.Port = int.Parse(Port);
+
+        // A type change would leave the old receiver running without a way to stop it.
+        if (SelectedReceiverType != _settingsStore.Current.Receiver.Type)
+        {
+            CurrentReceiver.Disconnect();
+        }
+
         _settingsStore.Current.Receiver.Type = SelectedReceiverType;
         _settingsStore.Save();
 
