@@ -31,7 +31,6 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
             NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
             NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
             NavigationPageType.General => _serviceProvider.GetRequiredService<GeneralViewModel>(),
-            NavigationPageType.Licenses => _serviceProvider.GetRequiredService<LicensesViewModel>(),
             _ => null,
         };
     }

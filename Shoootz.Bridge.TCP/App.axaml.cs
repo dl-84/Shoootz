@@ -71,7 +71,6 @@ public class App : AppBase
         services.AddTransient<AboutViewModel>();
         services.AddTransient<AppSettingsViewModel>();
         services.AddTransient<GeneralViewModel>();
-        services.AddTransient<LicensesViewModel>();
     }
 
     private void InitLocalization(IServiceProvider serviceProvider)

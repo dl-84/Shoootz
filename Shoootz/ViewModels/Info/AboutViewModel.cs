@@ -17,7 +17,7 @@ internal class AboutViewModel : InfoViewModelBase
         ILocalizationService localizationService,
         IStoreService storeService
     )
-        : base(localizationService, licenseService.GetAppPackages())
+        : base(localizationService, licenseService.GetAppPackages(), licenseService.GetThirdPartyPackages())
     {
         _licenseService = licenseService;
         _storeService = storeService;
@@ -28,6 +28,6 @@ internal class AboutViewModel : InfoViewModelBase
     private async Task RefreshDbVersionAsync()
     {
         await _storeService.GetDbStatusAsync();
-        SetPackages(_licenseService.GetAppPackages());
+        SetApplicationPackages(_licenseService.GetAppPackages());
     }
 }

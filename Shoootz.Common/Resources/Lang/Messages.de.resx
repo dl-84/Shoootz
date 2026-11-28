@@ -51,9 +51,6 @@
   <data name="Shots" xml:space="preserve">
     <value>Schüsse</value>
   </data>
-  <data name="Version" xml:space="preserve">
-    <value>Version</value>
-  </data>
   <data name="Close" xml:space="preserve">
     <value>Schließen</value>
   </data>
@@ -192,14 +189,8 @@
   <data name="Error" xml:space="preserve">
     <value>Fehler</value>
   </data>
-  <data name="License" xml:space="preserve">
-    <value>Lizenz</value>
-  </data>
   <data name="Licenses" xml:space="preserve">
     <value>Lizenzen</value>
-  </data>
-  <data name="LicensesTitle" xml:space="preserve">
-    <value>Genutzte Drittanbieter-Komponenten dieser Anwendung</value>
   </data>
   <data name="AddShooterTitle" xml:space="preserve">
     <value>Schütze hinzufügen (ID - {0})</value>

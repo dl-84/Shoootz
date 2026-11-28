@@ -174,7 +174,6 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
             NavigationPageType.Clubs => _serviceProvider.GetRequiredService<ClubsViewModel>(),
             NavigationPageType.Evaluate => _serviceProvider.GetRequiredService<EvaluationViewModel>(),
             NavigationPageType.Groups => _serviceProvider.GetRequiredService<GroupsViewModel>(),
-            NavigationPageType.Licenses => _serviceProvider.GetRequiredService<LicensesViewModel>(),
             NavigationPageType.Logging => _serviceProvider.GetRequiredService<LoggingViewModel>(),
             NavigationPageType.Shooters => _serviceProvider.GetRequiredService<ShootersViewModel>(),
             NavigationPageType.Shots => _serviceProvider.GetRequiredService<ShotsViewModel>(),

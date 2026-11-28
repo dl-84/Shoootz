@@ -183,18 +183,6 @@
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </ListBoxItem>
-                        <ListBoxItem Tag="{x:Static types:NavigationPageType.Licenses}">
-                            <StackPanel Orientation="Horizontal"
-                                        Spacing="12">
-                                <Viewbox Height="18"
-                                         VerticalAlignment="Center"
-                                         Width="18">
-                                    <Path Data="{DynamicResource CopyrightOutlineIcon}" />
-                                </Viewbox>
-                                <TextBlock Text="{common:Localization Licenses}"
-                                           VerticalAlignment="Center" />
-                            </StackPanel>
-                        </ListBoxItem>
                         <ListBoxItem Tag="{x:Static types:NavigationPageType.Logging}">
                             <StackPanel Orientation="Horizontal"
                                         Spacing="12">

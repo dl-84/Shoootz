@@ -5,5 +5,4 @@ internal enum NavigationPageType
     About,
     App,
     General,
-    Licenses,
 }

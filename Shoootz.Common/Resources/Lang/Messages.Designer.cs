@@ -931,29 +931,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to License.
-        /// </summary>
-        internal static string License {
-            get {
-                return ResourceManager.GetString("License", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Licenses.
         /// </summary>
         internal static string Licenses {
             get {
                 return ResourceManager.GetString("Licenses", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Third-party components used in this application.
-        /// </summary>
-        internal static string LicensesTitle {
-            get {
-                return ResourceManager.GetString("LicensesTitle", resourceCulture);
             }
         }
         
@@ -1782,15 +1764,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Validate {
             get {
                 return ResourceManager.GetString("Validate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Version.
-        /// </summary>
-        internal static string Version {
-            get {
-                return ResourceManager.GetString("Version", resourceCulture);
             }
         }
         

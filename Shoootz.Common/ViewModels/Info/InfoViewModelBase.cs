@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Controls.LicenseTable.Models;
+using Controls.LicenseView.Models;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels.Base;
@@ -11,39 +11,44 @@ public abstract class InfoViewModelBase : ViewModelBase, IDisposable
 {
     private readonly ILocalizationService _localizationService;
 
-    protected InfoViewModelBase(ILocalizationService localizationService, List<PackageModel> packages)
+    protected InfoViewModelBase(
+        ILocalizationService localizationService,
+        List<PackageModel> applicationPackages,
+        List<PackageModel> thirdPartyPackages
+    )
     {
         _localizationService = localizationService;
-        Packages = packages;
-        ColumnHeaders = BuildColumnHeaders();
+        ApplicationPackages = applicationPackages;
+        ThirdPartyPackages = thirdPartyPackages;
+        ApplicationHeader = localizationService[nameof(Messages.App)];
+        ThirdPartyHeader = localizationService[nameof(Messages.Licenses)];
         localizationService.LanguageChanged += OnLanguageChanged;
     }
 
-    public IReadOnlyList<string> ColumnHeaders { get; private set; }
+    public string ApplicationHeader { get; private set; }
 
-    public List<PackageModel> Packages { get; private set; }
+    public List<PackageModel> ApplicationPackages { get; private set; }
+
+    public string ThirdPartyHeader { get; private set; }
+
+    public List<PackageModel> ThirdPartyPackages { get; }
 
     public void Dispose()
     {
         _localizationService.LanguageChanged -= OnLanguageChanged;
     }
 
-    protected void SetPackages(List<PackageModel> packages)
+    protected void SetApplicationPackages(List<PackageModel> packages)
     {
-        Packages = packages;
-        OnPropertyChanged(nameof(Packages));
+        ApplicationPackages = packages;
+        OnPropertyChanged(nameof(ApplicationPackages));
     }
-
-    private IReadOnlyList<string> BuildColumnHeaders() =>
-        [
-            _localizationService[nameof(Messages.Name)],
-            _localizationService[nameof(Messages.Version)],
-            _localizationService[nameof(Messages.License)],
-        ];
 
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
-        ColumnHeaders = BuildColumnHeaders();
-        OnPropertyChanged(nameof(ColumnHeaders));
+        ApplicationHeader = _localizationService[nameof(Messages.App)];
+        ThirdPartyHeader = _localizationService[nameof(Messages.Licenses)];
+        OnPropertyChanged(nameof(ApplicationHeader));
+        OnPropertyChanged(nameof(ThirdPartyHeader));
     }
 }

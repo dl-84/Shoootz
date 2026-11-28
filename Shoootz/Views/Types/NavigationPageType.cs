@@ -7,7 +7,6 @@ internal enum NavigationPageType
     Clubs,
     Evaluate,
     Groups,
-    Licenses,
     Logging,
     Shooters,
     Shots,

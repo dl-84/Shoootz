@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.Json;
 using Controls.Icons;
-using Controls.LicenseTable.Models;
+using Controls.LicenseView.Models;
 
 namespace Shoootz.Common.Services.License;
 

@@ -51,9 +51,6 @@
   <data name="Shots" xml:space="preserve">
     <value>Shots</value>
   </data>
-  <data name="Version" xml:space="preserve">
-    <value>Version</value>
-  </data>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
   </data>
@@ -192,14 +189,8 @@
   <data name="Error" xml:space="preserve">
     <value>Error</value>
   </data>
-  <data name="License" xml:space="preserve">
-    <value>License</value>
-  </data>
   <data name="Licenses" xml:space="preserve">
     <value>Licenses</value>
-  </data>
-  <data name="LicensesTitle" xml:space="preserve">
-    <value>Third-party components used in this application</value>
   </data>
   <data name="AddShooterTitle" xml:space="preserve">
     <value>Add shooter (ID - {0})</value>

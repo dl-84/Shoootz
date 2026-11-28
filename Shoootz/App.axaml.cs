@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Markup.Xaml;
-using Controls.LicenseTable.Models;
+using Controls.LicenseView.Models;
 using Microsoft.Extensions.DependencyInjection;
 using SettingsStore;
 using SettingsStore.Types;
@@ -106,7 +106,6 @@ public class App : AppBase
         services.AddTransient<ClubsViewModel>();
         services.AddTransient<EvaluationViewModel>();
         services.AddTransient<GroupsViewModel>();
-        services.AddTransient<LicensesViewModel>();
         services.AddTransient<LoggingViewModel>();
         services.AddTransient<ShootersViewModel>();
         services.AddTransient<ShotsViewModel>();

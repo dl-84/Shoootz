@@ -1,21 +1,26 @@
 ﻿<UserControl x:Class="Shoootz.Common.Views.Info.AboutView"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
-             xmlns:controls="using:Controls.LicenseTable"
+             xmlns:controls="using:Controls.LicenseView"
              xmlns:vm="using:Shoootz.Common.ViewModels.Info"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="vm:InfoViewModelBase">
 
-    <StackPanel Classes="page-content">
+    <Grid Classes="page-content"
+          RowDefinitions="Auto,*">
 
-        <TextBlock Classes="h3">
+        <TextBlock Classes="h3"
+                   Margin="0,0,0,16">
             <Run Text="{common:Localization About}" />
             <Run Text="{Binding $parent[Window].Title}" />
         </TextBlock>
 
-        <controls:LicenseTableControl Headers="{Binding ColumnHeaders}"
-                                      Items="{Binding Packages}"
-                                      LicenseContentRequested="OnLicenseContentRequested" />
+        <controls:LicenseViewControl Grid.Row="1"
+                                     ApplicationHeader="{Binding ApplicationHeader}"
+                                     ApplicationItems="{Binding ApplicationPackages}"
+                                     LicenseContentRequested="OnLicenseContentRequested"
+                                     ThirdPartyHeader="{Binding ThirdPartyHeader}"
+                                     ThirdPartyItems="{Binding ThirdPartyPackages}" />
 
-    </StackPanel>
+    </Grid>
 </UserControl>
