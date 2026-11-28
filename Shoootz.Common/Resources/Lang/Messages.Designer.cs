@@ -1102,6 +1102,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Receiver.
+        /// </summary>
+        internal static string Receiver {
+            get {
+                return ResourceManager.GetString("Receiver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Type.
         /// </summary>
         internal static string ReceiverType {
@@ -1701,15 +1710,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Udp {
             get {
                 return ResourceManager.GetString("Udp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Receiver.
-        /// </summary>
-        internal static string UdpBroadcast {
-            get {
-                return ResourceManager.GetString("UdpBroadcast", resourceCulture);
             }
         }
         

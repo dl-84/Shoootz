@@ -111,7 +111,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
     {
         get
         {
-            string connectionType = _localizationService[nameof(Messages.UdpBroadcast)];
+            string connectionType = _localizationService[nameof(Messages.Receiver)];
 
             string connectionState = _localizationService[
                 IsReceiverConnected ? nameof(Messages.StatusConnected) : nameof(Messages.StatusDisconnected)

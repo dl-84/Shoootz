@@ -37,7 +37,7 @@
                         <Viewbox>
                             <Path Data="{DynamicResource NetworkOutlineIcon}" />
                         </Viewbox>
-                        <TextBlock Text="{common:Localization UdpBroadcast}" />
+                        <TextBlock Text="{common:Localization Receiver}" />
                     </StackPanel>
                 </TabItem.Header>
                 <DockPanel>
