@@ -12,6 +12,8 @@ internal abstract class ReceiverServiceBase : IReceiverService
 {
     private CancellationTokenSource? _cancellationTokenSource;
 
+    private CancellationToken _listeningToken;
+
     public event EventHandler<bool>? IsListeningChanged;
 
     public event EventHandler<byte[]>? ShotRawDataReceived;
@@ -25,6 +27,7 @@ internal abstract class ReceiverServiceBase : IReceiverService
         _cancellationTokenSource?.Cancel();
         _cancellationTokenSource?.Dispose();
         _cancellationTokenSource = null;
+        _listeningToken = CancellationToken.None;
         SetIsListening(false);
     }
 
@@ -50,8 +53,18 @@ internal abstract class ReceiverServiceBase : IReceiverService
     protected CancellationToken StartListening()
     {
         _cancellationTokenSource = new CancellationTokenSource();
+        _listeningToken = _cancellationTokenSource.Token;
         SetIsListening(true);
 
-        return _cancellationTokenSource.Token;
+        return _listeningToken;
+    }
+
+    protected void StopListening(CancellationToken cancellationToken)
+    {
+        // The loop of an earlier connection ends late and must not reset the state of the current one.
+        if (cancellationToken == _listeningToken)
+        {
+            SetIsListening(false);
+        }
     }
 }

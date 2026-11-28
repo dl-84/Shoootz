@@ -86,7 +86,7 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         }
         finally
         {
-            SetIsListening(false);
+            StopListening(cancellationToken);
         }
     }
 }

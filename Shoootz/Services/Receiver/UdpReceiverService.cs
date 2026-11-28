@@ -83,6 +83,6 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
             }
         }
 
-        SetIsListening(false);
+        StopListening(cancellationToken);
     }
 }
