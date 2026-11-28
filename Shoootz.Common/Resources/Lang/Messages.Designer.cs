@@ -931,15 +931,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Licenses.
-        /// </summary>
-        internal static string Licenses {
-            get {
-                return ResourceManager.GetString("Licenses", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Monitoring.
         /// </summary>
         internal static string Logging {
@@ -1683,6 +1674,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string TestConnection {
             get {
                 return ResourceManager.GetString("TestConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Third party.
+        /// </summary>
+        internal static string ThirdParty {
+            get {
+                return ResourceManager.GetString("ThirdParty", resourceCulture);
             }
         }
         

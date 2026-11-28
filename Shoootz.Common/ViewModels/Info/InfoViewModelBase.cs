@@ -21,7 +21,7 @@ public abstract class InfoViewModelBase : ViewModelBase, IDisposable
         ApplicationPackages = applicationPackages;
         ThirdPartyPackages = thirdPartyPackages;
         ApplicationHeader = localizationService[nameof(Messages.App)];
-        ThirdPartyHeader = localizationService[nameof(Messages.Licenses)];
+        ThirdPartyHeader = localizationService[nameof(Messages.ThirdParty)];
         localizationService.LanguageChanged += OnLanguageChanged;
     }
 
@@ -47,7 +47,7 @@ public abstract class InfoViewModelBase : ViewModelBase, IDisposable
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
         ApplicationHeader = _localizationService[nameof(Messages.App)];
-        ThirdPartyHeader = _localizationService[nameof(Messages.Licenses)];
+        ThirdPartyHeader = _localizationService[nameof(Messages.ThirdParty)];
         OnPropertyChanged(nameof(ApplicationHeader));
         OnPropertyChanged(nameof(ThirdPartyHeader));
     }

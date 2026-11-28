@@ -189,8 +189,8 @@
   <data name="Error" xml:space="preserve">
     <value>Fehler</value>
   </data>
-  <data name="Licenses" xml:space="preserve">
-    <value>Lizenzen</value>
+  <data name="ThirdParty" xml:space="preserve">
+    <value>Drittanbieter</value>
   </data>
   <data name="AddShooterTitle" xml:space="preserve">
     <value>Schütze hinzufügen (ID - {0})</value>
