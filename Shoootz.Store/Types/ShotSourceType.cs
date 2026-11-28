@@ -2,6 +2,6 @@ namespace Shoootz.Store.Types;
 
 public enum ShotSourceType
 {
-    Manual,
-    Receiver,
+    Manual = 0,
+    Receiver = 1,
 }
