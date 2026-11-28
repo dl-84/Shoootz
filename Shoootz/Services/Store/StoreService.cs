@@ -100,7 +100,15 @@ internal class StoreService(
 
                 if (deleteShots)
                 {
+                    List<int> shotIds = shots.Select(shot => shot.Id).ToList();
+
+                    List<ShotChecksumEntity> checksums = await context
+                        .ShotChecksums.Where(checksum => shotIds.Contains(checksum.ShotId))
+                        .ToListAsync()
+                        .ConfigureAwait(false);
+
                     context.Shots.RemoveRange(shots);
+                    context.ShotChecksums.RemoveRange(checksums);
                 }
                 else
                 {
