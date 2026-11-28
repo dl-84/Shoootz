@@ -7,6 +7,8 @@ namespace Shoootz.Common.Extensions;
 
 public static class BridgeProtocolExtensions
 {
+    private const int MaxPayloadLength = 65535;
+
     private const int PrefixLength = 4;
 
     public static async Task<byte[]> ReadBridgeMessageAsync(this Stream stream, CancellationToken cancellationToken)
@@ -14,7 +16,14 @@ public static class BridgeProtocolExtensions
         byte[] prefix = new byte[PrefixLength];
         await stream.ReadExactlyAsync(prefix, cancellationToken);
 
-        byte[] payload = new byte[BinaryPrimitives.ReadInt32BigEndian(prefix)];
+        int payloadLength = BinaryPrimitives.ReadInt32BigEndian(prefix);
+
+        if (payloadLength is < 0 or > MaxPayloadLength)
+        {
+            throw new InvalidDataException($"Invalid bridge message length: {payloadLength}");
+        }
+
+        byte[] payload = new byte[payloadLength];
         await stream.ReadExactlyAsync(payload, cancellationToken);
 
         return payload;
