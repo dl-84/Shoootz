@@ -76,7 +76,6 @@
                                       HorizontalAlignment="Right"
                                       Icon="{DynamicResource PlayOutlineIcon}"
                                       Text="{extensions:Localization Start}"
-                                      IsEnabled="{Binding Bridge.IsStartEnabled}"
                                       IsVisible="{Binding !Bridge.IsRunning}" />
     </StackPanel>
 </UserControl>

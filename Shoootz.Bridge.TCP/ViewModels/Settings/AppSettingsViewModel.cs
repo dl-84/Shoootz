@@ -1,21 +1,19 @@
-using System;
-using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SettingsStore;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Bridge.TCP.Services.Bridge;
+using Shoootz.Common.Extensions;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
 using Shoootz.Common.ViewModels.Interface;
 using Shoootz.Common.ViewModels.Settings;
 
 namespace Shoootz.Bridge.TCP.ViewModels.Settings;
 
-internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUnsavedChanges
+internal partial class AppSettingsViewModel : ViewModelBase, IHasUnsavedChanges
 {
     private readonly ISettingsStore<SettingsModel> _settingsStore;
 
@@ -29,9 +27,10 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         _settingsStore = settingsStore;
 
         Bridge = bridgeService;
-        Bridge.PropertyChanged += OnBridgePropertyChanged;
 
         AutoConnect = _settingsStore.Current.AutoConnect;
+        TcpPort = _settingsStore.Current.TcpPort.ToString();
+        UdpPort = _settingsStore.Current.UdpPort.ToString();
 
         DangerZone = new DangerZoneCardViewModel<SettingsModel>(settingsStore);
         Language = new LanguageCardViewModel<SettingsModel>(languageService, localizationService, settingsStore);
@@ -46,26 +45,32 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     public bool IsSaveEnabled => CanSave();
 
+    public bool IsTcpPortValid => TcpPort.IsValidPort();
+
+    public bool IsUdpPortValid => UdpPort.IsValidPort();
+
     public LanguageCardViewModel<SettingsModel> Language { get; }
 
     public string PortErrorHint =>
-        Bridge switch
+        this switch
         {
             { IsUdpPortValid: false } => LocalizationService.Instance[nameof(Messages.UdpPortRangeHint)],
             { IsTcpPortValid: false } => LocalizationService.Instance[nameof(Messages.TcpPortRangeHint)],
             _ => string.Empty,
         };
 
-    public void Dispose()
-    {
-        Bridge.PropertyChanged -= OnBridgePropertyChanged;
-    }
+    [ObservableProperty]
+    public partial string TcpPort { get; set; }
+
+    [ObservableProperty]
+    public partial string UdpPort { get; set; }
 
     private bool CanSave() =>
-        Bridge is { IsTcpPortValid: true, IsUdpPortValid: true }
+        IsTcpPortValid
+        && IsUdpPortValid
         && (
-            int.Parse(Bridge.TcpPort) != _settingsStore.Current.TcpPort
-            || int.Parse(Bridge.UdpPort) != _settingsStore.Current.UdpPort
+            int.Parse(TcpPort) != _settingsStore.Current.TcpPort
+            || int.Parse(UdpPort) != _settingsStore.Current.UdpPort
             || AutoConnect != _settingsStore.Current.AutoConnect
         );
 
@@ -76,22 +81,18 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         OnPropertyChanged(nameof(PortErrorHint));
     }
 
-    private void OnBridgePropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName is nameof(IBridgeService.TcpPort) or nameof(IBridgeService.UdpPort))
-        {
-            NotifySaveStateChanged();
-        }
-    }
-
     partial void OnAutoConnectChanged(bool value) => NotifySaveStateChanged();
+
+    partial void OnTcpPortChanged(string value) => NotifySaveStateChanged();
+
+    partial void OnUdpPortChanged(string value) => NotifySaveStateChanged();
 
     [RelayCommand(CanExecute = nameof(CanSave))]
     private void Save()
     {
         _settingsStore.Current.AutoConnect = AutoConnect;
-        _settingsStore.Current.TcpPort = int.Parse(Bridge.TcpPort);
-        _settingsStore.Current.UdpPort = int.Parse(Bridge.UdpPort);
+        _settingsStore.Current.TcpPort = int.Parse(TcpPort);
+        _settingsStore.Current.UdpPort = int.Parse(UdpPort);
         _settingsStore.Save();
 
         NotifySaveStateChanged();

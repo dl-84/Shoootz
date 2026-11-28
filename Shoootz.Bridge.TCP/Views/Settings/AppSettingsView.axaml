@@ -79,9 +79,9 @@
                                                Text="{extensions:Localization UdpPortDescription}" />
                                 </StackPanel>
                                 <TextBox Grid.Column="1"
-                                         Classes.error="{Binding !Bridge.IsUdpPortValid}"
+                                         Classes.error="{Binding !IsUdpPortValid}"
                                          MaxLength="5"
-                                         Text="{Binding Bridge.UdpPort}"
+                                         Text="{Binding UdpPort}"
                                          VerticalAlignment="Center"
                                          Width="170"
                                          extensions:InputFieldClearExtension.IsEnabled="True"
@@ -100,9 +100,9 @@
                                                Text="{extensions:Localization TcpPortDescription}" />
                                 </StackPanel>
                                 <TextBox Grid.Column="1"
-                                         Classes.error="{Binding !Bridge.IsTcpPortValid}"
+                                         Classes.error="{Binding !IsTcpPortValid}"
                                          MaxLength="5"
-                                         Text="{Binding Bridge.TcpPort}"
+                                         Text="{Binding TcpPort}"
                                          VerticalAlignment="Center"
                                          Width="170"
                                          extensions:InputFieldClearExtension.IsEnabled="True"

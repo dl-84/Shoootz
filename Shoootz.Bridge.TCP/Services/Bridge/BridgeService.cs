@@ -14,7 +14,7 @@ using Shoootz.Common.Factory;
 
 namespace Shoootz.Bridge.TCP.Services.Bridge;
 
-internal partial class BridgeService : ObservableObject, IBridgeService
+internal partial class BridgeService(ISettingsStore<SettingsModel> settingsStore) : ObservableObject, IBridgeService
 {
     private const int ClientWriteTimeoutMilliseconds = 4000;
 
@@ -24,23 +24,11 @@ internal partial class BridgeService : ObservableObject, IBridgeService
 
     private TcpListener? _tcpListener;
 
-    public BridgeService(ISettingsStore<SettingsModel> settings)
-    {
-        TcpPort = settings.Current.TcpPort.ToString();
-        UdpPort = settings.Current.UdpPort.ToString();
-    }
-
     [ObservableProperty]
     public partial int ConnectedClientCount { get; set; }
 
     [ObservableProperty]
     public partial bool IsRunning { get; set; }
-
-    public bool IsStartEnabled => IsTcpPortValid && IsUdpPortValid;
-
-    public bool IsTcpPortValid => TcpPort.IsValidPort();
-
-    public bool IsUdpPortValid => UdpPort.IsValidPort();
 
     [ObservableProperty]
     public partial string? LastError { get; set; }
@@ -48,24 +36,14 @@ internal partial class BridgeService : ObservableObject, IBridgeService
     [ObservableProperty]
     public partial int PacketsRelayedCount { get; set; }
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsTcpPortValid))]
-    [NotifyPropertyChangedFor(nameof(IsStartEnabled))]
-    public partial string TcpPort { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsUdpPortValid))]
-    [NotifyPropertyChangedFor(nameof(IsStartEnabled))]
-    public partial string UdpPort { get; set; }
-
     public void Start()
     {
         Stop();
 
         LastError = null;
 
-        int tcpPort = int.Parse(TcpPort);
-        int udpPort = int.Parse(UdpPort);
+        int tcpPort = settingsStore.Current.TcpPort;
+        int udpPort = settingsStore.Current.UdpPort;
 
         CancellationTokenSource cancellationTokenSource = new();
         _cancellationTokenSource = cancellationTokenSource;
