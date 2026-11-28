@@ -31,7 +31,8 @@
                          Classes="nav"
                          ItemContainerTheme="{DynamicResource NavigationItem}"
                          Margin="{DynamicResource MarginTopMedium}"
-                         SelectionChanged="OnNavSelectionChanged">
+                         SelectionChanged="OnNavSelectionChanged"
+                         IsEnabled="{Binding IsNavbarEnabled}">
 
                     <ListBoxItem Classes="navigation-header"
                                  IsEnabled="False">

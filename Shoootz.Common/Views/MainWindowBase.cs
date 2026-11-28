@@ -61,7 +61,7 @@ public abstract class MainWindowBase : Window
             && !await DialogService.ShowUnsavedChangesDialogAsync(this)
         )
         {
-            SyncSelectedNavItem(navigationHost.CurrentNavigationPageType);
+            SyncSelectedNavItem(navigationHost);
             return;
         }
 
@@ -87,26 +87,34 @@ public abstract class MainWindowBase : Window
         }
 
         navigationHost.PropertyChanged += OnNavigationHostPropertyChanged;
-        SyncSelectedNavItem(navigationHost.CurrentNavigationPageType);
+        SyncSelectedNavItem(navigationHost);
     }
 
     private void OnNavigationHostPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (
-            e.PropertyName == nameof(INavigationHost.CurrentNavigationPageType)
+            e.PropertyName
+                is nameof(INavigationHost.CurrentNavigationPageType)
+                    or nameof(INavigationHost.IsNavbarEnabled)
             && DataContext is INavigationHost navigationHost
         )
         {
-            SyncSelectedNavItem(navigationHost.CurrentNavigationPageType);
+            SyncSelectedNavItem(navigationHost);
         }
     }
 
-    private void SyncSelectedNavItem(Enum pageType)
+    private void SyncSelectedNavItem(INavigationHost navigationHost)
     {
+        if (!navigationHost.IsNavbarEnabled)
+        {
+            NavigationList.SelectedItem = null;
+            return;
+        }
+
         ListBoxItem? match = NavigationList
             .GetLogicalDescendants()
             .OfType<ListBoxItem>()
-            .FirstOrDefault(item => pageType.Equals(item.Tag));
+            .FirstOrDefault(item => navigationHost.CurrentNavigationPageType.Equals(item.Tag));
 
         if (match is not null)
         {

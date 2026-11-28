@@ -10,5 +10,7 @@ public interface INavigationHost : INotifyPropertyChanged
 
     ViewModelBase CurrentPage { get; }
 
+    bool IsNavbarEnabled { get; }
+
     void NavigateTo(Enum pageType);
 }
