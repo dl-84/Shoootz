@@ -487,8 +487,11 @@
   <data name="ShotEditedTooltip" xml:space="preserve">
     <value>Nachträglich bearbeitet</value>
   </data>
+  <data name="ShotIntegrityIssueMessage" xml:space="preserve">
+    <value>Ein Schuss hat die Integritätsprüfung nicht bestanden. Der Wert wurde möglicherweise außerhalb der Anwendung manipuliert.</value>
+  </data>
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
-    <value>{0} Schuss/Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der Anwendung manipuliert.</value>
+    <value>{0} Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der Anwendung manipuliert.</value>
   </data>
   <data name="DiscTypeLG" xml:space="preserve">
     <value>LG</value>

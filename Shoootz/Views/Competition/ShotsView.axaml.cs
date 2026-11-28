@@ -70,7 +70,11 @@ public partial class ShotsView : UserControl
     private void OnIntegrityIssuesFound(List<ShotIntegrityError> issues)
     {
         string message = string.Format(
-            LocalizationService.Instance[nameof(Messages.ShotIntegrityIssuesMessage)],
+            LocalizationService.Instance[
+                issues.Count == 1
+                    ? nameof(Messages.ShotIntegrityIssueMessage)
+                    : nameof(Messages.ShotIntegrityIssuesMessage)
+            ],
             issues.Count
         );
 

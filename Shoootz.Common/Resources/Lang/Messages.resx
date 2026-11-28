@@ -487,8 +487,11 @@
   <data name="ShotEditedTooltip" xml:space="preserve">
     <value>Edited after it was recorded</value>
   </data>
+  <data name="ShotIntegrityIssueMessage" xml:space="preserve">
+    <value>One shot failed the integrity check. The value may have been tampered with outside the application.</value>
+  </data>
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
-    <value>{0} shot(s) failed the integrity check. The values may have been tampered with outside the application.</value>
+    <value>{0} shots failed the integrity check. The values may have been tampered with outside the application.</value>
   </data>
   <data name="DiscTypeLG" xml:space="preserve">
     <value>LG</value>

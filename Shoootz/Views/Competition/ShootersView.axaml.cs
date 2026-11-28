@@ -86,7 +86,7 @@ public partial class ShootersView : UserControl
         {
             Content = LocalizationService.Instance[nameof(Messages.DeleteShooterShotsToo)],
             FontSize = 16,
-            IsChecked = true,
+            IsChecked = false,
             Margin = new Thickness(10, 12, 0, 0),
         };
 
@@ -104,7 +104,7 @@ public partial class ShootersView : UserControl
 
         if (confirmed)
         {
-            await viewModel.ExecuteDeleteShooterAsync(shooter, deleteShotsCheckBox.IsChecked ?? true);
+            await viewModel.ExecuteDeleteShooterAsync(shooter, deleteShotsCheckBox.IsChecked ?? false);
         }
     }
 

@@ -1498,7 +1498,16 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} shot(s) failed the integrity check. The values may have been tampered with outside the application..
+        ///   Looks up a localized string similar to One shot failed the integrity check. The value may have been tampered with outside the application..
+        /// </summary>
+        internal static string ShotIntegrityIssueMessage {
+            get {
+                return ResourceManager.GetString("ShotIntegrityIssueMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} shots failed the integrity check. The values may have been tampered with outside the application..
         /// </summary>
         internal static string ShotIntegrityIssuesMessage {
             get {
