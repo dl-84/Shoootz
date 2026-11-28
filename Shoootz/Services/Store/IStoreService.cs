@@ -56,5 +56,5 @@ internal interface IStoreService
 
     Task<Result<Unit, StoreSaveErrorModel>> SaveShotAsync(ShotModel shot);
 
-    Task<List<ShotIntegrityError>> VerifyShotIntegrityAsync();
+    Task<Result<List<ShotIntegrityError>, StoreReadErrorModel>> VerifyShotIntegrityAsync();
 }

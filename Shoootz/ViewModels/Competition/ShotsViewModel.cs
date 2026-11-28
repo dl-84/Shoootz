@@ -79,8 +79,10 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     public async Task ExecuteRefreshAsync()
     {
-        await LoadShotsAsync();
-        await VerifyShotIntegrityAsync();
+        if (await LoadShotsAsync())
+        {
+            await VerifyShotIntegrityAsync();
+        }
     }
 
     public async Task ExecuteSaveManualShotsAsync(List<ShotModel> shots)
@@ -143,11 +145,11 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         NotifySelectionChanged();
     }
 
-    private async Task LoadShotsAsync()
+    private async Task<bool> LoadShotsAsync()
     {
         Result<List<ShotModel>, StoreReadErrorModel> result = await _storeService.GetShotsAsync();
 
-        result.Match(
+        return result.Match(
             shots =>
             {
                 List<ShotRowViewModel> rows = shots.Select(shot => new ShotRowViewModel(shot)).ToList();
@@ -158,8 +160,13 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
                 }
 
                 SetItems(rows);
+                return true;
             },
-            error => ErrorOccurred?.Invoke(error.Value.Message)
+            error =>
+            {
+                ErrorOccurred?.Invoke(error.Value.Message);
+                return false;
+            }
         );
     }
 
@@ -179,11 +186,17 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     private async Task VerifyShotIntegrityAsync()
     {
-        List<ShotIntegrityError> issues = await _storeService.VerifyShotIntegrityAsync();
+        Result<List<ShotIntegrityError>, StoreReadErrorModel> result = await _storeService.VerifyShotIntegrityAsync();
 
-        if (issues.Count > 0)
-        {
-            IntegrityIssuesFound?.Invoke(issues);
-        }
+        result.Match(
+            issues =>
+            {
+                if (issues.Count > 0)
+                {
+                    IntegrityIssuesFound?.Invoke(issues);
+                }
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
     }
 }

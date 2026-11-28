@@ -441,13 +441,10 @@ internal class StoreService(
             return Unit.Value;
         });
 
-    public async Task<List<ShotIntegrityError>> VerifyShotIntegrityAsync()
-    {
-        await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
-        {
-            return await shotChecksumService.VerifyAsync(context).ConfigureAwait(false);
-        }
-    }
+    public Task<Result<List<ShotIntegrityError>, StoreReadErrorModel>> VerifyShotIntegrityAsync() =>
+        ReadAsync<List<ShotIntegrityError>>(async context =>
+            await shotChecksumService.VerifyAsync(context).ConfigureAwait(false)
+        );
 
     private static async Task<ClubEntity?> FindOrCreateClubAsync(AppDbContext context, string? clubName)
     {
