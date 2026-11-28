@@ -35,7 +35,7 @@
             <Grid RowDefinitions="Auto,*">
                 <Border BorderBrush="{DynamicResource BorderTableBrush}"
                         BorderThickness="0,0,0,1"
-                        Padding="24,10">
+                        Padding="24,4">
                     <Grid ColumnDefinitions="*,100"
                           Height="32">
                         <TextBlock Grid.Column="0"

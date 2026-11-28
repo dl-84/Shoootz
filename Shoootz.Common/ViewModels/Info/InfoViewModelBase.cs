@@ -39,7 +39,6 @@ public abstract class InfoViewModelBase : ViewModelBase, IDisposable
             _localizationService[nameof(Messages.Name)],
             _localizationService[nameof(Messages.Version)],
             _localizationService[nameof(Messages.License)],
-            _localizationService[nameof(Messages.Link)],
         ];
 
     private void OnLanguageChanged(object? sender, EventArgs e)

@@ -409,7 +409,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Date / Time.
+        ///   Looks up a localized string similar to Timestamp.
         /// </summary>
         internal static string DateTime {
             get {
@@ -954,15 +954,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string LicensesTitle {
             get {
                 return ResourceManager.GetString("LicensesTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Link.
-        /// </summary>
-        internal static string Link {
-            get {
-                return ResourceManager.GetString("Link", resourceCulture);
             }
         }
         

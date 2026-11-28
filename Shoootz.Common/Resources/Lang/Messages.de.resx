@@ -201,9 +201,6 @@
   <data name="LicensesTitle" xml:space="preserve">
     <value>Genutzte Drittanbieter-Komponenten dieser Anwendung</value>
   </data>
-  <data name="Link" xml:space="preserve">
-    <value>Link</value>
-  </data>
   <data name="AddShooterTitle" xml:space="preserve">
     <value>Schütze hinzufügen (ID - {0})</value>
   </data>
@@ -400,7 +397,7 @@
     <value>Teiler</value>
   </data>
   <data name="DateTime" xml:space="preserve">
-    <value>Datum / Zeit</value>
+    <value>Zeitpunkt</value>
   </data>
   <data name="WeaponType" xml:space="preserve">
     <value>Waffenart</value>

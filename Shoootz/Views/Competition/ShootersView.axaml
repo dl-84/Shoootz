@@ -41,7 +41,7 @@
                   RowDefinitions="Auto,*">
                 <Border BorderBrush="{DynamicResource BorderTableBrush}"
                         BorderThickness="0,0,0,1"
-                        Padding="24,10">
+                        Padding="24,4">
                     <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
                           Height="32">
                         <Grid.ColumnDefinitions>
