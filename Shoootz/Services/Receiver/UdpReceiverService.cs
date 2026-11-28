@@ -50,7 +50,7 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
     {
         try
         {
-            using UdpClient client = new(settings.Current.Receiver.Port);
+            using UdpClient client = UdpClientFactory.CreateBound(settings.Current.Receiver.Port);
             return Unit.Value;
         }
         catch (Exception exception)
