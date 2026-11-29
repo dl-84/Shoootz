@@ -123,9 +123,6 @@
   <data name="ConfirmDeleteAllMessage" xml:space="preserve">
     <value>Really delete all application data?</value>
   </data>
-  <data name="ClubHasShootersMessage" xml:space="preserve">
-    <value>This club still has members and cannot be deleted.</value>
-  </data>
   <data name="ConfirmDeleteClubMessage" xml:space="preserve">
     <value>Do you really want to delete the club {0}?</value>
   </data>
@@ -612,5 +609,11 @@
   </data>
   <data name="ClubNumber" xml:space="preserve">
     <value>Club number</value>
+  </data>
+  <data name="ConfirmDeleteClubsMessage" xml:space="preserve">
+    <value>Delete the {0} selected clubs?</value>
+  </data>
+  <data name="DeleteClubsTitle" xml:space="preserve">
+    <value>Delete clubs</value>
   </data>
 </root>

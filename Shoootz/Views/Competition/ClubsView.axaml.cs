@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
@@ -23,6 +26,7 @@ public partial class ClubsView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
+        ClubsListBox.AddHandler(InputElement.PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
@@ -40,17 +44,6 @@ public partial class ClubsView : UserControl
         }
     }
 
-    private void OnClubRowDoubleTapped(object? sender, TappedEventArgs e)
-    {
-        if (
-            DataContext is ClubsViewModel viewModel
-            && (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is { DataContext: ClubModel club }
-        )
-        {
-            _ = OpenEditClubDialogAsync(viewModel, club);
-        }
-    }
-
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is ClubsViewModel viewModel)
@@ -61,15 +54,15 @@ public partial class ClubsView : UserControl
 
     private void OnDeleteIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ClubsViewModel { SelectedClub: { } club })
+        if (DataContext is ClubsViewModel viewModel)
         {
-            _ = OpenConfirmDeleteDialogAsync(club);
+            _ = OpenConfirmDeleteDialogAsync(viewModel);
         }
     }
 
     private void OnEditIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ClubsViewModel { SelectedClub: { } club } viewModel)
+        if (DataContext is ClubsViewModel viewModel && viewModel.GetSelectedClub() is { } club)
         {
             _ = OpenEditClubDialogAsync(viewModel, club);
         }
@@ -80,23 +73,20 @@ public partial class ClubsView : UserControl
         _ = DialogService.ShowErrorDialogAsync(this, message);
     }
 
-    private async Task OpenConfirmDeleteDialogAsync(ClubModel club)
+    private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (DataContext is not ClubsViewModel viewModel)
+        if (e.ClickCount != 1 || e.Source is CheckBox)
         {
             return;
         }
 
-        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
-            this,
-            LocalizationService.Instance[nameof(Messages.DeleteClubTitle)],
-            LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubMessage)].Highlight(club.Name)
-        );
-
-        if (confirmed)
+        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ClubRowViewModel row })
         {
-            await viewModel.ExecuteDeleteClubAsync(club);
+            return;
         }
+
+        row.IsSelected = !row.IsSelected;
+        e.Handled = true;
     }
 
     private async Task OpenClubDialogAsync(
@@ -108,11 +98,6 @@ public partial class ClubsView : UserControl
         Func<string, string?, Task> onConfirmed
     )
     {
-        if (DataContext is not ClubsViewModel viewModel)
-        {
-            return;
-        }
-
         FormFieldControl numberField = new()
         {
             AllowedPattern = "[0-9]",
@@ -156,9 +141,39 @@ public partial class ClubsView : UserControl
         {
             await onConfirmed(nameField.Text ?? string.Empty, numberField.Text);
         }
-        else if (isEdit)
+    }
+
+    private async Task OpenConfirmDeleteDialogAsync(ClubsViewModel viewModel)
+    {
+        List<ClubModel> clubs = viewModel.Clubs.Where(row => row.IsSelected).Select(row => row.Club).ToList();
+
+        if (clubs.Count == 0)
         {
-            viewModel.SelectedClub = null;
+            return;
+        }
+
+        bool isSingle = clubs.Count == 1;
+
+        object confirmationContent = isSingle
+            ? LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubMessage)].Highlight(clubs[0].Name)
+            : new TextBlock
+            {
+                Text = string.Format(
+                    LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubsMessage)],
+                    clubs.Count
+                ),
+                TextWrapping = TextWrapping.Wrap,
+            };
+
+        string title = LocalizationService.Instance[
+            isSingle ? nameof(Messages.DeleteClubTitle) : nameof(Messages.DeleteClubsTitle)
+        ];
+
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(this, title, confirmationContent);
+
+        if (confirmed)
+        {
+            await viewModel.ExecuteDeleteSelectedClubsAsync();
         }
     }
 

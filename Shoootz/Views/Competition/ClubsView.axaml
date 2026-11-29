@@ -1,10 +1,7 @@
 ﻿<UserControl x:Class="Shoootz.Views.Competition.ClubsView"
-             x:Name="Root"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
-             xmlns:models="using:Shoootz.Models.Club"
              xmlns:sab="using:Controls.SiteActionBar"
-             xmlns:services="clr-namespace:Shoootz.Views.Services"
              xmlns:vm="using:Shoootz.ViewModels.Competition"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="vm:ClubsViewModel">
@@ -23,7 +20,9 @@
                                   DeleteTooltip="{common:Localization Delete}"
                                   EditRequested="OnEditIconPressed"
                                   EditTooltip="{common:Localization Edit}"
-                                  IsActionEnabled="{Binding IsClubSelected}"
+                                  IsActionEnabled="{Binding IsAnyClubSelected}"
+                                  IsDeleteEnabled="{Binding IsSelectionDeletable}"
+                                  IsEditEnabled="{Binding IsExactlyOneClubSelected}"
                                   Margin="0,0,0,16"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}" />
@@ -32,48 +31,80 @@
                 Classes="card"
                 ClipToBounds="True"
                 Padding="0">
-            <Grid RowDefinitions="Auto,*">
+            <Grid Grid.IsSharedSizeScope="True"
+                  RowDefinitions="Auto,*">
                 <Border BorderBrush="{DynamicResource BorderTableBrush}"
                         BorderThickness="0,0,0,1"
                         Padding="24,4">
-                    <Grid ColumnDefinitions="160,*,100"
+                    <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
                           Height="32">
-                        <TextBlock Grid.Column="0"
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition SharedSizeGroup="ClubNumber"
+                                              Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition SharedSizeGroup="ShooterCount"
+                                              Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsAllSelected}"
+                                  VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1"
                                    Classes="table-header"
                                    Text="{common:Localization ClubNumber}"
                                    VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1"
+                        <TextBlock Grid.Column="2"
                                    Classes="table-header"
                                    Text="{common:Localization Name}"
                                    VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="2"
+                        <TextBlock Grid.Column="3"
                                    Classes="table-header"
                                    Text="{common:Localization Shooters}"
-                                   TextAlignment="Center"
+                                   TextAlignment="Right"
                                    VerticalAlignment="Center" />
                     </Grid>
                 </Border>
-                <ListBox Grid.Row="1"
+                <ListBox x:Name="ClubsListBox"
+                         Grid.Row="1"
                          Classes="table-rows"
-                         DoubleTapped="OnClubRowDoubleTapped"
                          ItemsSource="{Binding Clubs}"
-                         Margin="0"
-                         SelectedItem="{Binding SelectedClub}"
-                         services:ListBoxSelectService.DeselectOnClick="True">
+                         Margin="0">
+                    <ListBox.Styles>
+                        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                        </Style>
+                        <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter">
+                            <Setter Property="Background" Value="Transparent" />
+                        </Style>
+                        <Style Selector="ListBoxItem:selected TextBlock">
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                        </Style>
+                    </ListBox.Styles>
                     <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="models:ClubModel">
-                            <Grid ColumnDefinitions="160,*,100"
+                        <DataTemplate x:DataType="vm:ClubRowViewModel">
+                            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
                                   Height="40"
                                   Margin="24,0">
-                                <TextBlock Grid.Column="0"
-                                           Text="{Binding Number}"
-                                           VerticalAlignment="Center" />
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="40" />
+                                    <ColumnDefinition SharedSizeGroup="ClubNumber"
+                                                      Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition SharedSizeGroup="ShooterCount"
+                                                      Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0"
+                                          IsChecked="{Binding IsSelected}" />
                                 <TextBlock Grid.Column="1"
-                                           Text="{Binding Name}"
+                                           Text="{Binding Club.Number}"
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="2"
-                                           Text="{Binding ShooterCount}"
-                                           TextAlignment="Center"
+                                           Text="{Binding Club.Name}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="3"
+                                           FontFeatures="+tnum"
+                                           Text="{Binding Club.ShooterCount}"
+                                           TextAlignment="Right"
                                            VerticalAlignment="Center" />
                             </Grid>
                         </DataTemplate>

@@ -247,15 +247,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This club still has members and cannot be deleted..
-        /// </summary>
-        internal static string ClubHasShootersMessage {
-            get {
-                return ResourceManager.GetString("ClubHasShootersMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Club number.
         /// </summary>
         internal static string ClubNumber {
@@ -306,6 +297,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ConfirmDeleteClubMessage {
             get {
                 return ResourceManager.GetString("ConfirmDeleteClubMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the {0} selected clubs?.
+        /// </summary>
+        internal static string ConfirmDeleteClubsMessage {
+            get {
+                return ResourceManager.GetString("ConfirmDeleteClubsMessage", resourceCulture);
             }
         }
         
@@ -576,6 +576,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DeleteAllSuccessful {
             get {
                 return ResourceManager.GetString("DeleteAllSuccessful", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete clubs.
+        /// </summary>
+        internal static string DeleteClubsTitle {
+            get {
+                return ResourceManager.GetString("DeleteClubsTitle", resourceCulture);
             }
         }
         

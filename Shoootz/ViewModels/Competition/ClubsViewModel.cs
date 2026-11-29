@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -15,26 +17,33 @@ using Shoootz.ViewModels.Services;
 
 namespace Shoootz.ViewModels.Competition;
 
-internal partial class ClubsViewModel : ListFilterService<ClubModel>
+internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
 {
     private readonly IStoreService _storeService;
+
+    private bool _isSelectingAll;
 
     public ClubsViewModel(IStoreService storeService)
     {
         _storeService = storeService;
+
+        PropertyChanged += OnOwnPropertyChanged;
 
         _ = LoadClubsAsync();
     }
 
     public event Action<string>? ErrorOccurred;
 
-    public AvaloniaList<ClubModel> Clubs => Items;
-
-    public bool IsClubSelected => SelectedClub is not null;
+    public AvaloniaList<ClubRowViewModel> Clubs => Items;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsClubSelected))]
-    public partial ClubModel? SelectedClub { get; set; }
+    public partial bool IsAllSelected { get; set; }
+
+    public bool IsAnyClubSelected => Clubs.Any(row => row.IsSelected);
+
+    public bool IsExactlyOneClubSelected => Clubs.Count(row => row.IsSelected) == 1;
+
+    public bool IsSelectionDeletable => Clubs.Where(row => row.IsSelected).All(row => row.Club.ShooterCount == 0);
 
     public async Task ExecuteCreateClubAsync(string name, string? number)
     {
@@ -57,46 +66,29 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
         );
     }
 
-    public async Task ExecuteDeleteClubAsync(ClubModel club)
+    public async Task ExecuteDeleteSelectedClubsAsync()
     {
-        if (club.ShooterCount > 0)
+        List<ClubModel> clubs = Clubs.Where(row => row.IsSelected).Select(row => row.Club).ToList();
+
+        if (clubs.Count == 0)
         {
-            ErrorOccurred?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
             return;
         }
 
-        Result<bool, StoreReadErrorModel> hasShootersResult = await _storeService.ClubHasShootersAsync(club.Id);
+        foreach (ClubModel club in clubs)
+        {
+            Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteClubAsync(club.Id);
 
-        await hasShootersResult.Match(
-            async hasShooters =>
+            string? error = result.Match(_ => (string?)null, failure => failure.Value.Message);
+
+            if (error is not null)
             {
-                if (hasShooters)
-                {
-                    ErrorOccurred?.Invoke(LocalizationService.Instance[nameof(Messages.ClubHasShootersMessage)]);
-                    return;
-                }
-
-                Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteClubAsync(club.Id);
-
-                await result.Match(
-                    async _ =>
-                    {
-                        SelectedClub = null;
-                        await LoadClubsAsync();
-                    },
-                    error =>
-                    {
-                        ErrorOccurred?.Invoke(error.Value.Message);
-                        return Task.CompletedTask;
-                    }
-                );
-            },
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
+                ErrorOccurred?.Invoke(error);
+                break;
             }
-        );
+        }
+
+        await LoadClubsAsync();
     }
 
     public async Task ExecuteRenameClubAsync(ClubModel club, string newName, string? newNumber)
@@ -121,11 +113,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
         );
 
         await result.Match(
-            async _ =>
-            {
-                await LoadClubsAsync();
-                SelectedClub = null;
-            },
+            async _ => await LoadClubsAsync(),
             error =>
             {
                 ErrorOccurred?.Invoke(error.Value.Message);
@@ -134,17 +122,89 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
         );
     }
 
-    protected override bool Matches(ClubModel item, string searchText)
+    public ClubModel? GetSelectedClub()
     {
-        return item.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || item.ShooterCount.ToString(CultureInfo.InvariantCulture)
+        return Clubs.SingleOrDefault(row => row.IsSelected)?.Club;
+    }
+
+    protected override bool Matches(ClubRowViewModel item, string searchText)
+    {
+        ClubModel club = item.Club;
+
+        return club.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+            || (club.Number?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
+            || club.ShooterCount.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ClearSelection()
+    {
+        _isSelectingAll = true;
+
+        foreach (ClubRowViewModel row in AllItems)
+        {
+            row.IsSelected = false;
+        }
+
+        _isSelectingAll = false;
+        IsAllSelected = false;
+        NotifySelectionChanged();
     }
 
     private async Task LoadClubsAsync()
     {
         Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
 
-        result.Match(SetItems, error => ErrorOccurred?.Invoke(error.Value.Message));
+        result.Match(
+            clubs =>
+            {
+                List<ClubRowViewModel> rows = clubs.Select(club => new ClubRowViewModel(club)).ToList();
+
+                foreach (ClubRowViewModel row in rows)
+                {
+                    row.PropertyChanged += OnRowPropertyChanged;
+                }
+
+                SetItems(rows);
+                IsAllSelected = false;
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
+    }
+
+    private void NotifySelectionChanged()
+    {
+        OnPropertyChanged(nameof(IsAnyClubSelected));
+        OnPropertyChanged(nameof(IsExactlyOneClubSelected));
+        OnPropertyChanged(nameof(IsSelectionDeletable));
+    }
+
+    partial void OnIsAllSelectedChanged(bool value)
+    {
+        _isSelectingAll = true;
+
+        foreach (ClubRowViewModel row in Clubs)
+        {
+            row.IsSelected = value;
+        }
+
+        _isSelectingAll = false;
+        NotifySelectionChanged();
+    }
+
+    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SearchText))
+        {
+            ClearSelection();
+        }
+    }
+
+    private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ClubRowViewModel.IsSelected) && !_isSelectingAll)
+        {
+            NotifySelectionChanged();
+        }
     }
 }

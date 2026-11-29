@@ -21,8 +21,6 @@ internal interface IStoreService
 
     Task<Result<Unit, StoreSaveErrorModel>> AssignClubAsync(IReadOnlyCollection<string> shooterIds, string clubName);
 
-    Task<Result<bool, StoreReadErrorModel>> ClubHasShootersAsync(int id);
-
     void Connect();
 
     void Disconnect();

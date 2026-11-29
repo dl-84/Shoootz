@@ -60,14 +60,6 @@ internal class StoreService(
             return Unit.Value;
         });
 
-    public Task<Result<bool, StoreReadErrorModel>> ClubHasShootersAsync(int id) =>
-        ReadAsync<bool>(async context =>
-        {
-            bool hasShooters = await context.Shooters.AnyAsync(shooter => shooter.ClubId == id).ConfigureAwait(false);
-
-            return hasShooters;
-        });
-
     public void Connect()
     {
         IsConnected = true;
