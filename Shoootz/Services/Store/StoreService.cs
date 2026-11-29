@@ -274,6 +274,7 @@ internal class StoreService(
                     Gender = MapToGenderModel(shooter.Gender),
                     Id = shooter.Id,
                     Lastname = shooter.Lastname,
+                    ShotCount = shooter.Shots.Count,
                     Startnumber = shooter.Startnumber,
                     Team = shooter.Team,
                 })

@@ -14,6 +14,8 @@ internal class ShooterModel
 
     public string? Lastname { get; set; }
 
+    public int ShotCount { get; set; }
+
     public int Startnumber { get; set; }
 
     public string? Team { get; set; }

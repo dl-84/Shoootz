@@ -1,18 +1,11 @@
 ﻿<UserControl x:Class="Shoootz.Views.Competition.ShootersView"
-             x:Name="Root"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
-             xmlns:loc="using:Shoootz.Extensions"
-             xmlns:models="using:Shoootz.Models.Shooter"
+             xmlns:controls="using:Shoootz.Views.Controls"
              xmlns:sab="using:Controls.SiteActionBar"
-             xmlns:services="clr-namespace:Shoootz.Views.Services"
              xmlns:vm="using:Shoootz.ViewModels.Competition"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="vm:ShootersViewModel">
-
-    <UserControl.Resources>
-        <loc:EnumConverter x:Key="GenderTypeConverter" />
-    </UserControl.Resources>
 
     <Grid Classes="page-content"
           RowDefinitions="Auto,Auto,*">
@@ -33,95 +26,10 @@
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}" />
 
-        <Border Grid.Row="2"
-                Classes="card"
-                ClipToBounds="True"
-                Padding="0">
-            <Grid Grid.IsSharedSizeScope="True"
-                  RowDefinitions="Auto,*">
-                <Border BorderBrush="{DynamicResource BorderTableBrush}"
-                        BorderThickness="0,0,0,1"
-                        Padding="24,4">
-                    <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
-                          Height="32">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition SharedSizeGroup="Birthyear"
-                                              Width="Auto" />
-                            <ColumnDefinition Width="24" />
-                            <ColumnDefinition SharedSizeGroup="Gender"
-                                              Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0"
-                                   Classes="table-header"
-                                   Text="{common:Localization Lastname}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1"
-                                   Classes="table-header"
-                                   Text="{common:Localization Firstname}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="2"
-                                   Classes="table-header"
-                                   Text="{common:Localization Club}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="3"
-                                   Classes="table-header"
-                                   Text="{common:Localization Birthyear}"
-                                   TextAlignment="Center"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="5"
-                                   Classes="table-header"
-                                   Text="{common:Localization Gender}"
-                                   TextAlignment="Center"
-                                   VerticalAlignment="Center" />
-                    </Grid>
-                </Border>
-                <ListBox Grid.Row="1"
-                         Classes="table-rows"
-                         DoubleTapped="OnShooterRowDoubleTapped"
-                         ItemsSource="{Binding Shooters}"
-                         Margin="0"
-                         SelectedItem="{Binding SelectedShooter}"
-                         services:ListBoxSelectService.DeselectOnClick="True">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="models:ShooterModel">
-                            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
-                                  Height="40"
-                                  Margin="24,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition SharedSizeGroup="Birthyear"
-                                                      Width="Auto" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition SharedSizeGroup="Gender"
-                                                      Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0"
-                                           Text="{Binding Lastname}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="1"
-                                           Text="{Binding Firstname}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2"
-                                           Text="{Binding Club}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="3"
-                                           Text="{Binding Birthyear}"
-                                           TextAlignment="Center"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="5"
-                                           Text="{Binding Gender, Converter={StaticResource GenderTypeConverter}}"
-                                           TextAlignment="Center"
-                                           VerticalAlignment="Center" />
-                            </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </Grid>
-        </Border>
+        <controls:ShooterListControl Grid.Row="2"
+                                     Items="{Binding Shooters}"
+                                     RowDoubleTapped="OnShooterRowDoubleTapped"
+                                     SelectedItem="{Binding SelectedShooter, Mode=TwoWay}" />
+
     </Grid>
 </UserControl>

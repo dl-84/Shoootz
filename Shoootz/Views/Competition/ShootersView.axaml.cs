@@ -3,9 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Input;
 using Avalonia.Media;
-using Avalonia.VisualTree;
 using Controls.ContentDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -62,12 +60,9 @@ public partial class ShootersView : UserControl
         _ = DialogService.ShowErrorDialogAsync(this, message);
     }
 
-    private void OnShooterRowDoubleTapped(object? sender, TappedEventArgs e)
+    private void OnShooterRowDoubleTapped(object? sender, ShooterModel shooter)
     {
-        if (
-            DataContext is ShootersViewModel viewModel
-            && (e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is { DataContext: ShooterModel shooter }
-        )
+        if (DataContext is ShootersViewModel viewModel)
         {
             _ = OpenShooterDialogAsync(shooter, viewModel);
         }

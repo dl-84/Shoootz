@@ -49,8 +49,10 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition SharedSizeGroup="WeaponType"
                                               Width="Auto" />
+                            <ColumnDefinition Width="24" />
                             <ColumnDefinition SharedSizeGroup="Shot"
                                               Width="Auto" />
+                            <ColumnDefinition Width="24" />
                             <ColumnDefinition SharedSizeGroup="Distance"
                                               Width="Auto" />
                         </Grid.ColumnDefinitions>
@@ -70,12 +72,12 @@
                                    Text="{common:Localization WeaponType}"
                                    TextAlignment="Center"
                                    VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="5"
+                        <TextBlock Grid.Column="6"
                                    Classes="table-header"
                                    Text="{common:Localization Shot}"
                                    TextAlignment="Right"
                                    VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="6"
+                        <TextBlock Grid.Column="8"
                                    Classes="table-header"
                                    Text="{common:Localization Distance}"
                                    TextAlignment="Right"
@@ -112,8 +114,10 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition SharedSizeGroup="WeaponType"
                                                       Width="Auto" />
+                                    <ColumnDefinition Width="24" />
                                     <ColumnDefinition SharedSizeGroup="Shot"
                                                       Width="Auto" />
+                                    <ColumnDefinition Width="24" />
                                     <ColumnDefinition SharedSizeGroup="Distance"
                                                       Width="Auto" />
                                 </Grid.ColumnDefinitions>
@@ -159,12 +163,12 @@
                                            Text="{Binding Shot.DiscType}"
                                            TextAlignment="Center"
                                            VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="5"
+                                <TextBlock Grid.Column="6"
                                            FontFeatures="+tnum"
                                            Text="{Binding Shot.DecValue, StringFormat='{}{0:0.0}'}"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="6"
+                                <TextBlock Grid.Column="8"
                                            FontFeatures="+tnum"
                                            Text="{Binding Shot.Distance, StringFormat='{}{0:0.0}'}"
                                            TextAlignment="Right"
