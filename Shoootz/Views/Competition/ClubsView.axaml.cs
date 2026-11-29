@@ -6,6 +6,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
@@ -75,12 +76,25 @@ public partial class ClubsView : UserControl
 
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (e.ClickCount != 1 || e.Source is CheckBox)
+        if (e.Source is CheckBox)
         {
             return;
         }
 
         if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ClubRowViewModel row })
+        {
+            return;
+        }
+
+        if (e.ClickCount == 2 && DataContext is ClubsViewModel viewModel)
+        {
+            row.IsSelected = true;
+            _ = OpenEditClubDialogAsync(viewModel, row.Club);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.ClickCount != 1)
         {
             return;
         }
@@ -101,18 +115,20 @@ public partial class ClubsView : UserControl
         FormFieldControl numberField = new()
         {
             AllowedPattern = "[0-9]",
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             Label = LocalizationService.Instance[nameof(Messages.ClubNumber)],
             MaxLength = 50,
             Text = initialNumber,
-            Width = 400,
+            Width = double.NaN,
         };
 
         FormFieldControl nameField = new()
         {
+            HorizontalAlignment = HorizontalAlignment.Stretch,
             Label = LocalizationService.Instance[nameof(Messages.Name)],
             MaxLength = 255,
             Text = initialName,
-            Width = 400,
+            Width = double.NaN,
         };
 
         StackPanel dialogContent = new() { Children = { numberField, nameField }, Spacing = 12 };
@@ -122,9 +138,10 @@ public partial class ClubsView : UserControl
             DialogContent = dialogContent,
             DialogTitle = dialogTitle,
             IsSubmitEnabled = !string.IsNullOrWhiteSpace(initialName),
-            SizeToContent = SizeToContent.WidthAndHeight,
+            SizeToContent = SizeToContent.Height,
             SubmitIcon = Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[submitTextKey],
+            Width = 480,
         };
 
         nameField.PropertyChanged += (_, args) =>

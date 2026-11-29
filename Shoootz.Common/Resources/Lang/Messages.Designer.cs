@@ -247,7 +247,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Club number.
+        ///   Looks up a localized string similar to Number.
         /// </summary>
         internal static string ClubNumber {
             get {

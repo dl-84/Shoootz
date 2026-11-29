@@ -608,7 +608,7 @@
     <value>{0} Schützen ausgewählt</value>
   </data>
   <data name="ClubNumber" xml:space="preserve">
-    <value>Vereinsnummer</value>
+    <value>Nummer</value>
   </data>
   <data name="ConfirmDeleteClubsMessage" xml:space="preserve">
     <value>Wollen Sie die {0} markierten Vereine wirklich löschen?</value>

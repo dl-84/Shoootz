@@ -91,12 +91,25 @@ public partial class ShotsView : UserControl
 
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if (e.ClickCount != 1 || e.Source is CheckBox)
+        if (e.Source is CheckBox)
         {
             return;
         }
 
         if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShotRowViewModel row })
+        {
+            return;
+        }
+
+        if (e.ClickCount == 2 && DataContext is ShotsViewModel viewModel)
+        {
+            row.IsSelected = true;
+            _ = OpenShotEditDialogAsync(viewModel, row.Shot);
+            e.Handled = true;
+            return;
+        }
+
+        if (e.ClickCount != 1)
         {
             return;
         }
