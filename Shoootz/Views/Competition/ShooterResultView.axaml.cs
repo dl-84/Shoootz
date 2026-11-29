@@ -2,9 +2,10 @@ using Avalonia.Controls;
 
 namespace Shoootz.Views.Competition;
 
-public partial class EvaluationView : UserControl
+/// <inheritdoc/>
+public partial class ShooterResultView : UserControl
 {
-    public EvaluationView()
+    public ShooterResultView()
     {
         InitializeComponent();
     }

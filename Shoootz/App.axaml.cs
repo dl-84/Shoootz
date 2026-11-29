@@ -10,7 +10,6 @@ using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Settings;
 using Shoootz.Models.Settings.Database;
 using Shoootz.Models.Settings.Incoming;
@@ -104,7 +103,7 @@ public class App : AppBase
         services.AddTransient<AboutViewModel>();
         services.AddTransient<AppSettingsViewModel>();
         services.AddTransient<ClubsViewModel>();
-        services.AddTransient<EvaluationViewModel>();
+        services.AddTransient<ShooterResultViewModel>();
         services.AddTransient<GroupsViewModel>();
         services.AddTransient<LoggingViewModel>();
         services.AddTransient<ShootersViewModel>();

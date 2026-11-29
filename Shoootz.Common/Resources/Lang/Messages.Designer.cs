@@ -238,15 +238,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Competition.
-        /// </summary>
-        internal static string Competition {
-            get {
-                return ResourceManager.GetString("Competition", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Really delete all application data?.
         /// </summary>
         internal static string ConfirmDeleteAllMessage {
@@ -715,11 +706,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Evaluate.
+        ///   Looks up a localized string similar to Evaluation.
         /// </summary>
-        internal static string Evaluate {
+        internal static string Evaluation {
             get {
-                return ResourceManager.GetString("Evaluate", resourceCulture);
+                return ResourceManager.GetString("Evaluation", resourceCulture);
             }
         }
         
@@ -1296,6 +1287,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShooterRequiredMessage {
             get {
                 return ResourceManager.GetString("ShooterRequiredMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shooter.
+        /// </summary>
+        internal static string ShooterResult {
+            get {
+                return ResourceManager.GetString("ShooterResult", resourceCulture);
             }
         }
         

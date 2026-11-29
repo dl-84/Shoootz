@@ -8,7 +8,6 @@ using SettingsStore;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.ViewModels.Base;
-using Shoootz.Common.ViewModels.Info;
 using Shoootz.Models.Database;
 using Shoootz.Models.Settings;
 using Shoootz.Models.Settings.Incoming;
@@ -75,8 +74,8 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
         IsDbConnected = _storeService.IsConnected;
         _storeService.ConnectionChanged += (_, _) => IsDbConnected = _storeService.IsConnected;
 
-        CurrentPage = CreateView(NavigationPageType.Evaluate)!;
-        CurrentNavigationPageType = NavigationPageType.Evaluate;
+        CurrentPage = CreateView(NavigationPageType.ShooterResult)!;
+        CurrentNavigationPageType = NavigationPageType.ShooterResult;
     }
 
     public event Action<bool>? DbStatusDialogRequested;
@@ -172,9 +171,9 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
             NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
             NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
             NavigationPageType.Clubs => _serviceProvider.GetRequiredService<ClubsViewModel>(),
-            NavigationPageType.Evaluate => _serviceProvider.GetRequiredService<EvaluationViewModel>(),
             NavigationPageType.Groups => _serviceProvider.GetRequiredService<GroupsViewModel>(),
             NavigationPageType.Logging => _serviceProvider.GetRequiredService<LoggingViewModel>(),
+            NavigationPageType.ShooterResult => _serviceProvider.GetRequiredService<ShooterResultViewModel>(),
             NavigationPageType.Shooters => _serviceProvider.GetRequiredService<ShootersViewModel>(),
             NavigationPageType.Shots => _serviceProvider.GetRequiredService<ShotsViewModel>(),
             _ => null,

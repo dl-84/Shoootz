@@ -18,8 +18,8 @@
   <data name="Clubs" xml:space="preserve">
     <value>Vereine</value>
   </data>
-  <data name="Competition" xml:space="preserve">
-    <value>Wettkampf</value>
+  <data name="Evaluation" xml:space="preserve">
+    <value>Auswerten</value>
   </data>
   <data name="Data" xml:space="preserve">
     <value>Daten</value>
@@ -30,8 +30,8 @@
   <data name="DangerZone" xml:space="preserve">
     <value>Danger Zone</value>
   </data>
-  <data name="Evaluate" xml:space="preserve">
-    <value>Auswerten</value>
+  <data name="ShooterResult" xml:space="preserve">
+    <value>Schütze</value>
   </data>
   <data name="Exit" xml:space="preserve">
     <value>Beenden</value>

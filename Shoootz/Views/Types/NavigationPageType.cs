@@ -5,9 +5,9 @@ internal enum NavigationPageType
     About,
     App,
     Clubs,
-    Evaluate,
     Groups,
     Logging,
+    ShooterResult,
     Shooters,
     Shots,
 }
