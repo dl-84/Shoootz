@@ -38,6 +38,28 @@ internal class StoreService(
 
     public bool IsConnected { get; private set; } = true;
 
+    public Task<Result<Unit, StoreSaveErrorModel>> AssignClubAsync(
+        IReadOnlyCollection<string> shooterIds,
+        string clubName
+    ) =>
+        SaveAsync(async context =>
+        {
+            ClubEntity? club = await FindOrCreateClubAsync(context, clubName).ConfigureAwait(false);
+
+            List<ShooterEntity> entities = await context
+                .Shooters.Where(shooter => shooterIds.Contains(shooter.Id))
+                .ToListAsync()
+                .ConfigureAwait(false);
+
+            foreach (ShooterEntity entity in entities)
+            {
+                entity.Club = club;
+            }
+
+            await context.SaveChangesAsync().ConfigureAwait(false);
+            return Unit.Value;
+        });
+
     public Task<Result<bool, StoreReadErrorModel>> ClubHasShootersAsync(int id) =>
         ReadAsync<bool>(async context =>
         {

@@ -32,6 +32,14 @@ public partial class ShootersView : UserControl
         }
     }
 
+    private void OnAssignClubIconPressed(object? sender, EventArgs e)
+    {
+        if (DataContext is ShootersViewModel viewModel)
+        {
+            _ = OpenAssignClubDialogAsync(viewModel);
+        }
+    }
+
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is ShootersViewModel viewModel)
@@ -66,6 +74,42 @@ public partial class ShootersView : UserControl
         if (DataContext is ShootersViewModel viewModel)
         {
             _ = OpenShooterDialogAsync(shooter, viewModel);
+        }
+    }
+
+    private async Task OpenAssignClubDialogAsync(ShootersViewModel viewModel)
+    {
+        int selectedCount = viewModel.Shooters.Count(row => row.IsSelected);
+
+        if (selectedCount == 0)
+        {
+            return;
+        }
+
+        List<string> clubNames = await viewModel.GetClubNamesAsync();
+
+        string hint = string.Format(
+            LocalizationService.Instance[
+                selectedCount == 1
+                    ? nameof(Messages.AssignClubSelectedShooter)
+                    : nameof(Messages.AssignClubSelectedShooters)
+            ],
+            selectedCount
+        );
+
+        string? clubName = await DialogService.ShowSelectDialogAsync(
+            this,
+            LocalizationService.Instance[nameof(Messages.AssignClubTitle)],
+            LocalizationService.Instance[nameof(Messages.Club)],
+            clubNames,
+            LocalizationService.Instance[nameof(Messages.Assign)],
+            Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
+            hint
+        );
+
+        if (clubName is not null)
+        {
+            await viewModel.ExecuteAssignClubAsync(clubName);
         }
     }
 

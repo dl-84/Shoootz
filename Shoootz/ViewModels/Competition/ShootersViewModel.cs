@@ -8,7 +8,6 @@ using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Result.Types;
-using Shoootz.Extensions;
 using Shoootz.Models.Club;
 using Shoootz.Models.Error;
 using Shoootz.Models.Shooter;
@@ -42,6 +41,27 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
     public AvaloniaList<ShooterRowViewModel> Shooters => Items;
 
+    public async Task ExecuteAssignClubAsync(string clubName)
+    {
+        List<string> shooterIds = Shooters.Where(row => row.IsSelected).Select(row => row.Shooter.Id!).ToList();
+
+        if (shooterIds.Count == 0)
+        {
+            return;
+        }
+
+        Result<Unit, StoreSaveErrorModel> result = await _storeService.AssignClubAsync(shooterIds, clubName);
+
+        await result.Match(
+            async _ => await LoadShootersAsync(),
+            error =>
+            {
+                ErrorOccurred?.Invoke(error.Value.Message);
+                return Task.CompletedTask;
+            }
+        );
+    }
+
     public async Task ExecuteDeleteSelectedShootersAsync(bool deleteShots)
     {
         List<ShooterModel> shooters = Shooters.Where(row => row.IsSelected).Select(row => row.Shooter).ToList();
@@ -55,7 +75,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
         {
             Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteShooterAsync(shooter.Id!, deleteShots);
 
-            string? error = result.Match(_ => (string?)null, failure => failure.Value.Message);
+            string? error = result.Match(_ => null!, failure => failure.Value.Message);
 
             if (error is not null)
             {
@@ -120,8 +140,8 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
             || shooter
                 .Birthyear.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || Shoootz
-                .Extensions.EnumConverter.ToDisplayText(shooter.Gender)
+            || Extensions
+                .EnumConverter.ToDisplayText(shooter.Gender)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 

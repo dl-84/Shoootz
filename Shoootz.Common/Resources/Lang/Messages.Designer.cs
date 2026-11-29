@@ -121,6 +121,51 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Assign.
+        /// </summary>
+        internal static string Assign {
+            get {
+                return ResourceManager.GetString("Assign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assign club.
+        /// </summary>
+        internal static string AssignClub {
+            get {
+                return ResourceManager.GetString("AssignClub", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} shooter selected.
+        /// </summary>
+        internal static string AssignClubSelectedShooter {
+            get {
+                return ResourceManager.GetString("AssignClubSelectedShooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} shooters selected.
+        /// </summary>
+        internal static string AssignClubSelectedShooters {
+            get {
+                return ResourceManager.GetString("AssignClubSelectedShooters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assign club.
+        /// </summary>
+        internal static string AssignClubTitle {
+            get {
+                return ResourceManager.GetString("AssignClubTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Automatically connect on startup.
         /// </summary>
         internal static string AutoConnect {

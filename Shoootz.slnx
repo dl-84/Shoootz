@@ -19,9 +19,10 @@
     <Project Path="../Library/Avalonia/Controls/IconButton/IconButton.csproj" />
     <Project Path="../Library/Avalonia/Controls/Icons/Icons.csproj" />
     <Project Path="../Library/Avalonia/Controls/InfoDialog/InfoDialog.csproj" />
-    <Project Path="../Library/Avalonia/Controls/WaitingDialog/WaitingDialog.csproj" />
     <Project Path="../Library/Avalonia/Controls/LicenseView/LicenseView.csproj" />
+    <Project Path="../Library/Avalonia/Controls/SelectDialog/SelectDialog.csproj" />
     <Project Path="../Library/Avalonia/Controls/SiteActionBar/SiteActionBar.csproj" />
     <Project Path="../Library/Avalonia/Controls/TextEditor/TextEditor.csproj" />
+    <Project Path="../Library/Avalonia/Controls/WaitingDialog/WaitingDialog.csproj" />
   </Folder>
 </Solution>

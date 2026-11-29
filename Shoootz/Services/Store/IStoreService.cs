@@ -8,7 +8,6 @@ using Shoootz.Models.Database;
 using Shoootz.Models.Error;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
-using Shoootz.Services.ShotIntegrity;
 
 namespace Shoootz.Services.Store;
 
@@ -19,6 +18,8 @@ internal interface IStoreService
     string DbVersion { get; }
 
     bool IsConnected { get; }
+
+    Task<Result<Unit, StoreSaveErrorModel>> AssignClubAsync(IReadOnlyCollection<string> shooterIds, string clubName);
 
     Task<Result<bool, StoreReadErrorModel>> ClubHasShootersAsync(int id);
 

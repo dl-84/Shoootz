@@ -598,4 +598,19 @@
   <data name="DeleteShootersTitle" xml:space="preserve">
     <value>Schützen löschen</value>
   </data>
+  <data name="AssignClub" xml:space="preserve">
+    <value>Verein zuweisen</value>
+  </data>
+  <data name="AssignClubTitle" xml:space="preserve">
+    <value>Verein zuweisen</value>
+  </data>
+  <data name="Assign" xml:space="preserve">
+    <value>Zuordnen</value>
+  </data>
+  <data name="AssignClubSelectedShooter" xml:space="preserve">
+    <value>{0} Schütze ausgewählt</value>
+  </data>
+  <data name="AssignClubSelectedShooters" xml:space="preserve">
+    <value>{0} Schützen ausgewählt</value>
+  </data>
 </root>
