@@ -6,5 +6,7 @@ internal class ClubModel
 
     public string Name { get; set; } = string.Empty;
 
+    public string? Number { get; set; }
+
     public int ShooterCount { get; set; }
 }

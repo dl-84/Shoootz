@@ -25,27 +25,17 @@ public partial class ClubsView : UserControl
         DataContextChanged += OnDataContextChanged;
     }
 
-    private static FormFieldControl BuildClubNameField(string clubName)
-    {
-        return new FormFieldControl
-        {
-            Label = LocalizationService.Instance[nameof(Messages.Name)],
-            MaxLength = 255,
-            Text = clubName,
-            Width = 400,
-        };
-    }
-
     private void OnAddIconPressed(object? sender, EventArgs e)
     {
         if (DataContext is ClubsViewModel viewModel)
         {
-            _ = OpenClubNameDialogAsync(
+            _ = OpenClubDialogAsync(
                 string.Empty,
+                null,
                 LocalizationService.Instance[nameof(Messages.AddClubTitle)],
                 nameof(Messages.Add),
                 isEdit: false,
-                onConfirmed: name => viewModel.ExecuteCreateClubAsync(name)
+                onConfirmed: (name, number) => viewModel.ExecuteCreateClubAsync(name, number)
             );
         }
     }
@@ -109,12 +99,13 @@ public partial class ClubsView : UserControl
         }
     }
 
-    private async Task OpenClubNameDialogAsync(
+    private async Task OpenClubDialogAsync(
         string initialName,
+        string? initialNumber,
         string dialogTitle,
         string submitTextKey,
         bool isEdit,
-        Func<string, Task> onConfirmed
+        Func<string, string?, Task> onConfirmed
     )
     {
         if (DataContext is not ClubsViewModel viewModel)
@@ -122,28 +113,48 @@ public partial class ClubsView : UserControl
             return;
         }
 
-        FormFieldControl dialogContent = BuildClubNameField(initialName);
+        FormFieldControl numberField = new()
+        {
+            AllowedPattern = "[0-9]",
+            Label = LocalizationService.Instance[nameof(Messages.ClubNumber)],
+            MaxLength = 50,
+            Text = initialNumber,
+            Width = 400,
+        };
 
-        bool? result = await DialogService.ShowAsync(this, window =>
-            new ContentDialog
+        FormFieldControl nameField = new()
+        {
+            Label = LocalizationService.Instance[nameof(Messages.Name)],
+            MaxLength = 255,
+            Text = initialName,
+            Width = 400,
+        };
+
+        StackPanel dialogContent = new() { Children = { numberField, nameField }, Spacing = 12 };
+
+        ContentDialog dialog = new()
+        {
+            DialogContent = dialogContent,
+            DialogTitle = dialogTitle,
+            IsSubmitEnabled = !string.IsNullOrWhiteSpace(initialName),
+            SizeToContent = SizeToContent.WidthAndHeight,
+            SubmitIcon = Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
+            SubmitText = LocalizationService.Instance[submitTextKey],
+        };
+
+        nameField.PropertyChanged += (_, args) =>
+        {
+            if (args.Property == FormFieldControl.TextProperty)
             {
-                DialogContent = dialogContent,
-                DialogTitle = dialogTitle,
-                SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon =
-                    Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
-                SubmitText = LocalizationService.Instance[submitTextKey],
-                SubmitValidator = () =>
-                    dialogContent.SetError(
-                        !string.IsNullOrWhiteSpace(dialogContent.Text),
-                        nameof(Messages.ClubNameRequiredMessage)
-                    ),
-            }.ShowDialog<bool?>(window)
-        );
+                dialog.IsSubmitEnabled = !string.IsNullOrWhiteSpace(nameField.Text);
+            }
+        };
+
+        bool? result = await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
 
         if (result is true)
         {
-            await onConfirmed(dialogContent.Text ?? string.Empty);
+            await onConfirmed(nameField.Text ?? string.Empty, numberField.Text);
         }
         else if (isEdit)
         {
@@ -153,12 +164,13 @@ public partial class ClubsView : UserControl
 
     private async Task OpenEditClubDialogAsync(ClubsViewModel viewModel, ClubModel club)
     {
-        await OpenClubNameDialogAsync(
+        await OpenClubDialogAsync(
             club.Name,
-            string.Format(LocalizationService.Instance[nameof(Messages.EditClubTitle)], club.Id),
+            club.Number,
+            LocalizationService.Instance[nameof(Messages.EditClubTitle)],
             nameof(Messages.Save),
             isEdit: true,
-            onConfirmed: name => viewModel.ExecuteRenameClubAsync(club, name)
+            onConfirmed: (name, number) => viewModel.ExecuteRenameClubAsync(club, name, number)
         );
     }
 }

@@ -114,11 +114,8 @@
   <data name="Club" xml:space="preserve">
     <value>Club</value>
   </data>
-  <data name="ClubNameRequiredMessage" xml:space="preserve">
-    <value>Club name is required.</value>
-  </data>
   <data name="EditClubTitle" xml:space="preserve">
-    <value>Edit club (ID - {0})</value>
+    <value>Edit club</value>
   </data>
   <data name="ConfirmDeleteAllWithDatabaseMessage" xml:space="preserve">
     <value>Really delete all application data including the database?</value>
@@ -612,5 +609,8 @@
   </data>
   <data name="AssignClubSelectedShooters" xml:space="preserve">
     <value>{0} shooters selected</value>
+  </data>
+  <data name="ClubNumber" xml:space="preserve">
+    <value>Club number</value>
   </data>
 </root>

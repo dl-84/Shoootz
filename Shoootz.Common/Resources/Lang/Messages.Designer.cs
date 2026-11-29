@@ -256,11 +256,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Club name is required..
+        ///   Looks up a localized string similar to Club number.
         /// </summary>
-        internal static string ClubNameRequiredMessage {
+        internal static string ClubNumber {
             get {
-                return ResourceManager.GetString("ClubNameRequiredMessage", resourceCulture);
+                return ResourceManager.GetString("ClubNumber", resourceCulture);
             }
         }
         
@@ -742,7 +742,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit club (ID - {0}).
+        ///   Looks up a localized string similar to Edit club.
         /// </summary>
         internal static string EditClubTitle {
             get {

@@ -36,14 +36,16 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
     [NotifyPropertyChangedFor(nameof(IsClubSelected))]
     public partial ClubModel? SelectedClub { get; set; }
 
-    public async Task ExecuteCreateClubAsync(string name)
+    public async Task ExecuteCreateClubAsync(string name, string? number)
     {
         if (string.IsNullOrWhiteSpace(name))
         {
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveClubAsync(new ClubModel { Name = name });
+        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveClubAsync(
+            new ClubModel { Name = name, Number = number }
+        );
 
         await result.Match(
             async _ => await LoadClubsAsync(),
@@ -97,15 +99,25 @@ internal partial class ClubsViewModel : ListFilterService<ClubModel>
         );
     }
 
-    public async Task ExecuteRenameClubAsync(ClubModel club, string newName)
+    public async Task ExecuteRenameClubAsync(ClubModel club, string newName, string? newNumber)
     {
-        if (string.IsNullOrWhiteSpace(newName) || newName == club.Name)
+        if (string.IsNullOrWhiteSpace(newName))
+        {
+            return;
+        }
+
+        if (newName == club.Name && newNumber == club.Number)
         {
             return;
         }
 
         Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveClubAsync(
-            new ClubModel { Id = club.Id, Name = newName }
+            new ClubModel
+            {
+                Id = club.Id,
+                Name = newName,
+                Number = newNumber,
+            }
         );
 
         await result.Match(

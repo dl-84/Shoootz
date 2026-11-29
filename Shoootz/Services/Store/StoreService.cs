@@ -224,6 +224,7 @@ internal class StoreService(
                 {
                     Id = club.Id,
                     Name = club.Name,
+                    Number = club.Number,
                     ShooterCount = club.Shooters.Count,
                 })
                 .ToListAsync()
@@ -349,7 +350,7 @@ internal class StoreService(
         {
             if (club.Id == 0)
             {
-                context.Clubs.Add(new ClubEntity { Name = club.Name });
+                context.Clubs.Add(new ClubEntity { Name = club.Name, Number = club.Number });
             }
             else
             {
@@ -361,6 +362,7 @@ internal class StoreService(
                 }
 
                 entity.Name = club.Name;
+                entity.Number = club.Number;
             }
 
             await context.SaveChangesAsync().ConfigureAwait(false);
