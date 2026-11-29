@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
@@ -15,43 +16,55 @@ using Shoootz.Services.Store;
 
 namespace Shoootz.ViewModels.Competition;
 
-internal partial class ShootersViewModel : Services.ListFilterService<ShooterModel>
+internal partial class ShootersViewModel : Services.ListFilterService<ShooterRowViewModel>
 {
     private readonly IStoreService _storeService;
+
+    private bool _isSelectingAll;
 
     public ShootersViewModel(IStoreService storeService)
     {
         _storeService = storeService;
+
+        PropertyChanged += OnOwnPropertyChanged;
 
         _ = LoadShootersAsync();
     }
 
     public event Action<string>? ErrorOccurred;
 
-    public bool IsShooterSelected => SelectedShooter is not null;
-
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsShooterSelected))]
-    public partial ShooterModel? SelectedShooter { get; set; }
+    public partial bool IsAllSelected { get; set; }
 
-    public AvaloniaList<ShooterModel> Shooters => Items;
+    public bool IsAnyShooterSelected => Shooters.Any(row => row.IsSelected);
 
-    public async Task ExecuteDeleteShooterAsync(ShooterModel shooter, bool deleteShots)
+    public bool IsExactlyOneShooterSelected => Shooters.Count(row => row.IsSelected) == 1;
+
+    public AvaloniaList<ShooterRowViewModel> Shooters => Items;
+
+    public async Task ExecuteDeleteSelectedShootersAsync(bool deleteShots)
     {
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteShooterAsync(shooter.Id!, deleteShots);
+        List<ShooterModel> shooters = Shooters.Where(row => row.IsSelected).Select(row => row.Shooter).ToList();
 
-        await result.Match(
-            async _ =>
+        if (shooters.Count == 0)
+        {
+            return;
+        }
+
+        foreach (ShooterModel shooter in shooters)
+        {
+            Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteShooterAsync(shooter.Id!, deleteShots);
+
+            string? error = result.Match(_ => (string?)null, failure => failure.Value.Message);
+
+            if (error is not null)
             {
-                SelectedShooter = null;
-                await LoadShootersAsync();
-            },
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
+                ErrorOccurred?.Invoke(error);
+                break;
             }
-        );
+        }
+
+        await LoadShootersAsync();
     }
 
     public async Task ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
@@ -64,11 +77,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
         Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveShooterAsync(shooter, isNew);
 
         await result.Match(
-            async _ =>
-            {
-                await LoadShootersAsync();
-                SelectedShooter = null;
-            },
+            async _ => await LoadShootersAsync(),
             error =>
             {
                 ErrorOccurred?.Invoke(error.Value.Message);
@@ -96,20 +105,93 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterMod
         );
     }
 
-    protected override bool Matches(ShooterModel item, string searchText)
+    public ShooterModel? GetSelectedShooter()
     {
-        return (item.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (item.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (item.Club?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || item.Birthyear.ToString(CultureInfo.InvariantCulture)
+        return Shooters.SingleOrDefault(row => row.IsSelected)?.Shooter;
+    }
+
+    protected override bool Matches(ShooterRowViewModel item, string searchText)
+    {
+        ShooterModel shooter = item.Shooter;
+
+        return (shooter.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
+            || (shooter.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
+            || (shooter.Club?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
+            || shooter
+                .Birthyear.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || EnumConverter.ToDisplayText(item.Gender).Contains(searchText, StringComparison.OrdinalIgnoreCase);
+            || Shoootz
+                .Extensions.EnumConverter.ToDisplayText(shooter.Gender)
+                .Contains(searchText, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void ClearSelection()
+    {
+        _isSelectingAll = true;
+
+        foreach (ShooterRowViewModel row in AllItems)
+        {
+            row.IsSelected = false;
+        }
+
+        _isSelectingAll = false;
+        IsAllSelected = false;
+        NotifySelectionChanged();
     }
 
     private async Task LoadShootersAsync()
     {
         Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
 
-        result.Match(SetItems, error => ErrorOccurred?.Invoke(error.Value.Message));
+        result.Match(
+            shooters =>
+            {
+                List<ShooterRowViewModel> rows = shooters.Select(shooter => new ShooterRowViewModel(shooter)).ToList();
+
+                foreach (ShooterRowViewModel row in rows)
+                {
+                    row.PropertyChanged += OnRowPropertyChanged;
+                }
+
+                SetItems(rows);
+                IsAllSelected = false;
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
+    }
+
+    private void NotifySelectionChanged()
+    {
+        OnPropertyChanged(nameof(IsAnyShooterSelected));
+        OnPropertyChanged(nameof(IsExactlyOneShooterSelected));
+    }
+
+    partial void OnIsAllSelectedChanged(bool value)
+    {
+        _isSelectingAll = true;
+
+        foreach (ShooterRowViewModel row in Shooters)
+        {
+            row.IsSelected = value;
+        }
+
+        _isSelectingAll = false;
+        NotifySelectionChanged();
+    }
+
+    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SearchText))
+        {
+            ClearSelection();
+        }
+    }
+
+    private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(ShooterRowViewModel.IsSelected) && !_isSelectingAll)
+        {
+            NotifySelectionChanged();
+        }
     }
 }

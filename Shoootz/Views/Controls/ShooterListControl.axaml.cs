@@ -4,29 +4,54 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Shoootz.Models.Shooter;
+using Shoootz.ViewModels.Competition;
 
 namespace Shoootz.Views.Controls;
 
 internal partial class ShooterListControl : UserControl
 {
+    internal static readonly StyledProperty<bool> IsAllSelectedProperty = AvaloniaProperty.Register<
+        ShooterListControl,
+        bool
+    >(nameof(IsAllSelected), defaultBindingMode: BindingMode.TwoWay);
+
+    internal static readonly StyledProperty<bool> IsMultiSelectVisibleProperty = AvaloniaProperty.Register<
+        ShooterListControl,
+        bool
+    >(nameof(IsMultiSelectVisible));
+
     internal static readonly StyledProperty<IEnumerable?> ItemsProperty = AvaloniaProperty.Register<
         ShooterListControl,
         IEnumerable?
     >(nameof(Items));
 
-    internal static readonly StyledProperty<ShooterModel?> SelectedItemProperty = AvaloniaProperty.Register<
+    internal static readonly StyledProperty<ShooterRowViewModel?> SelectedItemProperty = AvaloniaProperty.Register<
         ShooterListControl,
-        ShooterModel?
+        ShooterRowViewModel?
     >(nameof(SelectedItem), defaultBindingMode: BindingMode.TwoWay);
 
     public ShooterListControl()
     {
         InitializeComponent();
+        ShooterListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
     }
 
     internal event EventHandler<ShooterModel>? RowDoubleTapped;
+
+    internal bool IsAllSelected
+    {
+        get => GetValue(IsAllSelectedProperty);
+        set => SetValue(IsAllSelectedProperty, value);
+    }
+
+    internal bool IsMultiSelectVisible
+    {
+        get => GetValue(IsMultiSelectVisibleProperty);
+        set => SetValue(IsMultiSelectVisibleProperty, value);
+    }
 
     internal IEnumerable? Items
     {
@@ -34,17 +59,36 @@ internal partial class ShooterListControl : UserControl
         set => SetValue(ItemsProperty, value);
     }
 
-    internal ShooterModel? SelectedItem
+    internal ShooterRowViewModel? SelectedItem
     {
         get => GetValue(SelectedItemProperty);
         set => SetValue(SelectedItemProperty, value);
     }
 
-    private void OnRowDoubleTapped(object? sender, TappedEventArgs e)
+    private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is { DataContext: ShooterModel shooter })
+        if (e.Source is CheckBox)
         {
-            RowDoubleTapped?.Invoke(this, shooter);
+            return;
+        }
+
+        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShooterRowViewModel row })
+        {
+            return;
+        }
+
+        if (e.ClickCount == 2)
+        {
+            row.IsSelected = IsMultiSelectVisible;
+            RowDoubleTapped?.Invoke(this, row.Shooter);
+            e.Handled = IsMultiSelectVisible;
+            return;
+        }
+
+        if (IsMultiSelectVisible && e.ClickCount == 1)
+        {
+            row.IsSelected = !row.IsSelected;
+            e.Handled = true;
         }
     }
 }

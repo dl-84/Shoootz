@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -41,15 +42,15 @@ public partial class ShootersView : UserControl
 
     private void OnDeleteIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ShootersViewModel { SelectedShooter: { } shooter })
+        if (DataContext is ShootersViewModel viewModel)
         {
-            _ = OpenConfirmDeleteDialogAsync(shooter);
+            _ = OpenConfirmDeleteDialogAsync(viewModel);
         }
     }
 
     private void OnEditIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ShootersViewModel { SelectedShooter: { } shooter } viewModel)
+        if (DataContext is ShootersViewModel viewModel && viewModel.GetSelectedShooter() is { } shooter)
         {
             _ = OpenShooterDialogAsync(shooter, viewModel);
         }
@@ -68,38 +69,54 @@ public partial class ShootersView : UserControl
         }
     }
 
-    private async Task OpenConfirmDeleteDialogAsync(ShooterModel shooter)
+    private async Task OpenConfirmDeleteDialogAsync(ShootersViewModel viewModel)
     {
-        if (DataContext is not ShootersViewModel viewModel)
+        List<ShooterModel> shooters = viewModel
+            .Shooters.Where(row => row.IsSelected)
+            .Select(row => row.Shooter)
+            .ToList();
+
+        if (shooters.Count == 0)
         {
             return;
         }
 
-        string fullName = $"{shooter.Firstname} {shooter.Lastname}".Trim();
+        bool isSingle = shooters.Count == 1;
+
+        TextBlock confirmationText = isSingle
+            ? LocalizationService
+                .Instance[nameof(Messages.ConfirmDeleteShooterMessage)]
+                .Highlight($"{shooters[0].Firstname} {shooters[0].Lastname}".Trim())
+            : new TextBlock
+            {
+                Text = string.Format(
+                    LocalizationService.Instance[nameof(Messages.ConfirmDeleteShootersMessage)],
+                    shooters.Count
+                ),
+                TextWrapping = TextWrapping.Wrap,
+            };
 
         CheckBox deleteShotsCheckBox = new()
         {
-            Content = LocalizationService.Instance[nameof(Messages.DeleteShooterShotsToo)],
+            Content = LocalizationService.Instance[
+                isSingle ? nameof(Messages.DeleteShooterShotsToo) : nameof(Messages.DeleteShootersShotsToo)
+            ],
             FontSize = 16,
             IsChecked = false,
             Margin = new Thickness(10, 12, 0, 0),
         };
 
-        TextBlock confirmationText = LocalizationService
-            .Instance[nameof(Messages.ConfirmDeleteShooterMessage)]
-            .Highlight(fullName);
-
         StackPanel dialogContent = new() { Children = { confirmationText, deleteShotsCheckBox } };
 
-        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
-            this,
-            LocalizationService.Instance[nameof(Messages.DeleteShooterTitle)],
-            dialogContent
-        );
+        string title = LocalizationService.Instance[
+            isSingle ? nameof(Messages.DeleteShooterTitle) : nameof(Messages.DeleteShootersTitle)
+        ];
+
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(this, title, dialogContent);
 
         if (confirmed)
         {
-            await viewModel.ExecuteDeleteShooterAsync(shooter, deleteShotsCheckBox.IsChecked ?? false);
+            await viewModel.ExecuteDeleteSelectedShootersAsync(deleteShotsCheckBox.IsChecked ?? false);
         }
     }
 
@@ -139,10 +156,6 @@ public partial class ShootersView : UserControl
         if (result is true)
         {
             await viewModel.ExecuteSaveShooterAsync(editView.BuildShooter(), !isEdit);
-        }
-        else if (isEdit)
-        {
-            viewModel.SelectedShooter = null;
         }
     }
 }

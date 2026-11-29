@@ -283,6 +283,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Delete the {0} selected shooters?.
+        /// </summary>
+        internal static string ConfirmDeleteShootersMessage {
+            get {
+                return ResourceManager.GetString("ConfirmDeleteShootersMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Do you really want to delete the selected shots?.
         /// </summary>
         internal static string ConfirmDeleteShotsMessage {
@@ -567,6 +576,24 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DeleteShooterShotsToo {
             get {
                 return ResourceManager.GetString("DeleteShooterShotsToo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the shots of the selected shooters.
+        /// </summary>
+        internal static string DeleteShootersShotsToo {
+            get {
+                return ResourceManager.GetString("DeleteShootersShotsToo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete shooters.
+        /// </summary>
+        internal static string DeleteShootersTitle {
+            get {
+                return ResourceManager.GetString("DeleteShootersTitle", resourceCulture);
             }
         }
         

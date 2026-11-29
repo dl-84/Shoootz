@@ -589,4 +589,13 @@
   <data name="SettingsRangeError" xml:space="preserve">
     <value>Der Wert muss zwischen {1} und {2} liegen.</value>
   </data>
+  <data name="ConfirmDeleteShootersMessage" xml:space="preserve">
+    <value>Wollen Sie die {0} markierten Schützen wirklich löschen?</value>
+  </data>
+  <data name="DeleteShootersShotsToo" xml:space="preserve">
+    <value>Die Schüsse der markierten Schützen löschen</value>
+  </data>
+  <data name="DeleteShootersTitle" xml:space="preserve">
+    <value>Schützen löschen</value>
+  </data>
 </root>

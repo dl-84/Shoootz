@@ -21,15 +21,17 @@
                                   DeleteTooltip="{common:Localization Delete}"
                                   EditRequested="OnEditIconPressed"
                                   EditTooltip="{common:Localization Edit}"
-                                  IsActionEnabled="{Binding IsShooterSelected}"
+                                  IsActionEnabled="{Binding IsAnyShooterSelected}"
+                                  IsEditEnabled="{Binding IsExactlyOneShooterSelected}"
                                   Margin="0,0,0,16"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}" />
 
         <controls:ShooterListControl Grid.Row="2"
+                                     IsAllSelected="{Binding IsAllSelected, Mode=TwoWay}"
+                                     IsMultiSelectVisible="True"
                                      Items="{Binding Shooters}"
-                                     RowDoubleTapped="OnShooterRowDoubleTapped"
-                                     SelectedItem="{Binding SelectedShooter, Mode=TwoWay}" />
+                                     RowDoubleTapped="OnShooterRowDoubleTapped" />
 
     </Grid>
 </UserControl>
