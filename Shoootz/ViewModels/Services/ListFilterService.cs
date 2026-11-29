@@ -17,6 +17,8 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
     [NotifyPropertyChangedFor(nameof(HasSearchText))]
     public partial string? SearchText { get; set; }
 
+    protected IReadOnlyList<TItem> AllItems => _allItems;
+
     protected AvaloniaList<TItem> Items { get; } = [];
 
     protected abstract bool Matches(TItem item, string searchText);

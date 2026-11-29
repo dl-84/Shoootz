@@ -26,6 +26,8 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
     {
         _storeService = storeService;
 
+        PropertyChanged += OnOwnPropertyChanged;
+
         _ = ExecuteRefreshAsync();
     }
 
@@ -160,6 +162,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
                 }
 
                 SetItems(rows);
+                IsAllSelected = false;
                 return true;
             },
             error =>
@@ -168,6 +171,28 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
                 return false;
             }
         );
+    }
+
+    private void ClearSelection()
+    {
+        _isSelectingAll = true;
+
+        foreach (ShotRowViewModel row in AllItems)
+        {
+            row.IsSelected = false;
+        }
+
+        _isSelectingAll = false;
+        IsAllSelected = false;
+        NotifySelectionChanged();
+    }
+
+    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(SearchText))
+        {
+            ClearSelection();
+        }
     }
 
     private void NotifySelectionChanged()
