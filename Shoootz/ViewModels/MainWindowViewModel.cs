@@ -16,6 +16,7 @@ using Shoootz.Services.Store;
 using Shoootz.Store;
 using Shoootz.Store.Services;
 using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Evaluation.ShooterResult;
 using Shoootz.ViewModels.Info;
 using Shoootz.ViewModels.Settings;
 using Shoootz.Views.Types;

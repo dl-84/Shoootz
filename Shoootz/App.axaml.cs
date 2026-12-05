@@ -23,6 +23,7 @@ using Shoootz.Store.Extensions;
 using Shoootz.Store.Services;
 using Shoootz.ViewModels;
 using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Evaluation.ShooterResult;
 using Shoootz.ViewModels.Info;
 using Shoootz.ViewModels.Settings;
 using Shoootz.Views;
