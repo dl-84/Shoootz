@@ -1,0 +1,130 @@
+<UserControl x:Class="Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog.ShotSelectionDetailDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:competition="using:Shoootz.ViewModels.Competition"
+             xmlns:selection="using:Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog"
+             xmlns:vm="using:Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="selection:ShotSelectionDialogViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="CheckBox.shot-table-row">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Padding" Value="8,0,0,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.shot-column.separated">
+            <Setter Property="BorderThickness" Value="0,0,1,0" />
+            <Setter Property="Margin" Value="0,0,24,0" />
+            <Setter Property="Padding" Value="0,0,24,0" />
+        </Style>
+        <Style Selector="StackPanel.shot-page.last-of-day">
+            <Setter Property="Margin" Value="0,0,0,24" />
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding SelectedPages}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ShotPageViewModel">
+                    <StackPanel Classes="shot-page"
+                                Classes.last-of-day="{Binding IsLastOfDay}">
+                        <TextBlock Margin="0,0,0,8"
+                                   Text="{Binding Heading}"
+                                   IsVisible="{Binding !IsContinuation}" />
+                        <Border Background="{DynamicResource BorderTableBrush}"
+                                Height="1"
+                                Margin="0,24,0,16"
+                                IsVisible="{Binding IsContinuation}" />
+                        <ItemsControl ItemsSource="{Binding Columns}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ShotColumnViewModel">
+                                    <Border BorderBrush="{DynamicResource BorderTableBrush}"
+                                            Classes="shot-column"
+                                            Classes.separated="{Binding !IsLast}">
+                                        <StackPanel Width="268">
+                                            <Border BorderBrush="{DynamicResource BorderTableBrush}"
+                                                    BorderThickness="0,0,0,1">
+                                                <CheckBox Classes="shot-table-row"
+                                                          IsChecked="{Binding IsAllSelected}">
+                                                    <Grid ColumnDefinitions="16,60,56,60"
+                                                          ColumnSpacing="16">
+                                                        <TextBlock Grid.Column="1"
+                                                                   Classes="table-header"
+                                                                   Text="{common:Localization Time}"
+                                                                   VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2"
+                                                                   Classes="table-header"
+                                                                   Text="{common:Localization Shot}"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="3"
+                                                                   Classes="table-header"
+                                                                   Text="{common:Localization Distance}"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center" />
+                                                    </Grid>
+                                                </CheckBox>
+                                            </Border>
+                                            <ItemsControl ItemsSource="{Binding Rows}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="competition:ShotRowViewModel">
+                                                        <CheckBox Classes="shot-table-row"
+                                                                  IsChecked="{Binding IsSelected}">
+                                                            <Grid ColumnDefinitions="16,60,56,60"
+                                                                  ColumnSpacing="16">
+                                                                <Viewbox Height="16"
+                                                                         ToolTip.Tip="{common:Localization ShotSourceManualTooltip}"
+                                                                         Width="16"
+                                                                         IsVisible="{Binding IsSourceManual}">
+                                                                    <Path Classes="shot-source-manual" />
+                                                                </Viewbox>
+                                                                <Viewbox Height="16"
+                                                                         Opacity="0.45"
+                                                                         ToolTip.Tip="{common:Localization ShotSourceReceiverTooltip}"
+                                                                         Width="16"
+                                                                         IsVisible="{Binding IsSourceReceiver}">
+                                                                    <Path Classes="shot-source-receiver" />
+                                                                </Viewbox>
+                                                                <TextBlock Grid.Column="1"
+                                                                           FontFeatures="+tnum"
+                                                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                                                           Text="{Binding Shot.ShotDateTime, StringFormat='{}{0:HH:mm:ss}'}"
+                                                                           VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="2"
+                                                                           FontFeatures="+tnum"
+                                                                           Text="{Binding Shot.DecValue, StringFormat='{}{0:0.0}'}"
+                                                                           TextAlignment="Right"
+                                                                           VerticalAlignment="Center" />
+                                                                <TextBlock Grid.Column="3"
+                                                                           FontFeatures="+tnum"
+                                                                           Text="{Binding Shot.DistanceText}"
+                                                                           TextAlignment="Right"
+                                                                           VerticalAlignment="Center" />
+                                                            </Grid>
+                                                        </CheckBox>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </ScrollViewer>
+</UserControl>

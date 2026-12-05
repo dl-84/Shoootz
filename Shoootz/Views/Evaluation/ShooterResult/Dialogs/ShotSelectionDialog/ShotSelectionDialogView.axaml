@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog.ShotSelectionDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:vm="using:Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vm:ShotSelectionDialogViewModel">
+
+    <Grid Grid.IsSharedSizeScope="True"
+          RowDefinitions="Auto,*">
+        <Border BorderBrush="{DynamicResource BorderTableBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="0,4,16,4">
+            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
+                  Height="32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="40" />
+                    <ColumnDefinition SharedSizeGroup="Date"
+                                      Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition SharedSizeGroup="ShotCount"
+                                      Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition SharedSizeGroup="WeaponType"
+                                      Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <CheckBox Grid.Column="0"
+                          IsChecked="{Binding IsAllSelected}"
+                          VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Classes="table-header"
+                           Text="{common:Localization Date}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="3"
+                           Classes="table-header"
+                           Text="{common:Localization Shot}"
+                           TextAlignment="Right"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="5"
+                           Classes="table-header"
+                           Text="{common:Localization WeaponType}"
+                           TextAlignment="Right"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+        <ListBox x:Name="DaysListBox"
+                 Grid.Row="1"
+                 Classes="table-rows"
+                 ItemsSource="{Binding Days}"
+                 Margin="0">
+            <ListBox.Styles>
+                <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                    <Setter Property="Background" Value="Transparent" />
+                </Style>
+                <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter">
+                    <Setter Property="Background" Value="Transparent" />
+                </Style>
+                <Style Selector="ListBoxItem:selected TextBlock">
+                    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ShotDayRowViewModel">
+                    <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
+                          Height="40"
+                          Margin="0,0,16,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40" />
+                            <ColumnDefinition SharedSizeGroup="Date"
+                                              Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition SharedSizeGroup="ShotCount"
+                                              Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition SharedSizeGroup="WeaponType"
+                                              Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <CheckBox Grid.Column="0"
+                                  IsChecked="{Binding IsSelected}" />
+                        <TextBlock Grid.Column="1"
+                                   FontFeatures="+tnum"
+                                   Text="{Binding DateText}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3"
+                                   FontFeatures="+tnum"
+                                   Text="{Binding ShotCount}"
+                                   TextAlignment="Right"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="5"
+                                   Text="{Binding DiscTypes}"
+                                   TextAlignment="Right"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>

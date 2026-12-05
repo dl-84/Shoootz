@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="Shoootz.Views.Evaluation.ShooterResult.ShooterResultView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:controls="using:Shoootz.Views.Controls"
+             xmlns:conv="using:Avalonia.Data.Converters"
+             xmlns:sab="using:Controls.SiteActionBar"
+             xmlns:vm="using:Shoootz.ViewModels.Evaluation.ShooterResult"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vm:ShooterResultViewModel">
+
+    <Grid Classes="page-content"
+          RowDefinitions="Auto,Auto,*">
+
+        <TextBlock Classes="h3"
+                   Margin="0,0,0,16"
+                   Text="{common:Localization ShooterResult}" />
+
+        <sab:SiteActionBarControl Grid.Row="1"
+                                  IsAddVisible="False"
+                                  IsDeleteVisible="False"
+                                  IsEditVisible="False"
+                                  IsSecondaryActionEnabled="{Binding SelectedRow, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
+                                  IsSecondaryActionVisible="True"
+                                  Margin="0,0,0,16"
+                                  SearchPlaceholder="{common:Localization Search}"
+                                  SearchText="{Binding SearchText}"
+                                  SecondaryActionIcon="{DynamicResource PrinterOutlineIcon}"
+                                  SecondaryActionRequested="OnPrintResultIconPressed"
+                                  SecondaryActionTooltip="{common:Localization PrintShooterResult}" />
+
+        <controls:ShooterListControl Grid.Row="2"
+                                     Items="{Binding Shooters}"
+                                     SelectedItem="{Binding SelectedRow, Mode=TwoWay}" />
+
+    </Grid>
+</UserControl>
