@@ -4,7 +4,7 @@
              xmlns:common="using:Shoootz.Common.Extensions"
              xmlns:controls="using:Shoootz.Views.Controls"
              xmlns:loc="using:Shoootz.Extensions"
-             xmlns:vm="using:Shoootz.ViewModels.Competition"
+             xmlns:vm="using:Shoootz.ViewModels.Data.Shooters"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <UserControl.Resources>

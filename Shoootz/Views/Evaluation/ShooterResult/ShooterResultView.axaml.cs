@@ -8,7 +8,7 @@ using Controls.ContentDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
-using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Data.Shooters;
 using Shoootz.ViewModels.Evaluation.ShooterResult;
 using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 using Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog;

@@ -1,8 +1,8 @@
-<UserControl x:Class="Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog.ShotSelectionDetailDialogView"
+﻿<UserControl x:Class="Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog.ShotSelectionDetailDialogView"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
-             xmlns:competition="using:Shoootz.ViewModels.Competition"
              xmlns:selection="using:Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog"
+             xmlns:shots="using:Shoootz.ViewModels.Data.Shots"
              xmlns:vm="using:Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:DataType="selection:ShotSelectionDialogViewModel">
@@ -79,7 +79,7 @@
                                             </Border>
                                             <ItemsControl ItemsSource="{Binding Rows}">
                                                 <ItemsControl.ItemTemplate>
-                                                    <DataTemplate x:DataType="competition:ShotRowViewModel">
+                                                    <DataTemplate x:DataType="shots:ShotRowViewModel">
                                                         <CheckBox Classes="shot-table-row"
                                                                   IsChecked="{Binding IsSelected}">
                                                             <Grid ColumnDefinitions="16,60,56,60"

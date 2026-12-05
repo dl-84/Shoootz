@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Shot;
-using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Data.Shots;
 using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;

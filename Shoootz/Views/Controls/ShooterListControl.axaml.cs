@@ -7,7 +7,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using Shoootz.Models.Shooter;
-using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Data.Shooters;
 
 namespace Shoootz.Views.Controls;
 

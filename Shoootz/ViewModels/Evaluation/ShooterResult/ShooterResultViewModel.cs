@@ -11,7 +11,7 @@ using Shoootz.Models.Error;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
 using Shoootz.Services.Store;
-using Shoootz.ViewModels.Competition;
+using Shoootz.ViewModels.Data.Shooters;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult;
 
