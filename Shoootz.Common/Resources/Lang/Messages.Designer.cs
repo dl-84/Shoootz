@@ -193,6 +193,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        internal static string Back {
+            get {
+                return ResourceManager.GetString("Back", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Birth year.
         /// </summary>
         internal static string Birthyear {
@@ -454,6 +463,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Date.
+        /// </summary>
+        internal static string Date {
+            get {
+                return ResourceManager.GetString("Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Timestamp.
         /// </summary>
         internal static string DateTime {
@@ -670,6 +688,24 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Details.
+        /// </summary>
+        internal static string Details {
+            get {
+                return ResourceManager.GetString("Details", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Detail selection.
+        /// </summary>
+        internal static string DetailSelection {
+            get {
+                return ResourceManager.GetString("DetailSelection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Disconnect.
         /// </summary>
         internal static string Disconnect {
@@ -783,6 +819,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Error {
             get {
                 return ResourceManager.GetString("Error", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Evaluate.
+        /// </summary>
+        internal static string Evaluate {
+            get {
+                return ResourceManager.GetString("Evaluate", resourceCulture);
             }
         }
         
@@ -1120,6 +1165,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Print result slip.
+        /// </summary>
+        internal static string PrintShooterResult {
+            get {
+                return ResourceManager.GetString("PrintShooterResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Provider.
         /// </summary>
         internal static string Provider {
@@ -1260,6 +1314,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Search {
             get {
                 return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select shots.
+        /// </summary>
+        internal static string SelectShots {
+            get {
+                return ResourceManager.GetString("SelectShots", resourceCulture);
             }
         }
         
@@ -1764,6 +1827,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ThirdParty {
             get {
                 return ResourceManager.GetString("ThirdParty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time.
+        /// </summary>
+        internal static string Time {
+            get {
+                return ResourceManager.GetString("Time", resourceCulture);
             }
         }
         

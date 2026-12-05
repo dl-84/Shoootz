@@ -607,6 +607,30 @@
   <data name="AssignClubSelectedShooters" xml:space="preserve">
     <value>{0} Schützen ausgewählt</value>
   </data>
+  <data name="Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Details</value>
+  </data>
+  <data name="DetailSelection" xml:space="preserve">
+    <value>Detailauswahl</value>
+  </data>
+  <data name="Evaluate" xml:space="preserve">
+    <value>Auswerten</value>
+  </data>
+  <data name="PrintShooterResult" xml:space="preserve">
+    <value>Ergebniszettel drucken</value>
+  </data>
+  <data name="SelectShots" xml:space="preserve">
+    <value>Schüsse auswählen</value>
+  </data>
+  <data name="Time" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
   <data name="ClubNumber" xml:space="preserve">
     <value>Nummer</value>
   </data>

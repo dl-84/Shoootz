@@ -170,7 +170,7 @@
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="8"
                                            FontFeatures="+tnum"
-                                           Text="{Binding Shot.Distance, StringFormat='{}{0:0.0}'}"
+                                           Text="{Binding Shot.DistanceText}"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
                             </Grid>

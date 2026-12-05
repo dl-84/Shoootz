@@ -39,17 +39,17 @@ public abstract class MainWindowBase : Window
 
     private async Task HandleExitRequestAsync()
     {
-        bool? runInBackground = await DialogService.ShowExitAppDialogAsync(this);
+        bool? isExitRequested = await DialogService.ShowExitAppDialogAsync(this);
 
-        switch (runInBackground)
+        switch (isExitRequested)
         {
             case true:
-                Hide();
+                AllowClose = true;
+                (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
                 break;
 
             case false:
-                AllowClose = true;
-                (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
+                Hide();
                 break;
         }
     }

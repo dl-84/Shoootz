@@ -312,6 +312,21 @@ internal class StoreService(
             return entities.Select(MapToShotModel).ToList();
         });
 
+    public Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsForShooterAsync(string shooterId) =>
+        ReadAsync<List<ShotModel>>(async context =>
+        {
+            List<ShotEntity> entities = await context
+                .Shots.AsNoTracking()
+                .Include(shot => shot.Shooter)
+                .Include(shot => shot.ShotInfo)
+                .Where(shot => shot.ShooterId == shooterId)
+                .OrderBy(shot => shot.ShotDateTime)
+                .ToListAsync()
+                .ConfigureAwait(false);
+
+            return entities.Select(MapToShotModel).ToList();
+        });
+
     public async Task<string?> InitializeAndConnectAsync()
     {
         try

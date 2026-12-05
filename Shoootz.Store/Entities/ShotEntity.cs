@@ -12,7 +12,7 @@ public class ShotEntity
     [MaxLength(10)]
     public string? DiscType { get; set; }
 
-    public double Distance { get; set; }
+    public double? Distance { get; set; }
 
     public int Id { get; set; }
 

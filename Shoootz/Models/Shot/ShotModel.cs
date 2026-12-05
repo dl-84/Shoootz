@@ -13,7 +13,9 @@ internal class ShotModel
 
     public string? DiscType { get; set; }
 
-    public double Distance { get; set; }
+    public double? Distance { get; set; }
+
+    public string DistanceText => Distance is { } distance ? $"{distance:0.0}" : "–";
 
     public int Id { get; set; }
 

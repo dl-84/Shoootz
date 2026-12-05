@@ -9,6 +9,8 @@ namespace Shoootz.Views.Competition;
 /// <inheritdoc/>
 public partial class ShotEditView : UserControl
 {
+    private bool _isEmptyDistanceAllowed;
+
     public ShotEditView()
     {
         InitializeComponent();
@@ -17,13 +19,14 @@ public partial class ShotEditView : UserControl
     internal void ApplyTo(ShotModel shot)
     {
         shot.DecValue = ParseDecimal(DecValueField.Text);
-        shot.Distance = ParseDecimal(DistanceField.Text);
+        shot.Distance = string.IsNullOrWhiteSpace(DistanceField.Text) ? null : ParseDecimal(DistanceField.Text);
     }
 
     internal void LoadShot(ShotModel shot)
     {
+        _isEmptyDistanceAllowed = shot.Source == ShotSourceType.Manual;
         DecValueField.Text = shot.DecValue.ToString("0.0", CultureInfo.CurrentCulture);
-        DistanceField.Text = shot.Distance.ToString("0.0", CultureInfo.CurrentCulture);
+        DistanceField.Text = shot.Distance?.ToString("0.0", CultureInfo.CurrentCulture);
     }
 
     internal bool Validate()
@@ -36,7 +39,12 @@ public partial class ShotEditView : UserControl
         );
 
         bool isDistanceValid = DistanceField.SetError(
-            TryParseDecimal(DistanceField.Text, out double distance) && distance >= 0 && double.IsFinite(distance),
+            (_isEmptyDistanceAllowed && string.IsNullOrWhiteSpace(DistanceField.Text))
+                || (
+                    TryParseDecimal(DistanceField.Text, out double distance)
+                    && distance >= 0
+                    && double.IsFinite(distance)
+                ),
             nameof(Messages.DistanceInvalidMessage)
         );
 

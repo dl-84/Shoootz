@@ -162,7 +162,8 @@ public static class DialogService
     public static async Task<bool?> ShowExitAppDialogAsync(Window window)
     {
         return await ShowAsync(window, dialogWindow =>
-            new ContentDialog
+        {
+            ContentDialog dialog = new()
             {
                 DialogContent = new TextBlock
                 {
@@ -170,13 +171,17 @@ public static class DialogService
                     TextWrapping = TextWrapping.NoWrap,
                 },
                 DialogTitle = string.Format(LocalizationService.Instance[nameof(Messages.ExitAppTitle)], window.Title),
-                SecondaryIcon = Application.Current?.FindResource("PowerOutlineIcon") as Geometry,
-                SecondaryText = LocalizationService.Instance[nameof(Messages.Exit)],
+                IsDanger = true,
+                SecondaryIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
+                SecondaryText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
                 SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
-                SubmitText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
-            }.ShowDialog<bool?>(dialogWindow)
-        );
+                SubmitIcon = Application.Current?.FindResource("PowerOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Exit)],
+            };
+            dialog.SecondaryRequested += (_, _) => dialog.Close(false);
+
+            return dialog.ShowDialog<bool?>(dialogWindow);
+        });
     }
 
     public static async Task ShowInfoDialogAsync(Visual visual, string title, string message)

@@ -50,7 +50,9 @@ public partial class ManualShotEntryView : UserControl
                     Count = 1,
                     DecValue = ParseDecimal(SingleDecValueField.Text),
                     DiscType = discType,
-                    Distance = ParseDecimal(SingleDistanceField.Text),
+                    Distance = string.IsNullOrWhiteSpace(SingleDistanceField.Text)
+                        ? null
+                        : ParseDecimal(SingleDistanceField.Text),
                     IsHot = false,
                     IsValid = true,
                     ShotDateTime = DateTime.Now,
@@ -67,7 +69,7 @@ public partial class ManualShotEntryView : UserControl
                 Count = 1,
                 DecValue = shotValue,
                 DiscType = discType,
-                Distance = 0,
+                Distance = null,
                 IsHot = false,
                 IsValid = true,
                 ShotDateTime = DateTime.Now,
