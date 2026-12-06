@@ -490,6 +490,18 @@
   <data name="DiscTypeLPA" xml:space="preserve">
     <value>LPA</value>
   </data>
+  <data name="DiscTypeLongLG" xml:space="preserve">
+    <value>Air rifle</value>
+  </data>
+  <data name="DiscTypeLongLGA" xml:space="preserve">
+    <value>Air rifle (rest)</value>
+  </data>
+  <data name="DiscTypeLongLP" xml:space="preserve">
+    <value>Air pistol</value>
+  </data>
+  <data name="DiscTypeLongLPA" xml:space="preserve">
+    <value>Air pistol (rest)</value>
+  </data>
   <data name="Series" xml:space="preserve">
     <value>Series</value>
   </data>

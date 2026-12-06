@@ -15,10 +15,10 @@ internal class EnumConverter : IValueConverter
     {
         return discType switch
         {
-            DisagDiscType.LG => LocalizationService.Instance[nameof(Messages.DiscTypeLG)],
-            DisagDiscType.LP => LocalizationService.Instance[nameof(Messages.DiscTypeLP)],
-            DisagDiscType.LGA => LocalizationService.Instance[nameof(Messages.DiscTypeLGA)],
-            DisagDiscType.LPA => LocalizationService.Instance[nameof(Messages.DiscTypeLPA)],
+            DisagDiscType.LG => LocalizationService.Instance[nameof(Messages.DiscTypeLongLG)],
+            DisagDiscType.LP => LocalizationService.Instance[nameof(Messages.DiscTypeLongLP)],
+            DisagDiscType.LGA => LocalizationService.Instance[nameof(Messages.DiscTypeLongLGA)],
+            DisagDiscType.LPA => LocalizationService.Instance[nameof(Messages.DiscTypeLongLPA)],
             _ => discType?.ToString() ?? string.Empty,
         };
     }
@@ -42,11 +42,23 @@ internal class EnumConverter : IValueConverter
         };
     }
 
+    public static string ToShortDisplayText(DisagDiscType? discType)
+    {
+        return discType switch
+        {
+            DisagDiscType.LG => LocalizationService.Instance[nameof(Messages.DiscTypeLG)],
+            DisagDiscType.LP => LocalizationService.Instance[nameof(Messages.DiscTypeLP)],
+            DisagDiscType.LGA => LocalizationService.Instance[nameof(Messages.DiscTypeLGA)],
+            DisagDiscType.LPA => LocalizationService.Instance[nameof(Messages.DiscTypeLPA)],
+            _ => discType?.ToString() ?? string.Empty,
+        };
+    }
+
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         return value switch
         {
-            DisagDiscType discType => ToDisplayText(discType),
+            DisagDiscType discType => ToShortDisplayText(discType),
             GenderType gender => ToDisplayText(gender),
             ReceiverType receiverType => ToDisplayText(receiverType),
             _ => string.Empty,

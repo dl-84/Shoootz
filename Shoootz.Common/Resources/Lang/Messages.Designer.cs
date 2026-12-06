@@ -742,6 +742,42 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Air rifle.
+        /// </summary>
+        internal static string DiscTypeLongLG {
+            get {
+                return ResourceManager.GetString("DiscTypeLongLG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air rifle (rest).
+        /// </summary>
+        internal static string DiscTypeLongLGA {
+            get {
+                return ResourceManager.GetString("DiscTypeLongLGA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air pistol.
+        /// </summary>
+        internal static string DiscTypeLongLP {
+            get {
+                return ResourceManager.GetString("DiscTypeLongLP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air pistol (rest).
+        /// </summary>
+        internal static string DiscTypeLongLPA {
+            get {
+                return ResourceManager.GetString("DiscTypeLongLPA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to LP.
         /// </summary>
         internal static string DiscTypeLP {
