@@ -85,7 +85,7 @@ internal static class Header
             new()
             {
                 Label = LocalizationService.Instance[nameof(Messages.ResultSheetDiscType)],
-                Value = Formater.Value(sheet.DiscType),
+                Value = Formater.DiscType(sheet.DiscType),
             },
             new() { Label = LocalizationService.Instance[nameof(Messages.Date)], Value = Formater.Date(sheet.Date) },
         ];

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Shoootz.DisagOriginUpdMessage;
+using Shoootz.Extensions;
 using Shoootz.Models.ResultSheets.Common;
 
 namespace Shoootz.Services.ResultSheets.Common;
@@ -23,6 +25,13 @@ internal static class Formater
     public static string Date(DateTime date)
     {
         return date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+    }
+
+    public static string DiscType(string? discType)
+    {
+        return Enum.TryParse(discType, true, out DisagDiscType parsed)
+            ? EnumConverter.ToDisplayText(parsed)
+            : Value(discType);
     }
 
     public static string Distance(decimal? distance)
