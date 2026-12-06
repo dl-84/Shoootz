@@ -24,12 +24,14 @@
                                   Margin="0,0,0,16"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}"
-                                  SecondaryActionIcon="{DynamicResource PrinterOutlineIcon}"
+                                  SecondaryActionIcon="{DynamicResource ChartLineOutlineIcon}"
                                   SecondaryActionRequested="OnPrintResultIconPressed"
-                                  SecondaryActionTooltip="{common:Localization PrintShooterResult}" />
+                                  SecondaryActionTooltip="{common:Localization Evaluate}" />
 
         <controls:ShooterListControl Grid.Row="2"
                                      Items="{Binding Shooters}"
+                                     RowDoubleTapped="OnShooterRowDoubleTapped"
+                                     RowTooltip="{common:Localization DoubleClickToEvaluateTooltip}"
                                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}" />
 
     </Grid>

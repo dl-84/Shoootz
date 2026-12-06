@@ -28,6 +28,11 @@ internal partial class ShooterListControl : UserControl
         IEnumerable?
     >(nameof(Items));
 
+    internal static readonly StyledProperty<string?> RowTooltipProperty = AvaloniaProperty.Register<
+        ShooterListControl,
+        string?
+    >(nameof(RowTooltip));
+
     internal static readonly StyledProperty<ShooterRowViewModel?> SelectedItemProperty = AvaloniaProperty.Register<
         ShooterListControl,
         ShooterRowViewModel?
@@ -57,6 +62,12 @@ internal partial class ShooterListControl : UserControl
     {
         get => GetValue(ItemsProperty);
         set => SetValue(ItemsProperty, value);
+    }
+
+    internal string? RowTooltip
+    {
+        get => GetValue(RowTooltipProperty);
+        set => SetValue(RowTooltipProperty, value);
     }
 
     internal ShooterRowViewModel? SelectedItem

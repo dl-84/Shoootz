@@ -80,10 +80,12 @@
                      SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ShooterRowViewModel">
-                        <Grid ColumnDefinitions="Auto,*"
+                        <Grid Background="Transparent"
+                              ColumnDefinitions="Auto,*"
                               ColumnSpacing="0"
                               Height="40"
-                              Margin="24,0">
+                              Margin="24,0"
+                              ToolTip.Tip="{Binding $parent[controls:ShooterListControl].RowTooltip}">
                             <CheckBox Grid.Column="0"
                                       IsChecked="{Binding IsSelected}"
                                       Margin="0,0,16,0"

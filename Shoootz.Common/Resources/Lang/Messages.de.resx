@@ -502,6 +502,12 @@
   <data name="DiscTypeLongLPA" xml:space="preserve">
     <value>Luftpistole Auflage</value>
   </data>
+  <data name="DoubleClickToEditTooltip" xml:space="preserve">
+    <value>Zum Bearbeiten doppelklicken</value>
+  </data>
+  <data name="DoubleClickToEvaluateTooltip" xml:space="preserve">
+    <value>Zum Auswerten doppelklicken</value>
+  </data>
   <data name="Series" xml:space="preserve">
     <value>Serie</value>
   </data>
@@ -633,9 +639,6 @@
   </data>
   <data name="Evaluate" xml:space="preserve">
     <value>Auswerten</value>
-  </data>
-  <data name="PrintShooterResult" xml:space="preserve">
-    <value>Ergebniszettel drucken</value>
   </data>
   <data name="ResultSheetAverageRings" xml:space="preserve">
     <value>Ø Ringe</value>
