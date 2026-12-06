@@ -18,17 +18,12 @@ public partial class ShotSelectionDialogView : UserControl
 
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if ((e.Source as Visual)?.FindAncestorOfType<CheckBox>(true) is not null)
-        {
-            return;
-        }
-
         if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShotDayRowViewModel row })
         {
             return;
         }
 
-        row.IsSelected = !row.IsSelected;
+        row.IsSelected = true;
         e.Handled = true;
     }
 }

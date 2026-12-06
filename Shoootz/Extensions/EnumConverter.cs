@@ -11,6 +11,16 @@ namespace Shoootz.Extensions;
 
 internal class EnumConverter : IValueConverter
 {
+    public static string ToDiscTypeDisplayText(string? discType)
+    {
+        if (Enum.TryParse(discType, true, out DisagDiscType parsed))
+        {
+            return ToDisplayText(parsed);
+        }
+
+        return string.IsNullOrWhiteSpace(discType) ? "–" : discType;
+    }
+
     public static string ToDisplayText(DisagDiscType? discType)
     {
         return discType switch
@@ -58,7 +68,7 @@ internal class EnumConverter : IValueConverter
     {
         return value switch
         {
-            DisagDiscType discType => ToShortDisplayText(discType),
+            DisagDiscType discType => ToDisplayText(discType),
             GenderType gender => ToDisplayText(gender),
             ReceiverType receiverType => ToDisplayText(receiverType),
             _ => string.Empty,

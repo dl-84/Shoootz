@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Shoootz.DisagOriginUpdMessage;
 using Shoootz.Extensions;
 using Shoootz.Models.ResultSheets.Common;
 
@@ -29,9 +28,7 @@ internal static class Formater
 
     public static string DiscType(string? discType)
     {
-        return Enum.TryParse(discType, true, out DisagDiscType parsed)
-            ? EnumConverter.ToDisplayText(parsed)
-            : Value(discType);
+        return EnumConverter.ToDiscTypeDisplayText(discType);
     }
 
     public static string Distance(decimal? distance)

@@ -23,9 +23,6 @@
                     <ColumnDefinition SharedSizeGroup="WeaponType"
                                       Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <CheckBox Grid.Column="0"
-                          IsChecked="{Binding IsAllSelected}"
-                          VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1"
                            Classes="table-header"
                            Text="{common:Localization Date}"
@@ -74,8 +71,10 @@
                             <ColumnDefinition SharedSizeGroup="WeaponType"
                                               Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <CheckBox Grid.Column="0"
-                                  IsChecked="{Binding IsSelected}" />
+                        <RadioButton Grid.Column="0"
+                                     IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                     IsHitTestVisible="False"
+                                     VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1"
                                    FontFeatures="+tnum"
                                    Text="{Binding DateText}"
@@ -86,7 +85,7 @@
                                    TextAlignment="Right"
                                    VerticalAlignment="Center" />
                         <TextBlock Grid.Column="5"
-                                   Text="{Binding DiscTypes}"
+                                   Text="{Binding DiscTypeText}"
                                    TextAlignment="Right"
                                    VerticalAlignment="Center" />
                     </Grid>

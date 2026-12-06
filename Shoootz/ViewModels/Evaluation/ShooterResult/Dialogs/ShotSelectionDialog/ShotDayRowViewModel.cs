@@ -5,13 +5,15 @@ using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
+using Shoootz.Extensions;
 using Shoootz.Models.Shot;
 using Shoootz.ViewModels.Data.Shots;
 using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 
-internal partial class ShotDayRowViewModel(DateTime date, IReadOnlyList<ShotModel> shots) : ObservableObject
+internal partial class ShotDayRowViewModel(DateTime date, string? discType, IReadOnlyList<ShotModel> shots)
+    : ObservableObject
 {
     private const int ColumnsPerPage = 4;
 
@@ -21,18 +23,7 @@ internal partial class ShotDayRowViewModel(DateTime date, IReadOnlyList<ShotMode
 
     public string DateText => date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
 
-    public string DiscTypes
-    {
-        get
-        {
-            string discTypes = string.Join(
-                "/",
-                Shots.Select(shot => shot.DiscType).Where(discType => !string.IsNullOrEmpty(discType)).Distinct()
-            );
-
-            return string.IsNullOrEmpty(discTypes) ? "–" : discTypes;
-        }
-    }
+    public string DiscTypeText => EnumConverter.ToDiscTypeDisplayText(discType);
 
     public bool IsAnyShotSelected => Pages.Any(page => page.Columns.Any(column => column.IsAllSelected != false));
 
@@ -66,7 +57,7 @@ internal partial class ShotDayRowViewModel(DateTime date, IReadOnlyList<ShotMode
             " · ",
             DateText,
             $"{ShotCount} {LocalizationService.Instance[nameof(Messages.Shot)]}",
-            DiscTypes
+            DiscTypeText
         );
         List<ShotRowViewModel[]> pages = Shots
             .Select(shot => new ShotRowViewModel(shot) { IsSelected = true })
