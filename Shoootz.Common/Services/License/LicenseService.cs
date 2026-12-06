@@ -20,6 +20,11 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
 
     private static readonly HashSet<string> _excludedPackages = ["AvaloniaUI.DiagnosticsSupport", "StyleCop.Analyzers"];
 
+    private static readonly Dictionary<string, string> _licenseTypeOverrides = new()
+    {
+        ["QuestPDF"] = "Community License",
+    };
+
     private readonly Lazy<string> _licenseContent = new(() =>
     {
         using (Stream stream = assembly.GetManifestResourceStream($"{assembly.GetName().Name!}.LICENSE")!)
@@ -86,7 +91,19 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
             using (Stream stream = assembly.GetManifestResourceStream(resourceName)!)
             {
                 List<PackageModel>? generatedPackages = JsonSerializer.Deserialize<List<PackageModel>>(stream);
-                packages.AddRange(generatedPackages?.Where(package => !_excludedPackages.Contains(package.Name)) ?? []);
+                packages.AddRange(
+                    generatedPackages
+                        ?.Where(package => !_excludedPackages.Contains(package.Name))
+                        .Select(package =>
+                            _licenseTypeOverrides.TryGetValue(package.Name, out string? licenseType)
+                                ? package with
+                                {
+                                    LicenseType = licenseType,
+                                }
+                                : package
+                        )
+                        ?? []
+                );
             }
         }
 
