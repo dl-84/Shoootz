@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Avalonia.Markup.Xaml;
 using Controls.LicenseView.Models;
 using Microsoft.Extensions.DependencyInjection;
+using QuestPDF.Infrastructure;
 using SettingsStore;
 using SettingsStore.Types;
 using Shoootz.Common;
@@ -16,6 +17,7 @@ using Shoootz.Models.Settings.Incoming;
 using Shoootz.Services.Data;
 using Shoootz.Services.Parser;
 using Shoootz.Services.Receiver;
+using Shoootz.Services.ResultSheets;
 using Shoootz.Services.ShotIntegrity;
 using Shoootz.Services.Store;
 using Shoootz.Store;
@@ -47,6 +49,7 @@ public class App : AppBase
 
     public override void OnFrameworkInitializationCompleted()
     {
+        QuestPDF.Settings.License = LicenseType.Community;
         IServiceProvider serviceProvider = InitServiceProvider();
         InitLocalization(serviceProvider);
         MainWindowViewModel mainWindowViewModel = serviceProvider.GetRequiredService<MainWindowViewModel>();
@@ -94,6 +97,7 @@ public class App : AppBase
             "Shoootz.Common.Resources.Lang.Messages",
             typeof(LocalizationService).Assembly
         ));
+        services.AddSingleton<IResultSheetService, ResultSheetService>();
         services.AddSingleton<IShotChecksumService, ShotChecksumService>();
         services.AddSingleton<IShotDataParser, ShotDataParser>();
         services.AddKeyedSingleton<IReceiverService, TcpReceiverService>(ReceiverType.Tcp);

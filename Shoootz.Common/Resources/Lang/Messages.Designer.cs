@@ -1237,6 +1237,123 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ø rings.
+        /// </summary>
+        internal static string ResultSheetAverageRings {
+            get {
+                return ResourceManager.GetString("ResultSheetAverageRings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ø tenth rings.
+        /// </summary>
+        internal static string ResultSheetAverageTenthRings {
+            get {
+                return ResourceManager.GetString("ResultSheetAverageTenthRings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Best distance.
+        /// </summary>
+        internal static string ResultSheetBestDistance {
+            get {
+                return ResourceManager.GetString("ResultSheetBestDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Count.
+        /// </summary>
+        internal static string ResultSheetCount {
+            get {
+                return ResourceManager.GetString("ResultSheetCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Created {0} by Shoootz.
+        /// </summary>
+        internal static string ResultSheetCreatedBy {
+            get {
+                return ResourceManager.GetString("ResultSheetCreatedBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weapon type.
+        /// </summary>
+        internal static string ResultSheetDiscType {
+            get {
+                return ResourceManager.GetString("ResultSheetDiscType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to * entered manually.
+        /// </summary>
+        internal static string ResultSheetManualLegend {
+            get {
+                return ResourceManager.GetString("ResultSheetManualLegend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No valid shots in the selection..
+        /// </summary>
+        internal static string ResultSheetNoValidShots {
+            get {
+                return ResourceManager.GetString("ResultSheetNoValidShots", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Page.
+        /// </summary>
+        internal static string ResultSheetPage {
+            get {
+                return ResourceManager.GetString("ResultSheetPage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to of.
+        /// </summary>
+        internal static string ResultSheetPageOf {
+            get {
+                return ResourceManager.GetString("ResultSheetPageOf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Result.
+        /// </summary>
+        internal static string ResultSheetResult {
+            get {
+                return ResourceManager.GetString("ResultSheetResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Result (tenths).
+        /// </summary>
+        internal static string ResultSheetResultTenths {
+            get {
+                return ResourceManager.GetString("ResultSheetResultTenths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rings.
+        /// </summary>
+        internal static string ResultSheetRings {
+            get {
+                return ResourceManager.GetString("ResultSheetRings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Background.
         /// </summary>
         internal static string RunInBackground {

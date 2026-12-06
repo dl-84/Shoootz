@@ -17,12 +17,12 @@ internal static class SvgBuilder
 
     private const double ViewMargin = 2.6;
 
-    public static string BuildOverview(IReadOnlyCollection<ResultSheetShotModel> shots, TargetGeometryModel geometry)
+    public static string BuildOverview(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
     {
         return Build(shots, geometry, geometry.OverviewPelletRadius, false);
     }
 
-    public static string BuildSeries(IReadOnlyCollection<ResultSheetShotModel> shots, TargetGeometryModel geometry)
+    public static string BuildSeries(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
     {
         return Build(shots, geometry, PelletRadius, true);
     }
@@ -82,11 +82,11 @@ internal static class SvgBuilder
     private static void AppendShots(
         StringBuilder svg,
         ViewBox view,
-        IEnumerable<ResultSheetShotModel> shots,
+        IEnumerable<ShotModel> shots,
         double pelletRadius
     )
     {
-        foreach (ResultSheetShotModel shot in shots.Where(shot => shot.Position is not null))
+        foreach (ShotModel shot in shots.Where(shot => shot.Position is not null))
         {
             ShotPositionModel position = shot.Position!;
 
@@ -100,7 +100,7 @@ internal static class SvgBuilder
     }
 
     private static string Build(
-        IReadOnlyCollection<ResultSheetShotModel> shots,
+        IReadOnlyCollection<ShotModel> shots,
         TargetGeometryModel geometry,
         double pelletRadius,
         bool hasRingLabels
@@ -130,7 +130,7 @@ internal static class SvgBuilder
         return value.ToString("0.###", CultureInfo.InvariantCulture);
     }
 
-    private static double GetViewRadius(IEnumerable<ResultSheetShotModel> shots, TargetGeometryModel geometry)
+    private static double GetViewRadius(IEnumerable<ShotModel> shots, TargetGeometryModel geometry)
     {
         double outermost = shots
             .Select(shot => shot.Position)

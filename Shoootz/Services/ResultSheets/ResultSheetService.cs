@@ -14,7 +14,7 @@ internal class ResultSheetService : IResultSheetService
     {
         return await Task.Run(() =>
         {
-            ResultSheetModel? sheet = ShotDataMapper.Map(shooter, shots);
+            SheetModel? sheet = ShotDataMapper.Map(shooter, shots);
 
             return sheet is null ? null : new Page(sheet).GeneratePdf();
         });

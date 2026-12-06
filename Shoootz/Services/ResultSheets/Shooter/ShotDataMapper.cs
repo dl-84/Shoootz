@@ -6,6 +6,7 @@ using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
 using Shoootz.Services.ResultSheets.Common;
+using ShotModel = Shoootz.Models.ResultSheets.Common.ShotModel;
 
 namespace Shoootz.Services.ResultSheets.Shooter;
 
@@ -13,35 +14,36 @@ internal static class ShotDataMapper
 {
     private const double PositionTolerance = 1;
 
-    public static ResultSheetModel? Map(ShooterModel shooter, IEnumerable<ShotModel> shots)
+    public static SheetModel? Map(ShooterModel shooter, IEnumerable<Models.Shot.ShotModel> shots)
     {
-        List<ShotModel> validShots = [.. shots.Where(shot => shot.IsValid).OrderBy(shot => shot.ShotDateTime)];
+        List<Models.Shot.ShotModel> validShots = [.. shots.Where(shot => shot.IsValid).OrderBy(shot => shot.ShotDateTime)];
 
         if (validShots.Count == 0)
         {
             return null;
         }
 
-        List<ResultSheetSeriesModel> series =
+        List<SeriesModel> series =
         [
             .. validShots
                 .Select((shot, index) => BuildShot(shot, index + 1))
-                .Chunk(ResultSheetSeriesModel.Capacity)
-                .Select((seriesShots, index) => new ResultSheetSeriesModel(index + 1, seriesShots)),
+                .Chunk(SeriesModel.Capacity)
+                .Select((seriesShots, index) => new SeriesModel { Number = index + 1, Shots = seriesShots }),
         ];
 
         string discType = validShots[0].DiscType ?? string.Empty;
 
-        return new ResultSheetModel(
-            validShots[0].ShotDateTime.Date,
-            discType,
-            series,
-            shooter,
-            TargetGeometryProvider.Get(discType)
-        );
+        return new SheetModel
+        {
+            Date = validShots[0].ShotDateTime.Date,
+            DiscType = discType,
+            Series = series,
+            Shooter = shooter,
+            TargetGeometry = TargetGeometryProvider.Get(discType),
+        };
     }
 
-    private static ShotPositionModel? BuildPosition(ShotModel shot)
+    private static ShotPositionModel? BuildPosition(Models.Shot.ShotModel shot)
     {
         if (shot.Source != ShotSourceType.Receiver || shot.Distance is not { } distance)
         {
@@ -52,21 +54,22 @@ internal static class ShotDataMapper
 
         return Math.Abs(measuredDistance - distance) > PositionTolerance
             ? null
-            : new ShotPositionModel(shot.X / 100d, shot.Y / 100d);
+            : new ShotPositionModel { HorizontalMillimeters = shot.X / 100d, VerticalMillimeters = shot.Y / 100d };
     }
 
-    private static ResultSheetShotModel BuildShot(ShotModel shot, int number)
+    private static ShotModel BuildShot(Models.Shot.ShotModel shot, int number)
     {
         bool isManual = shot.Source == ShotSourceType.Manual;
         decimal? distance = !isManual && shot.Distance is { } measured ? Math.Round((decimal)measured, 1) : null;
 
-        return new ResultSheetShotModel(
-            number,
-            shot.ShotDateTime,
-            Math.Round((decimal)shot.DecValue, 1),
-            distance,
-            isManual,
-            BuildPosition(shot)
-        );
+        return new ShotModel
+        {
+            Distance = distance,
+            IsManual = isManual,
+            Number = number,
+            Position = BuildPosition(shot),
+            Tenths = Math.Round((decimal)shot.DecValue, 1),
+            Time = shot.ShotDateTime,
+        };
     }
 }

@@ -16,9 +16,9 @@ internal static class Header
 
     private const float TargetSize = 106;
 
-    public static void Compose(IContainer container, ResultSheetModel sheet)
+    public static void Compose(IContainer container, SheetModel sheet)
     {
-        IReadOnlyList<ResultSheetShotModel> shots = sheet.Shots;
+        IReadOnlyList<ShotModel> shots = sheet.Shots;
 
         container
             .BorderBottom(1)
@@ -47,39 +47,54 @@ internal static class Header
             });
     }
 
-    private static void ComposeDistribution(IContainer container, IReadOnlyList<ResultSheetShotModel> shots)
+    private static void ComposeDistribution(IContainer container, IReadOnlyList<ShotModel> shots)
     {
-        List<ResultSheetFieldModel> fields =
+        List<FieldModel> fields =
         [
             .. Enumerable
                 .Range(0, 11)
                 .Reverse()
-                .Select(ring => new ResultSheetFieldModel($"{ring}", $"{shots.Count(shot => shot.Rings == ring)}")),
-
-            new (LocalizationService.Instance[nameof(Messages.ResultSheetCount)], $"{shots.Count}"),
+                .Select(ring => new FieldModel
+                {
+                    Label = $"{ring}",
+                    Value = $"{shots.Count(shot => shot.Rings == ring)}",
+                }),
+            new FieldModel
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetCount)],
+                Value = $"{shots.Count}",
+            },
         ];
 
         container
             .Width(DistributionWidth)
             .Column(column =>
-                column.Item().Element(row => FieldRow.Compose(row, fields, ResultSheetFieldRowStyleModel.Distribution))
+                column.Item().Element(row => FieldRow.Compose(row, fields, FieldRowStyleModel.Distribution))
             );
     }
 
-    private static void ComposeFields(IContainer container, ResultSheetModel sheet)
+    private static void ComposeFields(IContainer container, SheetModel sheet)
     {
-        ResultSheetFieldModel[] fields =
+        FieldModel[] fields =
         [
-            new(LocalizationService.Instance[nameof(Messages.Club)], Formater.Value(sheet.Shooter.Club)),
-            new(LocalizationService.Instance[nameof(Messages.ResultSheetDiscType)], Formater.Value(sheet.DiscType)),
-            new(LocalizationService.Instance[nameof(Messages.Date)], Formater.Date(sheet.Date)),
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.Club)],
+                Value = Formater.Value(sheet.Shooter.Club),
+            },
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetDiscType)],
+                Value = Formater.Value(sheet.DiscType),
+            },
+            new() { Label = LocalizationService.Instance[nameof(Messages.Date)], Value = Formater.Date(sheet.Date) },
         ];
 
         container.Row(row =>
         {
             row.Spacing(22);
 
-            foreach (ResultSheetFieldModel field in fields)
+            foreach (FieldModel field in fields)
             {
                 row.AutoItem()
                     .Column(column =>
@@ -91,7 +106,7 @@ internal static class Header
         });
     }
 
-    private static string GetShooterName(ResultSheetModel sheet)
+    private static string GetShooterName(SheetModel sheet)
     {
         return string.Join(
             " ",

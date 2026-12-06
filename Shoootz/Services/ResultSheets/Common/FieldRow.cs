@@ -15,8 +15,8 @@ internal static class FieldRow
 
     public static void Compose(
         IContainer container,
-        IReadOnlyList<ResultSheetFieldModel> fields,
-        ResultSheetFieldRowStyleModel style
+        IReadOnlyList<FieldModel> fields,
+        FieldRowStyleModel style
     )
     {
         float headHeight = style.LabelFontSize + RowHeightPadding;
@@ -25,7 +25,7 @@ internal static class FieldRow
         {
             for (int index = 0; index < fields.Count; index++)
             {
-                ResultSheetFieldModel field = fields[index];
+                FieldModel field = fields[index];
                 bool isEmphasized = style.EmphasisFromIndex is { } emphasisFrom && index >= emphasisFrom;
                 bool isRightAligned = style.HasContinuousLine && index == fields.Count - 1;
 

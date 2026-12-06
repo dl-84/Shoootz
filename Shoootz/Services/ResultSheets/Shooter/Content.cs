@@ -13,9 +13,9 @@ internal static class Content
 
     private const int SeriesPerPage = 4;
 
-    public static void Compose(IContainer container, ResultSheetModel sheet)
+    public static void Compose(IContainer container, SheetModel sheet)
     {
-        IReadOnlyList<ResultSheetShotModel> shots = sheet.Shots;
+        IReadOnlyList<ShotModel> shots = sheet.Shots;
         decimal? bestDistance = Formater.FindBestDistance(shots);
 
         container.Column(column =>
@@ -31,7 +31,7 @@ internal static class Content
                     column.Item().PageBreak();
                 }
 
-                ResultSheetSeriesModel series = sheet.Series[index];
+                SeriesModel series = sheet.Series[index];
                 column
                     .Item()
                     .ShowEntire()

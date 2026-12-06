@@ -7,7 +7,7 @@ using Colors = Shoootz.Services.ResultSheets.Common.Colors;
 
 namespace Shoootz.Services.ResultSheets.Shooter;
 
-internal class Page(ResultSheetModel sheet) : IDocument
+internal class Page(SheetModel sheet) : IDocument
 {
     public void Compose(IDocumentContainer container)
     {
@@ -16,8 +16,7 @@ internal class Page(ResultSheetModel sheet) : IDocument
             page.Size(PageSizes.A4);
             page.Margin(1.75f, Unit.Centimetre);
             page.DefaultTextStyle(style => style.FontSize(FontSize.Normal).FontColor(Colors.Black));
-            page.Header()
-                .Column(header => header.Item().ShowOnce().Element(first => Header.Compose(first, sheet)));
+            page.Header().Column(header => header.Item().ShowOnce().Element(first => Header.Compose(first, sheet)));
             page.Content().PaddingTop(12).Element(content => Content.Compose(content, sheet));
             page.Footer().Element(Footer.Compose);
         });

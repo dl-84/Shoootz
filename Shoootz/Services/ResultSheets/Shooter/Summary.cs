@@ -10,31 +10,41 @@ namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Summary
 {
-    public static void Compose(IContainer container, IReadOnlyCollection<ResultSheetShotModel> shots)
+    public static void Compose(IContainer container, IReadOnlyCollection<ShotModel> shots)
     {
-        ResultSheetFieldModel[] fields =
+        FieldModel[] fields =
         [
-            new(
-                LocalizationService.Instance[nameof(Messages.ResultSheetBestDistance)],
-                Formater.Distance(Formater.FindBestDistance(shots))
-            ),
-
-            new(LocalizationService.Instance[nameof(Messages.ResultSheetAverageRings)], Formater.AverageRings(shots)),
-
-            new(
-                LocalizationService.Instance[nameof(Messages.ResultSheetAverageTenthRings)],
-                Formater.AverageTenths(shots)
-            ),
-
-            new(LocalizationService.Instance[nameof(Messages.ResultSheetResultTenths)], Formater.Tenths(shots)),
-
-            new(LocalizationService.Instance[nameof(Messages.ResultSheetResult)], Formater.Rings(shots)),
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetBestDistance)],
+                Value = Formater.Distance(Formater.FindBestDistance(shots)),
+            },
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetAverageRings)],
+                Value = Formater.AverageRings(shots),
+            },
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetAverageTenthRings)],
+                Value = Formater.AverageTenths(shots),
+            },
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetResultTenths)],
+                Value = Formater.Tenths(shots),
+            },
+            new()
+            {
+                Label = LocalizationService.Instance[nameof(Messages.ResultSheetResult)],
+                Value = Formater.Rings(shots),
+            },
         ];
 
         container
             .BorderBottom(1)
             .BorderColor(Colors.Black)
             .PaddingBottom(10)
-            .Element(row => FieldRow.Compose(row, fields, ResultSheetFieldRowStyleModel.Summary));
+            .Element(row => FieldRow.Compose(row, fields, FieldRowStyleModel.Summary));
     }
 }

@@ -625,6 +625,45 @@
   <data name="PrintShooterResult" xml:space="preserve">
     <value>Ergebniszettel drucken</value>
   </data>
+  <data name="ResultSheetAverageRings" xml:space="preserve">
+    <value>Ø Ringe</value>
+  </data>
+  <data name="ResultSheetAverageTenthRings" xml:space="preserve">
+    <value>Ø Zehntelringe</value>
+  </data>
+  <data name="ResultSheetBestDistance" xml:space="preserve">
+    <value>Bester Teiler</value>
+  </data>
+  <data name="ResultSheetCount" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="ResultSheetCreatedBy" xml:space="preserve">
+    <value>Erstellt {0} by Shoootz</value>
+  </data>
+  <data name="ResultSheetDiscType" xml:space="preserve">
+    <value>Waffenart</value>
+  </data>
+  <data name="ResultSheetManualLegend" xml:space="preserve">
+    <value>* manuell erfasst</value>
+  </data>
+  <data name="ResultSheetNoValidShots" xml:space="preserve">
+    <value>Die Auswahl enthält keine gültigen Schüsse.</value>
+  </data>
+  <data name="ResultSheetPage" xml:space="preserve">
+    <value>Seite</value>
+  </data>
+  <data name="ResultSheetPageOf" xml:space="preserve">
+    <value>von</value>
+  </data>
+  <data name="ResultSheetResult" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="ResultSheetResultTenths" xml:space="preserve">
+    <value>Ergebnis (Zehntel)</value>
+  </data>
+  <data name="ResultSheetRings" xml:space="preserve">
+    <value>Ringe</value>
+  </data>
   <data name="SelectShots" xml:space="preserve">
     <value>Schüsse auswählen</value>
   </data>

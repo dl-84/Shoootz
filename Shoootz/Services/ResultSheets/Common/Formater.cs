@@ -10,12 +10,12 @@ internal static class Formater
 {
     private const string Dash = "–";
 
-    public static string AverageRings(IReadOnlyCollection<ResultSheetShotModel> shots)
+    public static string AverageRings(IReadOnlyCollection<ShotModel> shots)
     {
         return shots.Average(shot => shot.Rings).ToString("0.00", CultureInfo.CurrentCulture);
     }
 
-    public static string AverageTenths(IReadOnlyCollection<ResultSheetShotModel> shots)
+    public static string AverageTenths(IReadOnlyCollection<ShotModel> shots)
     {
         return shots.Average(shot => shot.Tenths).ToString("0.00", CultureInfo.CurrentCulture);
     }
@@ -30,12 +30,12 @@ internal static class Formater
         return distance?.ToString("0.0", CultureInfo.CurrentCulture) ?? Dash;
     }
 
-    public static decimal? FindBestDistance(IEnumerable<ResultSheetShotModel> shots)
+    public static decimal? FindBestDistance(IEnumerable<ShotModel> shots)
     {
         return shots.Min(shot => shot.Distance);
     }
 
-    public static string Rings(IEnumerable<ResultSheetShotModel> shots)
+    public static string Rings(IEnumerable<ShotModel> shots)
     {
         return shots.Sum(shot => shot.Rings).ToString("0", CultureInfo.CurrentCulture);
     }
@@ -45,7 +45,7 @@ internal static class Formater
         return tenths.ToString("0.0", CultureInfo.CurrentCulture);
     }
 
-    public static string Tenths(IEnumerable<ResultSheetShotModel> shots)
+    public static string Tenths(IEnumerable<ShotModel> shots)
     {
         return Tenths(shots.Sum(shot => shot.Tenths));
     }

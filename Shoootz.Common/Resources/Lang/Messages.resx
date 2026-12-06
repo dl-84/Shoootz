@@ -625,6 +625,45 @@
   <data name="PrintShooterResult" xml:space="preserve">
     <value>Print result slip</value>
   </data>
+  <data name="ResultSheetAverageRings" xml:space="preserve">
+    <value>Ø rings</value>
+  </data>
+  <data name="ResultSheetAverageTenthRings" xml:space="preserve">
+    <value>Ø tenth rings</value>
+  </data>
+  <data name="ResultSheetBestDistance" xml:space="preserve">
+    <value>Best distance</value>
+  </data>
+  <data name="ResultSheetCount" xml:space="preserve">
+    <value>Count</value>
+  </data>
+  <data name="ResultSheetCreatedBy" xml:space="preserve">
+    <value>Created {0} by Shoootz</value>
+  </data>
+  <data name="ResultSheetDiscType" xml:space="preserve">
+    <value>Weapon type</value>
+  </data>
+  <data name="ResultSheetManualLegend" xml:space="preserve">
+    <value>* entered manually</value>
+  </data>
+  <data name="ResultSheetNoValidShots" xml:space="preserve">
+    <value>No valid shots in the selection.</value>
+  </data>
+  <data name="ResultSheetPage" xml:space="preserve">
+    <value>Page</value>
+  </data>
+  <data name="ResultSheetPageOf" xml:space="preserve">
+    <value>of</value>
+  </data>
+  <data name="ResultSheetResult" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="ResultSheetResultTenths" xml:space="preserve">
+    <value>Result (tenths)</value>
+  </data>
+  <data name="ResultSheetRings" xml:space="preserve">
+    <value>Rings</value>
+  </data>
   <data name="SelectShots" xml:space="preserve">
     <value>Select shots</value>
   </data>

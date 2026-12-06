@@ -19,8 +19,8 @@ internal static class Serie
 
     public static void Compose(
         IContainer container,
-        ResultSheetModel sheet,
-        ResultSheetSeriesModel series,
+        SheetModel sheet,
+        SeriesModel series,
         decimal? bestDistance
     )
     {
@@ -52,7 +52,7 @@ internal static class Serie
         });
     }
 
-    private static void ComposeShot(IContainer container, ResultSheetShotModel shot, bool isBest)
+    private static void ComposeShot(IContainer container, ShotModel shot, bool isBest)
     {
         container.Column(column =>
         {
@@ -82,7 +82,7 @@ internal static class Serie
         });
     }
 
-    private static void ComposeTable(IContainer container, ResultSheetSeriesModel series, decimal? bestDistance)
+    private static void ComposeTable(IContainer container, SeriesModel series, decimal? bestDistance)
     {
         container.Column(column =>
         {
@@ -103,11 +103,11 @@ internal static class Serie
         });
     }
 
-    private static void ComposeShots(IContainer container, ResultSheetSeriesModel series, decimal? bestDistance)
+    private static void ComposeShots(IContainer container, SeriesModel series, decimal? bestDistance)
     {
         container.Row(row =>
         {
-            for (int index = 0; index < ResultSheetSeriesModel.Capacity; index++)
+            for (int index = 0; index < SeriesModel.Capacity; index++)
             {
                 if (index >= series.Shots.Count)
                 {
@@ -116,7 +116,7 @@ internal static class Serie
                     continue;
                 }
 
-                ResultSheetShotModel shot = series.Shots[index];
+                ShotModel shot = series.Shots[index];
                 bool isBest = shot.Distance is { } distance && distance == bestDistance;
 
                 if (index > 0)
