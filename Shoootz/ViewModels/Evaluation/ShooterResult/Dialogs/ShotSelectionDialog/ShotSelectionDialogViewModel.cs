@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -9,14 +10,13 @@ namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialo
 
 internal class ShotSelectionDialogViewModel : ObservableObject
 {
-    private bool _isSelectingAll;
-
     public ShotSelectionDialogViewModel(IEnumerable<ShotModel> shots)
     {
         Days = shots
-            .GroupBy(shot => shot.ShotDateTime.Date)
-            .OrderByDescending(day => day.Key)
-            .Select(day => new ShotDayRowViewModel(day.Key, day.ToList()))
+            .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType))
+            .OrderByDescending(group => group.Key.Date)
+            .ThenBy(group => group.Key.DiscType, StringComparer.Ordinal)
+            .Select(group => new ShotDayRowViewModel(group.Key.Date, group.Key.DiscType, group.ToList()))
             .ToList();
 
         if (Days.Count > 0)
@@ -32,59 +32,37 @@ internal class ShotSelectionDialogViewModel : ObservableObject
 
     public IReadOnlyList<ShotDayRowViewModel> Days { get; }
 
-    public bool? IsAllSelected
-    {
-        get => GetAllSelectedState();
-        set => SetAllSelected(value);
-    }
-
     public bool IsAnyDaySelected => Days.Any(day => day.IsSelected);
 
-    public bool IsAnyShotSelected => Days.Any(day => day.IsSelected && day.IsAnyShotSelected);
+    public bool IsAnyShotSelected => Days.Any(day => day is { IsSelected: true, IsAnyShotSelected: true });
 
     public IReadOnlyList<ShotPageViewModel> SelectedPages =>
         Days.Where(day => day.IsSelected).SelectMany(day => day.Pages).ToList();
 
-    private bool? GetAllSelectedState()
-    {
-        if (Days.Count > 0 && Days.All(day => day.IsSelected))
-        {
-            return true;
-        }
-
-        return IsAnyDaySelected ? null : false;
-    }
+    public IReadOnlyList<ShotModel> SelectedShots =>
+        SelectedPages
+            .SelectMany(page => page.Columns)
+            .SelectMany(column => column.Rows)
+            .Where(row => row.IsSelected)
+            .Select(row => row.Shot)
+            .ToList();
 
     private void NotifySelectionChanged()
     {
-        OnPropertyChanged(nameof(IsAllSelected));
         OnPropertyChanged(nameof(IsAnyDaySelected));
         OnPropertyChanged(nameof(IsAnyShotSelected));
     }
 
     private void OnDayPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (!_isSelectingAll)
+        if (sender is ShotDayRowViewModel { IsSelected: true } selectedDay)
         {
-            NotifySelectionChanged();
-        }
-    }
-
-    private void SetAllSelected(bool? value)
-    {
-        if (value is not { } isSelected)
-        {
-            return;
+            foreach (ShotDayRowViewModel day in Days.Where(day => day != selectedDay && day.IsSelected))
+            {
+                day.IsSelected = false;
+            }
         }
 
-        _isSelectingAll = true;
-
-        foreach (ShotDayRowViewModel day in Days)
-        {
-            day.IsSelected = isSelected;
-        }
-
-        _isSelectingAll = false;
         NotifySelectionChanged();
     }
 }
