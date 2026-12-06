@@ -19,12 +19,12 @@ internal static class SvgBuilder
 
     public static string BuildOverview(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
     {
-        return Build(shots, geometry, geometry.OverviewPelletRadius, false);
+        return Build(shots, geometry, false);
     }
 
     public static string BuildSeries(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
     {
-        return Build(shots, geometry, PelletRadius, true);
+        return Build(shots, geometry, true);
     }
 
     private static void AppendBackground(StringBuilder svg, ViewBox view, TargetGeometryModel geometry)
@@ -65,7 +65,7 @@ internal static class SvgBuilder
 
     private static void AppendRings(StringBuilder svg, ViewBox view, TargetGeometryModel geometry)
     {
-        foreach (double radius in geometry.RingRadii)
+        foreach (double radius in geometry.CircleRadii)
         {
             svg.Append(
                 $"<circle r='{Format(radius)}' fill='none' stroke='{Colors.TargetRing}' "
@@ -79,12 +79,7 @@ internal static class SvgBuilder
         }
     }
 
-    private static void AppendShots(
-        StringBuilder svg,
-        ViewBox view,
-        IEnumerable<ShotModel> shots,
-        double pelletRadius
-    )
+    private static void AppendShots(StringBuilder svg, ViewBox view, IEnumerable<ShotModel> shots)
     {
         foreach (ShotModel shot in shots.Where(shot => shot.Position is not null))
         {
@@ -92,19 +87,14 @@ internal static class SvgBuilder
 
             svg.Append(
                 $"<circle cx='{Format(position.HorizontalMillimeters)}' cy='{Format(-position.VerticalMillimeters)}' "
-                    + $"r='{Format(pelletRadius)}' fill='{Colors.GetPellet(shot.Rings)}' "
+                    + $"r='{Format(PelletRadius)}' fill='{Colors.GetPellet(shot.Rings)}' "
                     + $"fill-opacity='{Format(PelletOpacity)}' stroke='{Colors.White}' "
                     + $"stroke-width='{Format(view.Radius * 0.012)}'/>"
             );
         }
     }
 
-    private static string Build(
-        IReadOnlyCollection<ShotModel> shots,
-        TargetGeometryModel geometry,
-        double pelletRadius,
-        bool hasRingLabels
-    )
+    private static string Build(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry, bool hasRingLabels)
     {
         ViewBox view = new(GetViewRadius(shots, geometry));
         StringBuilder svg = new(
@@ -119,7 +109,7 @@ internal static class SvgBuilder
             AppendRingLabels(svg, geometry);
         }
 
-        AppendShots(svg, view, shots, pelletRadius);
+        AppendShots(svg, view, shots);
         AppendFrame(svg, view);
 
         return svg.ToString();

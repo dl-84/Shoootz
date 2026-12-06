@@ -2,11 +2,7 @@ namespace Shoootz.Models.ResultSheets.Common;
 
 internal class FieldRowStyleModel
 {
-    public static readonly FieldRowStyleModel Distribution = new()
-    {
-        HasContinuousLine = true,
-        LabelFontSize = 8,
-    };
+    public static readonly FieldRowStyleModel Distribution = new() { HasContinuousLine = true, LabelFontSize = 8 };
 
     public static readonly FieldRowStyleModel Summary = new()
     {

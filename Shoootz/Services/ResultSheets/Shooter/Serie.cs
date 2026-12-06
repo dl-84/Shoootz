@@ -17,12 +17,7 @@ internal static class Serie
 
     private const float TableBottomOffset = -5;
 
-    public static void Compose(
-        IContainer container,
-        SheetModel sheet,
-        SeriesModel series,
-        decimal? bestDistance
-    )
+    public static void Compose(IContainer container, SheetModel sheet, SeriesModel series, decimal? bestDistance)
     {
         container.Row(row =>
         {

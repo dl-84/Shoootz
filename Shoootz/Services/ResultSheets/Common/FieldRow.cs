@@ -13,11 +13,7 @@ internal static class FieldRow
 
     private const float RowHeightPadding = 4;
 
-    public static void Compose(
-        IContainer container,
-        IReadOnlyList<FieldModel> fields,
-        FieldRowStyleModel style
-    )
+    public static void Compose(IContainer container, IReadOnlyList<FieldModel> fields, FieldRowStyleModel style)
     {
         float headHeight = style.LabelFontSize + RowHeightPadding;
 

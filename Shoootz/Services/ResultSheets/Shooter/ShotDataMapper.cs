@@ -16,7 +16,10 @@ internal static class ShotDataMapper
 
     public static SheetModel? Map(ShooterModel shooter, IEnumerable<Models.Shot.ShotModel> shots)
     {
-        List<Models.Shot.ShotModel> validShots = [.. shots.Where(shot => shot.IsValid).OrderBy(shot => shot.ShotDateTime)];
+        List<Models.Shot.ShotModel> validShots =
+        [
+            .. shots.Where(shot => shot.IsValid).OrderBy(shot => shot.ShotDateTime),
+        ];
 
         if (validShots.Count == 0)
         {
