@@ -814,24 +814,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Double-click to edit.
-        /// </summary>
-        internal static string DoubleClickToEditTooltip {
-            get {
-                return ResourceManager.GetString("DoubleClickToEditTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Double-click to evaluate.
-        /// </summary>
-        internal static string DoubleClickToEvaluateTooltip {
-            get {
-                return ResourceManager.GetString("DoubleClickToEvaluateTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Edit.
         /// </summary>
         internal static string Edit {

@@ -29,9 +29,9 @@
                                   SecondaryActionTooltip="{common:Localization Evaluate}" />
 
         <controls:ShooterListControl Grid.Row="2"
+                                     IsSingleSelectVisible="True"
                                      Items="{Binding Shooters}"
                                      RowDoubleTapped="OnShooterRowDoubleTapped"
-                                     RowTooltip="{common:Localization DoubleClickToEvaluateTooltip}"
                                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}" />
 
     </Grid>

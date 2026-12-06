@@ -23,15 +23,15 @@ internal partial class ShooterListControl : UserControl
         bool
     >(nameof(IsMultiSelectVisible));
 
+    internal static readonly StyledProperty<bool> IsSingleSelectVisibleProperty = AvaloniaProperty.Register<
+        ShooterListControl,
+        bool
+    >(nameof(IsSingleSelectVisible));
+
     internal static readonly StyledProperty<IEnumerable?> ItemsProperty = AvaloniaProperty.Register<
         ShooterListControl,
         IEnumerable?
     >(nameof(Items));
-
-    internal static readonly StyledProperty<string?> RowTooltipProperty = AvaloniaProperty.Register<
-        ShooterListControl,
-        string?
-    >(nameof(RowTooltip));
 
     internal static readonly StyledProperty<ShooterRowViewModel?> SelectedItemProperty = AvaloniaProperty.Register<
         ShooterListControl,
@@ -58,16 +58,16 @@ internal partial class ShooterListControl : UserControl
         set => SetValue(IsMultiSelectVisibleProperty, value);
     }
 
+    internal bool IsSingleSelectVisible
+    {
+        get => GetValue(IsSingleSelectVisibleProperty);
+        set => SetValue(IsSingleSelectVisibleProperty, value);
+    }
+
     internal IEnumerable? Items
     {
         get => GetValue(ItemsProperty);
         set => SetValue(ItemsProperty, value);
-    }
-
-    internal string? RowTooltip
-    {
-        get => GetValue(RowTooltipProperty);
-        set => SetValue(RowTooltipProperty, value);
     }
 
     internal ShooterRowViewModel? SelectedItem

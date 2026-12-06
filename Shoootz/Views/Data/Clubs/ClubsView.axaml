@@ -82,11 +82,9 @@
                     </ListBox.Styles>
                     <ListBox.ItemTemplate>
                         <DataTemplate x:DataType="vm:ClubRowViewModel">
-                            <Grid Background="Transparent"
-                                  ColumnSpacing="{DynamicResource SpacingMedium}"
+                            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
                                   Height="40"
-                                  Margin="24,0"
-                                  ToolTip.Tip="{common:Localization DoubleClickToEditTooltip}">
+                                  Margin="24,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="40" />
                                     <ColumnDefinition SharedSizeGroup="ClubNumber"

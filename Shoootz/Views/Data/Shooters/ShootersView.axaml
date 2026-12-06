@@ -36,8 +36,7 @@
                                      IsAllSelected="{Binding IsAllSelected, Mode=TwoWay}"
                                      IsMultiSelectVisible="True"
                                      Items="{Binding Shooters}"
-                                     RowDoubleTapped="OnShooterRowDoubleTapped"
-                                     RowTooltip="{common:Localization DoubleClickToEditTooltip}" />
+                                     RowDoubleTapped="OnShooterRowDoubleTapped" />
 
     </Grid>
 </UserControl>

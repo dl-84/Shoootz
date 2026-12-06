@@ -19,9 +19,13 @@
             <Border BorderBrush="{DynamicResource BorderTableBrush}"
                     BorderThickness="0,0,0,1"
                     Padding="24,4">
-                <Grid ColumnDefinitions="Auto,*"
-                      ColumnSpacing="0"
+                <Grid ColumnSpacing="0"
                       Height="32">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="Selection"
+                                          Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
                     <CheckBox Grid.Column="0"
                               IsChecked="{Binding #Root.IsAllSelected, Mode=TwoWay}"
                               Margin="0,0,16,0"
@@ -78,14 +82,33 @@
                      ItemsSource="{Binding #Root.Items}"
                      Margin="0"
                      SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
+                <ListBox.Styles>
+                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+                    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter">
+                        <Setter Property="Background" Value="Transparent" />
+                    </Style>
+                    <Style Selector="ListBoxItem:selected TextBlock">
+                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+                    </Style>
+                </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ShooterRowViewModel">
-                        <Grid Background="Transparent"
-                              ColumnDefinitions="Auto,*"
-                              ColumnSpacing="0"
+                        <Grid ColumnSpacing="0"
                               Height="40"
-                              Margin="24,0"
-                              ToolTip.Tip="{Binding $parent[controls:ShooterListControl].RowTooltip}">
+                              Margin="24,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition SharedSizeGroup="Selection"
+                                                  Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <RadioButton Grid.Column="0"
+                                         IsChecked="{Binding $parent[ListBoxItem].IsSelected, Mode=OneWay}"
+                                         IsHitTestVisible="False"
+                                         Margin="0,0,16,0"
+                                         VerticalAlignment="Center"
+                                         IsVisible="{Binding $parent[controls:ShooterListControl].IsSingleSelectVisible}" />
                             <CheckBox Grid.Column="0"
                                       IsChecked="{Binding IsSelected}"
                                       Margin="0,0,16,0"
