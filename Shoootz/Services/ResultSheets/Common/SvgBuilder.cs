@@ -17,14 +17,20 @@ internal static class SvgBuilder
 
     private const double ViewMargin = 2.6;
 
-    public static string BuildOverview(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
+    public static string Build(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
     {
-        return Build(shots, geometry, false);
-    }
+        ViewBox view = new(GetViewRadius(shots, geometry));
+        StringBuilder svg = new(
+            $"<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='{view.Origin} {view.Origin} {view.Size} {view.Size}'>"
+        );
 
-    public static string BuildSeries(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry)
-    {
-        return Build(shots, geometry, true);
+        AppendBackground(svg, view, geometry);
+        AppendRings(svg, view, geometry);
+        AppendRingLabels(svg, geometry);
+        AppendShots(svg, view, shots);
+        AppendFrame(svg, view);
+
+        return svg.ToString();
     }
 
     private static void AppendBackground(StringBuilder svg, ViewBox view, TargetGeometryModel geometry)
@@ -53,13 +59,26 @@ internal static class SvgBuilder
 
     private static void AppendRingLabels(StringBuilder svg, TargetGeometryModel geometry)
     {
+        double baselineOffset = geometry.RingLabelSize * RingLabelBaselineOffset;
+
         foreach (RingLabelModel label in geometry.RingLabels)
         {
-            svg.Append(
-                $"<text x='0' y='{Format(label.Radius + (geometry.RingLabelSize * RingLabelBaselineOffset))}' "
-                    + $"font-family='Lato' font-size='{Format(geometry.RingLabelSize)}' text-anchor='middle' "
-                    + $"fill='{Colors.Muted}'>{label.Ring}</text>"
-            );
+            (double X, double Y)[] positions =
+            [
+                (0, label.Radius + baselineOffset),
+                (0, -label.Radius + baselineOffset),
+                (-label.Radius, baselineOffset),
+                (label.Radius, baselineOffset),
+            ];
+
+            foreach ((double x, double y) in positions)
+            {
+                svg.Append(
+                    $"<text x='{Format(x)}' y='{Format(y)}' font-family='Lato' "
+                        + $"font-size='{Format(geometry.RingLabelSize)}' text-anchor='middle' "
+                        + $"fill='{Colors.Muted}'>{label.Ring}</text>"
+                );
+            }
         }
     }
 
@@ -92,27 +111,6 @@ internal static class SvgBuilder
                     + $"stroke-width='{Format(view.Radius * 0.012)}'/>"
             );
         }
-    }
-
-    private static string Build(IReadOnlyCollection<ShotModel> shots, TargetGeometryModel geometry, bool hasRingLabels)
-    {
-        ViewBox view = new(GetViewRadius(shots, geometry));
-        StringBuilder svg = new(
-            $"<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='{view.Origin} {view.Origin} {view.Size} {view.Size}'>"
-        );
-
-        AppendBackground(svg, view, geometry);
-        AppendRings(svg, view, geometry);
-
-        if (hasRingLabels)
-        {
-            AppendRingLabels(svg, geometry);
-        }
-
-        AppendShots(svg, view, shots);
-        AppendFrame(svg, view);
-
-        return svg.ToString();
     }
 
     private static string Format(double value)

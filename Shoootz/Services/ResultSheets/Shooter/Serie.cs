@@ -36,7 +36,7 @@ internal static class Serie
 
                     if (sheet.TargetGeometry is { } geometry)
                     {
-                        target.Svg(SvgBuilder.BuildSeries(series.Shots, geometry));
+                        target.Svg(SvgBuilder.Build(series.Shots, geometry));
                     }
                 });
 

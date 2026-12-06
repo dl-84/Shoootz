@@ -30,7 +30,7 @@ internal static class Header
 
                 if (sheet.TargetGeometry is { } geometry)
                 {
-                    target.Svg(SvgBuilder.BuildOverview(shots, geometry));
+                    target.Svg(SvgBuilder.Build(shots, geometry));
                 }
 
                 row.RelativeItem()
