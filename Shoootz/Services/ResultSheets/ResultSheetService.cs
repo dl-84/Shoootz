@@ -13,6 +13,7 @@ namespace Shoootz.Services.ResultSheets;
 internal class ResultSheetService : IResultSheetService
 {
     private const int PageRasterDpi = 150;
+    private const int PrintRasterDpi = 300;
 
     public async Task<ResultSheetDocumentModel?> CreateShooterResultSheetAsync(
         ShooterModel shooter,
@@ -32,6 +33,10 @@ internal class ResultSheetService : IResultSheetService
 
             return new ResultSheetDocumentModel
             {
+                CreatePrintImagesAsync = () =>
+                    Task.Run<IReadOnlyList<byte[]>>(() =>
+                        [.. document.GenerateImages(new ImageGenerationSettings { RasterDpi = PrintRasterDpi })]
+                    ),
                 Images = [.. document.GenerateImages(new ImageGenerationSettings { RasterDpi = PageRasterDpi })],
                 Pdf = document.GeneratePdf(),
             };

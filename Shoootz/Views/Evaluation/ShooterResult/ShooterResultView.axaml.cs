@@ -110,6 +110,7 @@ public partial class ShooterResultView : UserControl
             Culture = LocalizationService.Instance.CurrentCulture,
             Document = documents.Pdf,
             Images = documents.Images,
+            PrintImagesProvider = documents.CreatePrintImagesAsync,
             Subject = $"{shooter.Lastname} {shooter.Firstname}",
         };
 
