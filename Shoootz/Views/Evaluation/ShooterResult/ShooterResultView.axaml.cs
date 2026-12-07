@@ -1,13 +1,15 @@
 using System;
-using System.ComponentModel;
-using System.Threading.Tasks;
+ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Media;
 using Controls.ContentDialog;
+using Controls.Viewer;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
+using Shoootz.Models.ResultSheets;
 using Shoootz.Models.Shooter;
 using Shoootz.ViewModels.Data.Shooters;
 using Shoootz.ViewModels.Evaluation.ShooterResult;
@@ -87,15 +89,32 @@ public partial class ShooterResultView : UserControl
                 }
             }
 
-            if (isEvaluating == true)
+            if (
+                isEvaluating == true
+                && await viewModel.CreateResultDocumentAsync(row.Shooter, shotSelection.SelectedShots) is { } document
+            )
             {
-                await viewModel.OpenResultSheetAsync(row.Shooter, shotSelection.SelectedShots);
+                OpenViewer(row.Shooter, document);
             }
         }
         finally
         {
             _isResultDialogOpen = false;
         }
+    }
+
+    private void OpenViewer(ShooterModel shooter, ResultSheetDocumentModel documents)
+    {
+        Viewer viewer = new()
+        {
+            Culture = LocalizationService.Instance.CurrentCulture,
+            Document = documents.Pdf,
+            Images = documents.Images,
+            Subject = $"{shooter.Lastname} {shooter.Firstname}",
+        };
+
+        viewer.OperationFailed += (_, exception) => OnErrorOccurred(exception.Message);
+        viewer.ShowOnScreenOf(TopLevel.GetTopLevel(this)!);
     }
 
     private async Task<bool?> ShowShotSelectionDetailDialogAsync(ShotSelectionDialogViewModel shotSelection)
@@ -105,25 +124,21 @@ public partial class ShooterResultView : UserControl
             DialogContent = new ShotSelectionDetailDialogView { DataContext = shotSelection },
             DialogTitle = LocalizationService.Instance[nameof(Messages.DetailSelection)],
             Height = 650,
-            IsSubmitEnabled = shotSelection.IsAnyShotSelected,
             SecondaryIcon = Application.Current?.FindResource("ArrowLeftOutlineIcon") as Geometry,
             SecondaryText = LocalizationService.Instance[nameof(Messages.Back)],
             SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
             Width = 1280,
         };
+
         dialog.SecondaryRequested += (_, _) => dialog.Close(false);
 
-        void UpdateButtonStates(object? sender, PropertyChangedEventArgs e)
-        {
-            dialog.IsSubmitEnabled = shotSelection.IsAnyShotSelected;
-        }
+        dialog.Bind(
+            ContentDialog.IsSubmitEnabledProperty,
+            new Binding(nameof(shotSelection.IsAnyShotSelected)) { Source = shotSelection }
+        );
 
-        shotSelection.PropertyChanged += UpdateButtonStates;
-        bool? result = await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
-        shotSelection.PropertyChanged -= UpdateButtonStates;
-
-        return result;
+        return await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
     }
 
     private async Task<bool?> ShowShotSelectionDialogAsync(ShotSelectionDialogViewModel shotSelection)
@@ -133,26 +148,25 @@ public partial class ShooterResultView : UserControl
             DialogContent = new ShotSelectionDialogView { DataContext = shotSelection },
             DialogTitle = LocalizationService.Instance[nameof(Messages.SelectShots)],
             Height = 432,
-            IsSecondaryEnabled = shotSelection.IsAnyDaySelected,
-            IsSubmitEnabled = shotSelection.IsAnyShotSelected,
             SecondaryIcon = Application.Current?.FindResource("FileTextOutlineIcon") as Geometry,
             SecondaryText = LocalizationService.Instance[nameof(Messages.Details)],
             SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
             Width = 560,
         };
+
         dialog.SecondaryRequested += (_, _) => dialog.Close(false);
 
-        void UpdateButtonStates(object? sender, PropertyChangedEventArgs e)
-        {
-            dialog.IsSecondaryEnabled = shotSelection.IsAnyDaySelected;
-            dialog.IsSubmitEnabled = shotSelection.IsAnyShotSelected;
-        }
+        dialog.Bind(
+            ContentDialog.IsSecondaryEnabledProperty,
+            new Binding(nameof(shotSelection.IsAnyDaySelected)) { Source = shotSelection }
+        );
 
-        shotSelection.PropertyChanged += UpdateButtonStates;
-        bool? result = await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
-        shotSelection.PropertyChanged -= UpdateButtonStates;
+        dialog.Bind(
+            ContentDialog.IsSubmitEnabledProperty,
+            new Binding(nameof(shotSelection.IsAnyShotSelected)) { Source = shotSelection }
+        );
 
-        return result;
+        return await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
     }
 }

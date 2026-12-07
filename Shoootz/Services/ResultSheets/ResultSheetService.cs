@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using QuestPDF.Fluent;
+using QuestPDF.Infrastructure;
+using Shoootz.Models.ResultSheets;
 using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
@@ -10,13 +12,29 @@ namespace Shoootz.Services.ResultSheets;
 
 internal class ResultSheetService : IResultSheetService
 {
-    public async Task<byte[]?> CreateShooterResultSheetAsync(ShooterModel shooter, IEnumerable<ShotModel> shots)
+    private const int PageRasterDpi = 150;
+
+    public async Task<ResultSheetDocumentModel?> CreateShooterResultSheetAsync(
+        ShooterModel shooter,
+        IEnumerable<ShotModel> shots
+    )
     {
         return await Task.Run(() =>
         {
             SheetModel? sheet = ShotDataMapper.Map(shooter, shots);
 
-            return sheet is null ? null : new Page(sheet).GeneratePdf();
+            if (sheet is null)
+            {
+                return null;
+            }
+
+            Page document = new(sheet);
+
+            return new ResultSheetDocumentModel
+            {
+                Images = [.. document.GenerateImages(new ImageGenerationSettings { RasterDpi = PageRasterDpi })],
+                Pdf = document.GeneratePdf(),
+            };
         });
     }
 }

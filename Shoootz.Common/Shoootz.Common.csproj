@@ -31,6 +31,7 @@
     <ProjectReference Include="..\..\Library\Avalonia\Controls\LicenseView\LicenseView.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\SelectDialog\SelectDialog.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\TextEditor\TextEditor.csproj" />
+    <ProjectReference Include="..\..\Library\Avalonia\Controls\Viewer\Viewer.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\WaitingDialog\WaitingDialog.csproj" />
     <ProjectReference Include="..\..\Library\C#\Result\Result.csproj" />
     <ProjectReference Include="..\..\Library\C#\SettingsStore\SettingsStore.csproj" />

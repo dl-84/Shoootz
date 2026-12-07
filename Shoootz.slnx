@@ -23,6 +23,7 @@
     <Project Path="../Library/Avalonia/Controls/SelectDialog/SelectDialog.csproj" />
     <Project Path="../Library/Avalonia/Controls/SiteActionBar/SiteActionBar.csproj" />
     <Project Path="../Library/Avalonia/Controls/TextEditor/TextEditor.csproj" />
+    <Project Path="../Library/Avalonia/Controls/Viewer/Viewer.csproj" />
     <Project Path="../Library/Avalonia/Controls/WaitingDialog/WaitingDialog.csproj" />
   </Folder>
 </Solution>

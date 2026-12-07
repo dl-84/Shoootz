@@ -16,6 +16,7 @@
         Title="Shoootz"
         Width="1366"
         WindowDecorations="Full"
+        WindowStartupLocation="CenterScreen"
         d:DesignHeight="768"
         d:DesignWidth="1366"
         mc:Ignorable="d">

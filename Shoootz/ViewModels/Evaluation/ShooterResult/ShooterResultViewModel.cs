@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Globalization;
-using System.IO;
+ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Collections;
@@ -12,6 +10,7 @@ using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Extensions;
 using Shoootz.Models.Error;
+using Shoootz.Models.ResultSheets;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
 using Shoootz.Services.ResultSheets;
@@ -54,26 +53,27 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
         );
     }
 
-    public async Task OpenResultSheetAsync(ShooterModel shooter, IEnumerable<ShotModel> shots)
+    public async Task<ResultSheetDocumentModel?> CreateResultDocumentAsync(
+        ShooterModel shooter,
+        IEnumerable<ShotModel> shots
+    )
     {
         try
         {
-            byte[]? document = await _resultSheetService.CreateShooterResultSheetAsync(shooter, shots);
+            ResultSheetDocumentModel? file = await _resultSheetService.CreateShooterResultSheetAsync(shooter, shots);
 
-            if (document is null)
+            if (file is null)
             {
                 ErrorOccurred?.Invoke(LocalizationService.Instance[nameof(Messages.ResultSheetNoValidShots)]);
-                return;
             }
 
-            DeleteOldResultSheets();
-            string path = Path.Combine(Path.GetTempPath(), $"Shoootz_{Guid.NewGuid():N}.pdf");
-            await File.WriteAllBytesAsync(path, document);
-            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+            return file;
         }
         catch (Exception exception)
         {
             ErrorOccurred?.Invoke(exception.Message);
+
+            return null;
         }
     }
 
@@ -88,20 +88,6 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
                 .Birthyear.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase)
             || EnumConverter.ToDisplayText(shooter.Gender).Contains(searchText, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static void DeleteOldResultSheets()
-    {
-        foreach (string path in Directory.EnumerateFiles(Path.GetTempPath(), "Shoootz_*.pdf"))
-        {
-            try
-            {
-                File.Delete(path);
-            }
-            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
-            {
-            }
-        }
     }
 
     private async Task LoadShootersAsync()
