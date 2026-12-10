@@ -82,6 +82,28 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
             ),
         ];
 
+        // Lato is embedded in Shoootz only, so the Bridge must not list it.
+        if (assembly.GetName().Name == "Shoootz")
+        {
+            using (Stream stream = assembly.GetManifestResourceStream("Shoootz.Fonts.Lato-OFL.txt")!)
+            {
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    packages.Add(
+                        new PackageModel(
+                            "Lato",
+                            "2.015",
+                            "SIL Open Font License 1.1",
+                            null,
+                            reader.ReadToEnd(),
+                            "Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name \"Lato\"",
+                            "https://www.latofonts.com"
+                        )
+                    );
+                }
+            }
+        }
+
         string? resourceName = assembly
             .GetManifestResourceNames()
             .FirstOrDefault(name => name.EndsWith(LicensesFileName));

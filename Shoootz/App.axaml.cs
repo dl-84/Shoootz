@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Avalonia.Markup.Xaml;
 using Controls.LicenseView.Models;
 using Microsoft.Extensions.DependencyInjection;
+using QuestPDF.Drawing;
 using QuestPDF.Infrastructure;
 using SettingsStore;
 using SettingsStore.Types;
@@ -50,6 +51,8 @@ public class App : AppBase
     public override void OnFrameworkInitializationCompleted()
     {
         QuestPDF.Settings.License = LicenseType.Community;
+        FontManager.RegisterFontFromEmbeddedResource("Shoootz.Fonts.Lato-Regular.ttf");
+        FontManager.RegisterFontFromEmbeddedResource("Shoootz.Fonts.Lato-SemiBold.ttf");
         IServiceProvider serviceProvider = InitServiceProvider();
         InitLocalization(serviceProvider);
         MainWindowViewModel mainWindowViewModel = serviceProvider.GetRequiredService<MainWindowViewModel>();

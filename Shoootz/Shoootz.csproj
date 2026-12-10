@@ -18,6 +18,9 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-OFL.txt" LogicalName="Shoootz.Fonts.Lato-OFL.txt" />
+    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-Regular.ttf" LogicalName="Shoootz.Fonts.Lato-Regular.ttf" />
+    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-SemiBold.ttf" LogicalName="Shoootz.Fonts.Lato-SemiBold.ttf" />
     <EmbeddedResource Include="Resources\Licenses\licenses.json" />
     <EmbeddedResource Include="..\LICENSE" LogicalName="Shoootz.LICENSE" />
     <AdditionalFiles Include="..\stylecop.json" />
@@ -103,4 +106,10 @@
   <ItemGroup>
     <Folder Include="Models\Shot\" />
   </ItemGroup>
+
+  <Target Name="ExcludeQuestPdfDefaultFonts" BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <None Remove="@(None)" Condition="'%(Filename)%(Extension)' == 'questpdf_fonts_lato.br'" />
+    </ItemGroup>
+  </Target>
 </Project>
