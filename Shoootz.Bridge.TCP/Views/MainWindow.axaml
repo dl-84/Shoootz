@@ -9,7 +9,7 @@
         ExtendClientAreaToDecorationsHint="{OnPlatform Default=True,
                                                        Linux=False}"
         Height="477"
-        Icon="/Assets/Logo.png"
+        Icon="/Assets/Logo.ico"
         Title="Shoootz TCP Bridge"
         Width="960"
         WindowDecorations="Full"

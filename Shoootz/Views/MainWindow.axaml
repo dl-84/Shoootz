@@ -10,7 +10,7 @@
         ExtendClientAreaToDecorationsHint="{OnPlatform Default=True,
                                                        Linux=False}"
         Height="768"
-        Icon="/Assets/Logo/Logo.png"
+        Icon="/Assets/Logo/Logo.ico"
         MinHeight="768"
         MinWidth="1366"
         Title="Shoootz"
