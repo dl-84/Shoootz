@@ -89,7 +89,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
     public async Task ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
     {
-        if (string.IsNullOrWhiteSpace(shooter.Id) || string.IsNullOrWhiteSpace(shooter.Lastname))
+        if ((!isNew && string.IsNullOrWhiteSpace(shooter.Id)) || string.IsNullOrWhiteSpace(shooter.Lastname))
         {
             return;
         }
@@ -104,11 +104,6 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
                 return Task.CompletedTask;
             }
         );
-    }
-
-    public async Task<string> GenerateShooterIdAsync()
-    {
-        return await _storeService.GenerateShooterIdAsync();
     }
 
     public async Task<List<string>> GetClubNamesAsync()

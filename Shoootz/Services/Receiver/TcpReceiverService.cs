@@ -13,7 +13,7 @@ namespace Shoootz.Services.Receiver;
 
 internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : ReceiverServiceBase
 {
-    private const int ConnectTimeoutMilliseconds = 3000;
+    private const int ConnectTimeoutMilliseconds = 5000;
 
     private TcpClient? _client;
 

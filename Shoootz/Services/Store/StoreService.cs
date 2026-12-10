@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -32,6 +33,8 @@ internal class StoreService(
     IShotChecksumService shotChecksumService
 ) : IStoreService
 {
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
+
     public event EventHandler? ConnectionChanged;
 
     public string DbVersion { get; private set; } = "N/A";
@@ -185,27 +188,6 @@ internal class StoreService(
 
             return Unit.Value;
         });
-
-    public async Task<string> GenerateShooterIdAsync()
-    {
-        await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
-        {
-            List<string> existingIds = await context
-                .Shooters.Where(shooter => shooter.Id.StartsWith("M"))
-                .Select(shooter => shooter.Id)
-                .ToListAsync()
-                .ConfigureAwait(false);
-
-            // IDs without a number after the "M" count as 0, so they never raise the maximum.
-            int nextNumber =
-                existingIds
-                    .Select(id => int.TryParse(id.AsSpan(1), out int number) ? number : 0)
-                    .DefaultIfEmpty(0)
-                    .Max() + 1;
-
-            return $"M{nextNumber}";
-        }
-    }
 
     public Task<Result<List<ClubModel>, StoreReadErrorModel>> GetClubsAsync() =>
         ReadAsync<List<ClubModel>>(async context =>
@@ -412,20 +394,39 @@ internal class StoreService(
             return Unit.Value;
         });
 
-    public Task<Result<Unit, StoreSaveErrorModel>> SaveShooterAsync(ShooterModel shooter, bool isNew) =>
-        SaveAsync(async context =>
+    public Task<Result<Unit, StoreSaveErrorModel>> SaveShooterAsync(ShooterModel shooter, bool isNew)
+    {
+        return SaveAsync(async context =>
         {
             ClubEntity? club = await FindOrCreateClubAsync(context, shooter.Club).ConfigureAwait(false);
-            ShooterEntity? entity = await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
+            ShooterEntity? entity = isNew ? null : await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
 
-            if (isNew && entity is not null)
+            bool isDuplicate = await context
+                .Shooters.AnyAsync(other =>
+                    other.Firstname == shooter.Firstname
+                    && other.Lastname == shooter.Lastname
+                    && other.Birthyear == shooter.Birthyear
+                    && other.Id != shooter.Id
+                )
+                .ConfigureAwait(false);
+
+            if (isDuplicate)
             {
-                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel($"Shooter {shooter.Id} already exists."));
+                return new Error<StoreSaveErrorModel>(
+                    new StoreSaveErrorModel(
+                        string.Format(
+                            LocalizationService.Instance[nameof(Messages.ShooterAlreadyExists)],
+                            shooter.Firstname,
+                            shooter.Lastname,
+                            shooter.Birthyear
+                        )
+                    )
+                );
             }
 
             if (entity is null)
             {
-                entity = new ShooterEntity { Id = shooter.Id! };
+                entity = new ShooterEntity { Id = await GenerateShooterIdAsync(context).ConfigureAwait(false) };
                 context.Shooters.Add(entity);
             }
 
@@ -445,6 +446,7 @@ internal class StoreService(
             await context.SaveChangesAsync().ConfigureAwait(false);
             return Unit.Value;
         });
+    }
 
     public Task<Result<Unit, StoreSaveErrorModel>> SaveShotAsync(ShotModel shot) =>
         SaveAsync(async context =>
@@ -520,6 +522,19 @@ internal class StoreService(
         }
 
         return entity;
+    }
+
+    private static async Task<string> GenerateShooterIdAsync(AppDbContext context)
+    {
+        List<string> existingIds = await context
+            .Shooters.Select(shooter => shooter.Id)
+            .ToListAsync()
+            .ConfigureAwait(false);
+
+        int nextNumber =
+            existingIds.Select(id => int.TryParse(id, out int number) ? number : 0).DefaultIfEmpty(0).Max() + 1;
+
+        return nextNumber.ToString(CultureInfo.InvariantCulture);
     }
 
     private static string GetFullMessage(Exception exception)
@@ -644,17 +659,29 @@ internal class StoreService(
 
     private async Task<ShooterEntity?> FindOrCreateShooterAsync(AppDbContext context, ShooterModel? shooter)
     {
-        if (shooter?.Id is null)
+        if (shooter is null)
         {
             return null;
         }
 
-        ShooterEntity? entity = await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
+        ShooterEntity? entity = shooter.Id is null
+            ? await context
+                .Shooters.FirstOrDefaultAsync(other =>
+                    other.Firstname == shooter.Firstname
+                    && other.Lastname == shooter.Lastname
+                    && other.Birthyear == shooter.Birthyear
+                )
+                .ConfigureAwait(false)
+            : await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
         ClubEntity? club = await FindOrCreateClubAsync(context, shooter.Club).ConfigureAwait(false);
 
         if (entity is null)
         {
-            entity = new ShooterEntity { Gender = MapToGenderStore(shooter.Gender), Id = shooter.Id };
+            entity = new ShooterEntity
+            {
+                Gender = MapToGenderStore(shooter.Gender),
+                Id = shooter.Id ?? await GenerateShooterIdAsync(context).ConfigureAwait(false),
+            };
             context.Shooters.Add(entity);
         }
 
@@ -692,9 +719,6 @@ internal class StoreService(
         }
     }
 
-    /// <summary>
-    /// Recomputes the checksums of all saved shots of a shooter, because the shooter's name is part of the hash.
-    /// </summary>
     private async Task RefreshShooterChecksumsAsync(AppDbContext context, string shooterId)
     {
         List<ShotEntity> shots = await context
@@ -713,6 +737,8 @@ internal class StoreService(
         Func<AppDbContext, Task<Result<Unit, StoreSaveErrorModel>>> operation
     )
     {
+        await _saveLock.WaitAsync().ConfigureAwait(false);
+
         try
         {
             await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
@@ -723,6 +749,10 @@ internal class StoreService(
         catch (Exception exception)
         {
             return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel(GetFullMessage(exception)));
+        }
+        finally
+        {
+            _saveLock.Release();
         }
     }
 }

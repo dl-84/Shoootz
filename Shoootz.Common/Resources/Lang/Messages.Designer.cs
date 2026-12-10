@@ -85,7 +85,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add shooter (ID - {0}).
+        ///   Looks up a localized string similar to Add shooter.
         /// </summary>
         internal static string AddShooterTitle {
             get {
@@ -1566,6 +1566,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Shooter {
             get {
                 return ResourceManager.GetString("Shooter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A shooter named {0} {1} ({2}) already exists..
+        /// </summary>
+        internal static string ShooterAlreadyExists {
+            get {
+                return ResourceManager.GetString("ShooterAlreadyExists", resourceCulture);
             }
         }
         

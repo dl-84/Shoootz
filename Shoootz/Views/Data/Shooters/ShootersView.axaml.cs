@@ -169,15 +169,12 @@ public partial class ShootersView : UserControl
     {
         bool isEdit = shooter is not null;
 
-        Task<string> idTask = isEdit ? Task.FromResult(shooter!.Id!) : viewModel.GenerateShooterIdAsync();
-        Task<List<string>> clubNamesTask = viewModel.GetClubNamesAsync();
+        List<string> clubNames = await viewModel.GetClubNamesAsync();
 
-        await Task.WhenAll(idTask, clubNamesTask);
-
-        ShooterModel editingShooter = shooter ?? new ShooterModel { Id = idTask.Result };
+        ShooterModel editingShooter = shooter ?? new ShooterModel();
 
         ShooterEditDialogView editView = new();
-        editView.SetClubOptions(clubNamesTask.Result);
+        editView.SetClubOptions(clubNames);
         editView.LoadShooter(editingShooter);
 
         bool? result = await DialogService.ShowAsync(this, window =>

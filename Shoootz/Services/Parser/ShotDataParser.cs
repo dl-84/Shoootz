@@ -64,7 +64,6 @@ internal class ShotDataParser : IShotDataParser
             Birthyear = disagShooter.Birthyear,
             Club = disagShooter.Club?.Name,
             Firstname = disagShooter.Firstname,
-            Id = disagShooter.Identification,
             Gender = GenderType.Male, // Hardcoded because the UDP data don't contain this data field.
             Lastname = disagShooter.Lastname,
             Startnumber = disagShooter.Startnumber,

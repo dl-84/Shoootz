@@ -35,8 +35,6 @@ internal interface IStoreService
 
     Task<Result<Unit, StoreSaveErrorModel>> EditShotAsync(ShotModel shot);
 
-    Task<string> GenerateShooterIdAsync();
-
     Task<Result<List<ClubModel>, StoreReadErrorModel>> GetClubsAsync();
 
     Task<DbStatusType> GetDbStatusAsync();

@@ -32,6 +32,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             entity.HasKey(shooter => shooter.Id);
             entity
+                .HasIndex(shooter => new
+                {
+                    shooter.Firstname,
+                    shooter.Lastname,
+                    shooter.Birthyear,
+                })
+                .IsUnique();
+            entity
                 .HasMany(shooter => shooter.Shots)
                 .WithOne(shot => shot.Shooter)
                 .HasForeignKey(shot => shot.ShooterId);

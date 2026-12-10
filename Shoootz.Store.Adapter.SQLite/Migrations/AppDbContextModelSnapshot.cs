@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205125406_MakeShotDistanceNullable";
+    public override string LastMigrationId => "20261210152159_AddShooterUniqueName";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -78,6 +78,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("ClubId");
+
+                b.HasIndex("Firstname", "Lastname", "Birthyear")
+                    .IsUnique();
 
                 b.ToTable("Shooters");
             });
