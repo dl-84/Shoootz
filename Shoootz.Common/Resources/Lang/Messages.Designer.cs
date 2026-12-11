@@ -814,7 +814,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit shooter (ID - {0}).
+        ///   Looks up a localized string similar to Edit shooter.
         /// </summary>
         internal static string EditShooterTitle {
             get {

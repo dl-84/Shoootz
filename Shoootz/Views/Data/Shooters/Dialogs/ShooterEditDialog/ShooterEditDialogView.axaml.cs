@@ -26,21 +26,21 @@ public partial class ShooterEditDialogView : UserControl
 
     internal event EventHandler? ValidityChanged;
 
-    internal bool IsValid
+    internal bool IsValid =>
+        IsBirthyearValid
+        && ClubComboBox.SelectedItem is string
+        && !string.IsNullOrWhiteSpace(FirstnameField.Text)
+        && !string.IsNullOrWhiteSpace(LastnameField.Text);
+
+    private bool IsBirthyearValid
     {
         get
         {
             int currentYear = DateTime.Now.Year;
 
-            bool isBirthyearValid =
-                int.TryParse(BirthyearField.Text, out int birthyear)
+            return int.TryParse(BirthyearField.Text, out int birthyear)
                 && birthyear >= currentYear - 100
                 && birthyear <= currentYear;
-
-            return isBirthyearValid
-                && ClubComboBox.SelectedItem is string
-                && !string.IsNullOrWhiteSpace(FirstnameField.Text)
-                && !string.IsNullOrWhiteSpace(LastnameField.Text);
         }
     }
 
@@ -78,6 +78,44 @@ public partial class ShooterEditDialogView : UserControl
         ClubComboBox.ItemsSource = clubNames;
     }
 
+    private void FocusInitialControl()
+    {
+        if (_shooterId is not null)
+        {
+            if (string.IsNullOrWhiteSpace(LastnameField.Text))
+            {
+                LastnameField.FocusInput();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(FirstnameField.Text))
+            {
+                FirstnameField.FocusInput();
+                return;
+            }
+
+            if (!IsBirthyearValid)
+            {
+                BirthyearField.FocusInput();
+                return;
+            }
+
+            if (ClubComboBox.SelectedItem is not string)
+            {
+                ClubComboBox.Focus(NavigationMethod.Tab);
+                return;
+            }
+        }
+
+        RadioButton selectedRadioButton = GetSelectedGender() switch
+        {
+            GenderType.Female => FemaleRadioButton,
+            GenderType.Diverse => DiverseRadioButton,
+            _ => MaleRadioButton,
+        };
+        selectedRadioButton.Focus(NavigationMethod.Tab);
+    }
+
     private GenderType GetSelectedGender()
     {
         if (FemaleRadioButton.IsChecked == true)
@@ -85,12 +123,7 @@ public partial class ShooterEditDialogView : UserControl
             return GenderType.Female;
         }
 
-        if (DiverseRadioButton.IsChecked == true)
-        {
-            return GenderType.Diverse;
-        }
-
-        return GenderType.Male;
+        return DiverseRadioButton.IsChecked == true ? GenderType.Diverse : GenderType.Male;
     }
 
     private void OnClubSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -108,6 +141,6 @@ public partial class ShooterEditDialogView : UserControl
 
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
-        MaleRadioButton.Focus(NavigationMethod.Tab);
+        FocusInitialControl();
     }
 }

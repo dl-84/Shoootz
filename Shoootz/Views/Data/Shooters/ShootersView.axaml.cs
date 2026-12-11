@@ -182,12 +182,9 @@ public partial class ShootersView : UserControl
             ContentDialog dialog = new()
             {
                 DialogContent = editView,
-                DialogTitle = string.Format(
-                    LocalizationService.Instance[
-                        isEdit ? nameof(Messages.EditShooterTitle) : nameof(Messages.AddShooterTitle)
-                    ],
-                    editingShooter.Id
-                ),
+                DialogTitle = LocalizationService.Instance[
+                    isEdit ? nameof(Messages.EditShooterTitle) : nameof(Messages.AddShooterTitle)
+                ],
                 IsSubmitEnabled = editView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitAction = () => viewModel.ExecuteSaveShooterAsync(editView.BuildShooter(), !isEdit),
