@@ -23,17 +23,25 @@
                              Content="{common:Localization GenderDiverse}"
                              GroupName="Gender" />
             </Grid>
+            <TextBlock Grid.Column="1"
+                       Classes="caption"
+                       FontSize="{DynamicResource FontSizeSmall}"
+                       HorizontalAlignment="Right"
+                       Text="{common:Localization RequiredFieldsHint}"
+                       VerticalAlignment="Top" />
         </Grid>
 
         <Grid ColumnDefinitions="*,*"
               ColumnSpacing="12">
             <ff:FormFieldControl x:Name="LastnameField"
                                  Grid.Column="0"
+                                 IsRequired="True"
                                  Label="{common:Localization Lastname}"
                                  MaxLength="100" />
 
             <ff:FormFieldControl x:Name="FirstnameField"
                                  Grid.Column="1"
+                                 IsRequired="True"
                                  Label="{common:Localization Firstname}"
                                  MaxLength="100" />
         </Grid>
@@ -43,19 +51,22 @@
             <ff:FormFieldControl x:Name="BirthyearField"
                                  Grid.Column="0"
                                  AllowedPattern="[0-9]"
+                                 IsRequired="True"
                                  Label="{common:Localization Birthyear}"
                                  MaxLength="4" />
 
             <StackPanel Grid.Column="1"
-                        Spacing="{DynamicResource SpacingXSmall}">
-                <TextBlock Classes="label"
-                           Text="{common:Localization Club}" />
+                        Spacing="4">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="2">
+                    <TextBlock Classes="label"
+                               Text="{common:Localization Club}" />
+                    <TextBlock Classes="label required-marker"
+                               Text="*" />
+                </StackPanel>
                 <ComboBox x:Name="ClubComboBox"
                           HorizontalAlignment="Stretch"
                           Width="NaN" />
-                <TextBlock x:Name="ClubErrorText"
-                           Classes="hint-error"
-                           IsVisible="False" />
             </StackPanel>
         </Grid>
     </StackPanel>

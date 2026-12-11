@@ -413,14 +413,7 @@ internal class StoreService(
             if (isDuplicate)
             {
                 return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel(
-                        string.Format(
-                            LocalizationService.Instance[nameof(Messages.ShooterAlreadyExists)],
-                            shooter.Firstname,
-                            shooter.Lastname,
-                            shooter.Birthyear
-                        )
-                    )
+                    new StoreSaveErrorModel(LocalizationService.Instance[nameof(Messages.ShooterAlreadyExists)])
                 );
             }
 

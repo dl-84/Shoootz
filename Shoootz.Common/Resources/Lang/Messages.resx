@@ -31,7 +31,7 @@
     <value>Danger zone</value>
   </data>
   <data name="ShooterAlreadyExists" xml:space="preserve">
-    <value>A shooter named {0} {1} ({2}) already exists.</value>
+    <value>The shooter already exists</value>
   </data>
   <data name="ShooterResult" xml:space="preserve">
     <value>Shooter</value>
@@ -435,6 +435,9 @@
   </data>
   <data name="RelayedPackets" xml:space="preserve">
     <value>Relayed Packets</value>
+  </data>
+  <data name="RequiredFieldsHint" xml:space="preserve">
+    <value>* Required field</value>
   </data>
   <data name="UdpPort" xml:space="preserve">
     <value>UDP Port</value>

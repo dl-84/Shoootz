@@ -1,10 +1,11 @@
 using System;
 using System.Collections.Generic;
+using Avalonia;
 using Avalonia.Controls;
-using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.Localization;
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Controls.FormField;
 using Shoootz.Models.Shooter;
-using Shoootz.Views.Extensions;
 
 namespace Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
 
@@ -16,6 +17,31 @@ public partial class ShooterEditDialogView : UserControl
     public ShooterEditDialogView()
     {
         InitializeComponent();
+        Loaded += OnLoaded;
+        BirthyearField.PropertyChanged += OnFieldPropertyChanged;
+        ClubComboBox.SelectionChanged += OnClubSelectionChanged;
+        FirstnameField.PropertyChanged += OnFieldPropertyChanged;
+        LastnameField.PropertyChanged += OnFieldPropertyChanged;
+    }
+
+    internal event EventHandler? ValidityChanged;
+
+    internal bool IsValid
+    {
+        get
+        {
+            int currentYear = DateTime.Now.Year;
+
+            bool isBirthyearValid =
+                int.TryParse(BirthyearField.Text, out int birthyear)
+                && birthyear >= currentYear - 100
+                && birthyear <= currentYear;
+
+            return isBirthyearValid
+                && ClubComboBox.SelectedItem is string
+                && !string.IsNullOrWhiteSpace(FirstnameField.Text)
+                && !string.IsNullOrWhiteSpace(LastnameField.Text);
+        }
     }
 
     internal ShooterModel BuildShooter()
@@ -52,46 +78,6 @@ public partial class ShooterEditDialogView : UserControl
         ClubComboBox.ItemsSource = clubNames;
     }
 
-    internal bool Validate()
-    {
-        int currentYear = DateTime.Now.Year;
-
-        bool isBirthyearValid =
-            int.TryParse(BirthyearField.Text, out int birthyear)
-            && birthyear >= currentYear - 100
-            && birthyear <= currentYear;
-
-        bool isFirstnameValid = FirstnameField.SetError(
-            !string.IsNullOrWhiteSpace(FirstnameField.Text),
-            nameof(Messages.FirstnameRequiredMessage)
-        );
-
-        bool isLastnameValid = LastnameField.SetError(
-            !string.IsNullOrWhiteSpace(LastnameField.Text),
-            nameof(Messages.LastnameRequiredMessage)
-        );
-
-        isBirthyearValid = BirthyearField.SetError(isBirthyearValid, nameof(Messages.BirthyearInvalidMessage));
-
-        bool isClubValid = ValidateComboBox(
-            ClubComboBox,
-            ClubErrorText,
-            ClubComboBox.SelectedItem is string,
-            nameof(Messages.ClubRequiredMessage)
-        );
-
-        return isFirstnameValid && isLastnameValid && isBirthyearValid && isClubValid;
-    }
-
-    private static bool ValidateComboBox(ComboBox comboBox, TextBlock errorText, bool isValid, string messageKey)
-    {
-        comboBox.Classes.Set("error", !isValid);
-        errorText.Text = isValid ? null : LocalizationService.Instance[messageKey];
-        errorText.IsVisible = !isValid;
-
-        return isValid;
-    }
-
     private GenderType GetSelectedGender()
     {
         if (FemaleRadioButton.IsChecked == true)
@@ -105,5 +91,23 @@ public partial class ShooterEditDialogView : UserControl
         }
 
         return GenderType.Male;
+    }
+
+    private void OnClubSelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        ValidityChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void OnFieldPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == FormFieldControl.TextProperty)
+        {
+            ValidityChanged?.Invoke(this, EventArgs.Empty);
+        }
+    }
+
+    private void OnLoaded(object? sender, RoutedEventArgs e)
+    {
+        MaleRadioButton.Focus(NavigationMethod.Tab);
     }
 }

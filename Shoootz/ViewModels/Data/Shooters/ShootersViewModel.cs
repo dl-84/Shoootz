@@ -87,23 +87,23 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
         await LoadShootersAsync();
     }
 
-    public async Task ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
+    public async Task<string?> ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
     {
         if ((!isNew && string.IsNullOrWhiteSpace(shooter.Id)) || string.IsNullOrWhiteSpace(shooter.Lastname))
         {
-            return;
+            return null;
         }
 
         Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveShooterAsync(shooter, isNew);
 
-        await result.Match(
-            async _ => await LoadShootersAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is null)
+        {
+            await LoadShootersAsync();
+        }
+
+        return errorMessage;
     }
 
     public async Task<List<string>> GetClubNamesAsync()

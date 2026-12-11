@@ -1246,6 +1246,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to * Required field.
+        /// </summary>
+        internal static string RequiredFieldsHint {
+            get {
+                return ResourceManager.GetString("RequiredFieldsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restart.
         /// </summary>
         internal static string Restart {
@@ -1651,7 +1660,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to A shooter named {0} {1} ({2}) already exists..
+        ///   Looks up a localized string similar to The shooter already exists.
         /// </summary>
         internal static string ShooterAlreadyExists {
             get {

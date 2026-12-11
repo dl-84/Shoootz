@@ -177,8 +177,9 @@ public partial class ShootersView : UserControl
         editView.SetClubOptions(clubNames);
         editView.LoadShooter(editingShooter);
 
-        bool? result = await DialogService.ShowAsync(this, window =>
-            new ContentDialog
+        await DialogService.ShowAsync(this, window =>
+        {
+            ContentDialog dialog = new()
             {
                 DialogContent = editView,
                 DialogTitle = string.Format(
@@ -187,17 +188,20 @@ public partial class ShootersView : UserControl
                     ],
                     editingShooter.Id
                 ),
+                IsSubmitEnabled = editView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitAction = () => viewModel.ExecuteSaveShooterAsync(editView.BuildShooter(), !isEdit),
                 SubmitIcon =
                     Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
                 SubmitText = LocalizationService.Instance[isEdit ? nameof(Messages.Save) : nameof(Messages.Add)],
-                SubmitValidator = editView.Validate,
-            }.ShowDialog<bool?>(window)
-        );
+            };
+            editView.ValidityChanged += (_, _) =>
+            {
+                dialog.ErrorText = null;
+                dialog.IsSubmitEnabled = editView.IsValid;
+            };
 
-        if (result is true)
-        {
-            await viewModel.ExecuteSaveShooterAsync(editView.BuildShooter(), !isEdit);
-        }
+            return dialog.ShowDialog<bool?>(window);
+        });
     }
 }
