@@ -520,6 +520,11 @@ internal class StoreService(
 
             context.ShotInfos.Add(entity);
         }
+         else
+        {
+            entity.MenuItemName = shotInfo.MenuItemName;
+            entity.MenuPointName = shotInfo.MenuPointName;
+        }
 
         return entity;
     }

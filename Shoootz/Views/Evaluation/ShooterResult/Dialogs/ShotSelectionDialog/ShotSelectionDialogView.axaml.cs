@@ -1,8 +1,6 @@
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.VisualTree;
 using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 
 namespace Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
@@ -13,17 +11,27 @@ public partial class ShotSelectionDialogView : UserControl
     public ShotSelectionDialogView()
     {
         InitializeComponent();
-        DaysListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        DaysScrollViewer.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+    }
+
+    private static bool ToggleRow(object? source)
+    {
+        if ((source as Control)?.DataContext is not ShotDisciplineRowViewModel row)
+        {
+            return false;
+        }
+
+        row.IsSelected = !row.IsSelected;
+        return true;
     }
 
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
-        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShotDayRowViewModel row })
+        if (!ToggleRow(e.Source))
         {
             return;
         }
 
-        row.IsSelected = true;
         e.Handled = true;
     }
 }

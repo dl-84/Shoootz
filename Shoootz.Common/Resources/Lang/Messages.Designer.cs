@@ -193,15 +193,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Back.
-        /// </summary>
-        internal static string Back {
-            get {
-                return ResourceManager.GetString("Back", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Birth year.
         /// </summary>
         internal static string Birthyear {
@@ -688,20 +679,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Details.
+        ///   Looks up a localized string similar to Discipline.
         /// </summary>
-        internal static string Details {
+        internal static string Discipline {
             get {
-                return ResourceManager.GetString("Details", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Detail selection.
-        /// </summary>
-        internal static string DetailSelection {
-            get {
-                return ResourceManager.GetString("DetailSelection", resourceCulture);
+                return ResourceManager.GetString("Discipline", resourceCulture);
             }
         }
         
@@ -1120,6 +1102,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No discipline.
+        /// </summary>
+        internal static string NoDiscipline {
+            get {
+                return ResourceManager.GetString("NoDiscipline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to not available.
         /// </summary>
         internal static string NotAvailable {
@@ -1287,6 +1278,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ResultSheetBestDistance {
             get {
                 return ResourceManager.GetString("ResultSheetBestDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Competition.
+        /// </summary>
+        internal static string ResultSheetCompetition {
+            get {
+                return ResourceManager.GetString("ResultSheetCompetition", resourceCulture);
             }
         }
         

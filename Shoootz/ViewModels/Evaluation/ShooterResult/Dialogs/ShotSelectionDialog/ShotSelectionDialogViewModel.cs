@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Models.Shot;
-using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 
@@ -13,54 +12,74 @@ internal class ShotSelectionDialogViewModel : ObservableObject
     public ShotSelectionDialogViewModel(IEnumerable<ShotModel> shots)
     {
         Days = shots
-            .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType))
-            .OrderByDescending(group => group.Key.Date)
-            .ThenBy(group => group.Key.DiscType, StringComparer.Ordinal)
-            .Select(group => new ShotDayRowViewModel(group.Key.Date, group.Key.DiscType, group.ToList()))
+            .GroupBy(shot => shot.ShotDateTime.Date)
+            .OrderByDescending(day => day.Key)
+            .Select(day => new ShotDayGroupViewModel(BuildDisciplines(day.Key, day)))
             .ToList();
 
-        if (Days.Count > 0)
+        Disciplines = Days.SelectMany(day => day.Disciplines).ToList();
+
+        if (Disciplines.Count > 0)
         {
-            Days[0].IsSelected = true;
+            Disciplines[0].IsSelected = true;
         }
 
-        foreach (ShotDayRowViewModel day in Days)
+        foreach (ShotDisciplineRowViewModel discipline in Disciplines)
         {
-            day.PropertyChanged += OnDayPropertyChanged;
+            discipline.PropertyChanged += OnDisciplinePropertyChanged;
         }
     }
 
-    public IReadOnlyList<ShotDayRowViewModel> Days { get; }
+    public IReadOnlyList<ShotDayGroupViewModel> Days { get; }
 
-    public bool IsAnyDaySelected => Days.Any(day => day.IsSelected);
+    public IReadOnlyList<ShotDisciplineRowViewModel> Disciplines { get; }
 
-    public bool IsAnyShotSelected => Days.Any(day => day is { IsSelected: true, IsAnyShotSelected: true });
-
-    public IReadOnlyList<ShotPageViewModel> SelectedPages =>
-        Days.Where(day => day.IsSelected).SelectMany(day => day.Pages).ToList();
+    public bool IsAnyDisciplineSelected => Disciplines.Any(discipline => discipline.IsSelected);
 
     public IReadOnlyList<ShotModel> SelectedShots =>
-        SelectedPages
-            .SelectMany(page => page.Columns)
-            .SelectMany(column => column.Rows)
-            .Where(row => row.IsSelected)
-            .Select(row => row.Shot)
+        Disciplines.Where(discipline => discipline.IsSelected).SelectMany(discipline => discipline.Shots).ToList();
+
+    private static List<ShotDisciplineRowViewModel> BuildDisciplines(DateTime date, IEnumerable<ShotModel> dayShots)
+    {
+        return dayShots
+            .GroupBy(shot => (shot.DiscType, DisciplineName: shot.ShotInfo?.MenuPointName))
+            .OrderBy(group => group.Key.DiscType, StringComparer.Ordinal)
+            .ThenBy(group => group.Key.DisciplineName, StringComparer.Ordinal)
+            .Select(
+                (group, index) =>
+                    new ShotDisciplineRowViewModel(date, group.Key.DiscType, group.Key.DisciplineName, group.ToList())
+                    {
+                        IsFirstOfDay = index == 0,
+                    }
+            )
             .ToList();
+    }
+
+    private void DeselectOtherGroups(ShotDisciplineRowViewModel selected)
+    {
+        foreach (
+            ShotDisciplineRowViewModel discipline in Disciplines.Where(discipline =>
+                discipline.IsSelected && (discipline.Date != selected.Date || discipline.DiscType != selected.DiscType)
+            )
+        )
+        {
+            discipline.IsSelected = false;
+        }
+    }
 
     private void NotifySelectionChanged()
     {
-        OnPropertyChanged(nameof(IsAnyDaySelected));
-        OnPropertyChanged(nameof(IsAnyShotSelected));
+        OnPropertyChanged(nameof(IsAnyDisciplineSelected));
     }
 
-    private void OnDayPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    private void OnDisciplinePropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (sender is ShotDayRowViewModel { IsSelected: true } selectedDay)
+        if (
+            sender is ShotDisciplineRowViewModel { IsSelected: true } selected
+            && e.PropertyName == nameof(ShotDisciplineRowViewModel.IsSelected)
+        )
         {
-            foreach (ShotDayRowViewModel day in Days.Where(day => day != selectedDay && day.IsSelected))
-            {
-                day.IsSelected = false;
-            }
+            DeselectOtherGroups(selected);
         }
 
         NotifySelectionChanged();

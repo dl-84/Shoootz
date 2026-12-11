@@ -14,18 +14,20 @@ internal static class ShotDataMapper
 {
     private const double PositionTolerance = 1;
 
-    public static SheetModel? Map(ShooterModel shooter, IEnumerable<Models.Shot.ShotModel> shots)
+    public static List<SheetModel> Map(ShooterModel shooter, IEnumerable<Models.Shot.ShotModel> shots)
     {
-        List<Models.Shot.ShotModel> validShots =
+        return
         [
-            .. shots.Where(shot => shot.IsValid).OrderBy(shot => shot.ShotDateTime),
+            .. shots
+                .Where(shot => shot.IsValid)
+                .OrderBy(shot => shot.ShotDateTime)
+                .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType, shot.ShotInfo?.MenuPointName))
+                .Select(group => BuildSheet(shooter, [.. group])),
         ];
+    }
 
-        if (validShots.Count == 0)
-        {
-            return null;
-        }
-
+    private static SheetModel BuildSheet(ShooterModel shooter, List<Models.Shot.ShotModel> validShots)
+    {
         List<SeriesModel> series =
         [
             .. validShots
@@ -40,6 +42,7 @@ internal static class ShotDataMapper
         {
             Date = validShots[0].ShotDateTime.Date,
             DiscType = discType,
+            Discipline = validShots[0].ShotInfo?.MenuPointName,
             Series = series,
             Shooter = shooter,
             TargetGeometry = TargetGeometryProvider.Get(discType),

@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
+using Avalonia.Input;
 using Avalonia.Media;
 using Controls.ContentDialog;
 using Controls.Viewer;
@@ -14,7 +15,6 @@ using Shoootz.Models.Shooter;
 using Shoootz.ViewModels.Data.Shooters;
 using Shoootz.ViewModels.Evaluation.ShooterResult;
 using Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
-using Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDetailDialog;
 using Shoootz.Views.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 
 namespace Shoootz.Views.Evaluation.ShooterResult;
@@ -79,16 +79,6 @@ public partial class ShooterResultView : UserControl
 
             bool? isEvaluating = await ShowShotSelectionDialogAsync(shotSelection);
 
-            while (isEvaluating == false)
-            {
-                isEvaluating = await ShowShotSelectionDetailDialogAsync(shotSelection);
-
-                if (isEvaluating == false)
-                {
-                    isEvaluating = await ShowShotSelectionDialogAsync(shotSelection);
-                }
-            }
-
             if (
                 isEvaluating == true
                 && await viewModel.CreateResultDocumentAsync(row.Shooter, shotSelection.SelectedShots) is { } document
@@ -118,55 +108,31 @@ public partial class ShooterResultView : UserControl
         viewer.ShowOnScreenOf(TopLevel.GetTopLevel(this)!);
     }
 
-    private async Task<bool?> ShowShotSelectionDetailDialogAsync(ShotSelectionDialogViewModel shotSelection)
-    {
-        ContentDialog dialog = new()
-        {
-            DialogContent = new ShotSelectionDetailDialogView { DataContext = shotSelection },
-            DialogTitle = LocalizationService.Instance[nameof(Messages.DetailSelection)],
-            Height = 650,
-            SecondaryIcon = Application.Current?.FindResource("ArrowLeftOutlineIcon") as Geometry,
-            SecondaryText = LocalizationService.Instance[nameof(Messages.Back)],
-            SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
-            SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
-            Width = 1280,
-        };
-
-        dialog.SecondaryRequested += (_, _) => dialog.Close(false);
-
-        dialog.Bind(
-            ContentDialog.IsSubmitEnabledProperty,
-            new Binding(nameof(shotSelection.IsAnyShotSelected)) { Source = shotSelection }
-        );
-
-        return await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
-    }
-
     private async Task<bool?> ShowShotSelectionDialogAsync(ShotSelectionDialogViewModel shotSelection)
     {
         ContentDialog dialog = new()
         {
             DialogContent = new ShotSelectionDialogView { DataContext = shotSelection },
             DialogTitle = LocalizationService.Instance[nameof(Messages.SelectShots)],
-            Height = 432,
-            SecondaryIcon = Application.Current?.FindResource("FileTextOutlineIcon") as Geometry,
-            SecondaryText = LocalizationService.Instance[nameof(Messages.Details)],
+            Height = 480,
             SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
-            Width = 560,
+            Width = 640,
         };
-
-        dialog.SecondaryRequested += (_, _) => dialog.Close(false);
-
-        dialog.Bind(
-            ContentDialog.IsSecondaryEnabledProperty,
-            new Binding(nameof(shotSelection.IsAnyDaySelected)) { Source = shotSelection }
-        );
 
         dialog.Bind(
             ContentDialog.IsSubmitEnabledProperty,
-            new Binding(nameof(shotSelection.IsAnyShotSelected)) { Source = shotSelection }
+            new Binding(nameof(shotSelection.IsAnyDisciplineSelected)) { Source = shotSelection }
         );
+
+        dialog.KeyDown += (_, e) =>
+        {
+            if (e.Key == Key.Enter && shotSelection.IsAnyDisciplineSelected)
+            {
+                dialog.Close(true);
+                e.Handled = true;
+            }
+        };
 
         return await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
     }

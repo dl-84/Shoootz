@@ -75,7 +75,7 @@ internal static class Header
 
     private static void ComposeFields(IContainer container, SheetModel sheet)
     {
-        FieldModel[] fields =
+        List<FieldModel> fields =
         [
             new()
             {
@@ -89,6 +89,18 @@ internal static class Header
             },
             new() { Label = LocalizationService.Instance[nameof(Messages.Date)], Value = Formater.Date(sheet.Date) },
         ];
+
+        if (sheet.Discipline is { } discipline)
+        {
+            fields.Insert(
+                1,
+                new FieldModel
+                {
+                    Label = LocalizationService.Instance[nameof(Messages.ResultSheetCompetition)],
+                    Value = discipline,
+                }
+            );
+        }
 
         container.Row(row =>
         {

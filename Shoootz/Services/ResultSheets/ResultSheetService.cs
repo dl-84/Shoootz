@@ -22,14 +22,14 @@ internal class ResultSheetService : IResultSheetService
     {
         return await Task.Run(() =>
         {
-            SheetModel? sheet = ShotDataMapper.Map(shooter, shots);
+            List<SheetModel> sheets = ShotDataMapper.Map(shooter, shots);
 
-            if (sheet is null)
+            if (sheets.Count == 0)
             {
                 return null;
             }
 
-            Page document = new(sheet);
+            Page document = new(sheets);
 
             return new ResultSheetDocumentModel
             {

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using Result;
 using Result.Types;
@@ -71,7 +73,7 @@ internal class ShotDataParser : IShotDataParser
         };
     }
 
-    private static ShotInfoModel? MapToShotInfo(DisagMenuItemDto? disagMenuItem)
+    private static ShotInfoModel? MapToShotInfo(DisagMenuItemDto? disagMenuItem, string discType)
     {
         return disagMenuItem is null
             ? null
@@ -79,8 +81,30 @@ internal class ShotDataParser : IShotDataParser
             {
                 MenuId = disagMenuItem.MenuID,
                 MenuItemName = disagMenuItem.MenuItemName,
-                MenuPointName = disagMenuItem.MenuPointName,
+                MenuPointName = RemoveDiscType(disagMenuItem.MenuPointName, discType),
             };
+    }
+
+    private static string? RemoveDiscType(string? menuPointName, string discType)
+    {
+        if (menuPointName is null)
+        {
+            return null;
+        }
+
+        List<string> words = menuPointName.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
+
+        while (words.Count > 1 && string.Equals(words[0], discType, StringComparison.OrdinalIgnoreCase))
+        {
+            words.RemoveAt(0);
+        }
+
+        while (words.Count > 1 && string.Equals(words[^1], discType, StringComparison.OrdinalIgnoreCase))
+        {
+            words.RemoveAt(words.Count - 1);
+        }
+
+        return string.Join(' ', words);
     }
 
     private static ShotModel MapToShotModel(DisagShotDto disagShot)
@@ -94,7 +118,7 @@ internal class ShotDataParser : IShotDataParser
             IsHot = disagShot.IsHot,
             IsValid = disagShot.IsValid,
             ShotDateTime = DateTime.Now,
-            ShotInfo = MapToShotInfo(disagShot.MenuItem),
+            ShotInfo = MapToShotInfo(disagShot.MenuItem, disagShot.DiscType.ToString()),
             Shooter = MapToShooter(disagShot.Shooter),
             X = disagShot.X,
             Y = disagShot.Y,

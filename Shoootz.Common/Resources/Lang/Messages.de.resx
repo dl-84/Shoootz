@@ -622,17 +622,14 @@
   <data name="AssignClubSelectedShooters" xml:space="preserve">
     <value>{0} Schützen ausgewählt</value>
   </data>
-  <data name="Back" xml:space="preserve">
-    <value>Zurück</value>
+  <data name="Discipline" xml:space="preserve">
+    <value>Disziplin</value>
+  </data>
+  <data name="NoDiscipline" xml:space="preserve">
+    <value>Ohne Disziplin</value>
   </data>
   <data name="Date" xml:space="preserve">
     <value>Datum</value>
-  </data>
-  <data name="Details" xml:space="preserve">
-    <value>Details</value>
-  </data>
-  <data name="DetailSelection" xml:space="preserve">
-    <value>Detailauswahl</value>
   </data>
   <data name="Evaluate" xml:space="preserve">
     <value>Auswerten</value>
@@ -651,6 +648,9 @@
   </data>
   <data name="ResultSheetCreatedBy" xml:space="preserve">
     <value>Erstellt {0} by Shoootz</value>
+  </data>
+  <data name="ResultSheetCompetition" xml:space="preserve">
+    <value>Wettkampf</value>
   </data>
   <data name="ResultSheetDiscType" xml:space="preserve">
     <value>Waffenart</value>
