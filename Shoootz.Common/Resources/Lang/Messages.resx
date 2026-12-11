@@ -691,6 +691,9 @@
   <data name="ResultSheetRings" xml:space="preserve">
     <value>Rings</value>
   </data>
+  <data name="ResultSheetShootingTime" xml:space="preserve">
+    <value>Shooting time</value>
+  </data>
   <data name="ResultSheetTeam" xml:space="preserve">
     <value>Team</value>
   </data>

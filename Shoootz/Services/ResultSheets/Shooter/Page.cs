@@ -20,7 +20,7 @@ internal class Page(IReadOnlyList<SheetModel> sheets) : IDocument
                 page.Margin(1.75f, Unit.Centimetre);
                 page.DefaultTextStyle(style => style.FontSize(FontSize.Normal).FontColor(Colors.Black));
                 page.Header().Column(header => header.Item().ShowOnce().Element(first => Header.Compose(first, sheet)));
-                page.Content().PaddingTop(4).Element(content => Content.Compose(content, sheet));
+                page.Content().Element(content => Content.Compose(content, sheet));
                 page.Footer().Element(footer => Footer.Compose(footer, sheet.Shots));
             });
         }

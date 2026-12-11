@@ -9,7 +9,7 @@ namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Content
 {
-    private const float BlockSpacing = 32;
+    private const float BlockSpacing = 24;
 
     private const int SeriesPerPage = 4;
 
@@ -20,7 +20,7 @@ internal static class Content
 
         container.Column(column =>
         {
-            column.Item().PaddingBottom(BlockSpacing).Element(summary => Summary.Compose(summary, shots));
+            column.Item().PaddingBottom(BlockSpacing).Element(summary => Summary.Compose(summary, sheet));
 
             for (int index = 0; index < sheet.Series.Count; index++)
             {

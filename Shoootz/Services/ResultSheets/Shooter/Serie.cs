@@ -12,21 +12,25 @@ namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Serie
 {
-    private const float HeadHeight = 17;
+    private const float DetailHeight = 16;
+
+    private const float HeadHeight = 16;
 
     private const float IconWidth = 11;
 
-    private const float LineWidth = 0.75f;
+    private const float PictureSize = 96;
 
-    private const float PictureSize = 84;
+    private const float SeparatorBleed = 0.5f;
 
-    private const float ValuePadding = 2.6f;
+    private const float SeparatorOverlap = FieldTile.Gap;
+
+    private const float TenthsHeight = 24;
 
     public static void Compose(IContainer container, SheetModel sheet, SeriesModel series, decimal? bestDistance)
     {
         container.Row(row =>
         {
-            row.Spacing(7);
+            row.Spacing(8);
 
             row.ConstantItem(PictureSize)
                 .Height(PictureSize)
@@ -41,7 +45,7 @@ internal static class Serie
             row.RelativeItem()
                 .Layers(layers =>
                 {
-                    layers.Layer().AlignTop().Element(header => ComposeHeader(header, series));
+                    layers.Layer().AlignTop().Height(HeadHeight).Element(header => ComposeHeader(header, series));
                     layers.PrimaryLayer().AlignBottom().Element(table => ComposeShots(table, series, bestDistance));
                 });
         });
@@ -82,15 +86,35 @@ internal static class Serie
         container.AlignMiddle().Height(FontSize.Small).Svg(icon);
     }
 
-    private static void ComposeShot(IContainer container, ShotModel shot, bool isBest, string time)
+    private static void ComposeShot(
+        IContainer container,
+        ShotModel shot,
+        bool isBest,
+        string time,
+        bool hasLeftSeparator,
+        bool hasRightSeparator
+    )
     {
         container.Column(column =>
         {
-            column.Item().Height(HeadHeight).Element(head => ComposeShotHead(head, shot, isBest));
+            IContainer head = column
+                .Item()
+                .Height(HeadHeight)
+                .Background(Colors.TableHeader)
+                .CornerRadiusTopLeft(FieldTile.CornerRadius)
+                .CornerRadiusTopRight(FieldTile.CornerRadius);
+            head = hasLeftSeparator ? head : head.CornerRadiusBottomLeft(FieldTile.CornerRadius);
+            head = hasRightSeparator ? head : head.CornerRadiusBottomRight(FieldTile.CornerRadius);
+            head.Element(content => ComposeShotHead(content, shot, isBest));
 
-            ComposeValue(column, time, FontSize.Small, Colors.Muted);
-            ComposeValue(column, Formater.Tenths(shot.Tenths), FontSize.Normal, Colors.Black);
-            ComposeValue(column, Formater.Distance(shot.Distance), FontSize.Small, Colors.Black, 0);
+            column
+                .Item()
+                .Column(body =>
+                {
+                    ComposeValue(body, time, FontSize.Small, Colors.Muted, DetailHeight);
+                    ComposeValue(body, Formater.Tenths(shot.Tenths), FontSize.Normal, Colors.Black, TenthsHeight);
+                    ComposeValue(body, Formater.Distance(shot.Distance), FontSize.Small, Colors.Black, DetailHeight);
+                });
         });
     }
 
@@ -119,7 +143,7 @@ internal static class Serie
                             }
                         });
 
-                    row.AutoItem().Text($"{shot.Number}").FontColor(Colors.White).FontSize(FontSize.Small);
+                    row.AutoItem().Text($"{shot.Number}").FontColor(Colors.TableHeader).FontSize(FontSize.Small);
 
                     row.RelativeItem()
                         .Row(right =>
@@ -148,44 +172,52 @@ internal static class Serie
 
     private static void ComposeShots(IContainer container, SeriesModel series, decimal? bestDistance)
     {
-        container.Layers(layers =>
+        container.Row(row =>
         {
-            layers.Layer().Height(HeadHeight).Background(Colors.TableHeader);
-            layers.Layer().Height(HeadHeight).BorderBottom(LineWidth).BorderColor(Colors.Line);
-            layers
-                .PrimaryLayer()
-                .Row(row =>
+            for (int index = 0; index < SeriesModel.Capacity; index++)
+            {
+                if (index > 0)
                 {
-                    for (int index = 0; index < SeriesModel.Capacity; index++)
-                    {
-                        bool hasShot = index < series.Shots.Count;
-
-                        if (index > 0)
+                    bool hasShot = index < series.Shots.Count;
+                    row.ConstantItem(FieldTile.Gap)
+                        .Column(separator =>
                         {
-                            IContainer separator = row.ConstantItem(LineWidth);
+                            separator.Item().Height(HeadHeight - SeparatorOverlap);
 
                             if (hasShot)
                             {
-                                separator.LineVertical(LineWidth).LineColor(Colors.Line);
+                                separator
+                                    .Item()
+                                    .Height(SeparatorOverlap)
+                                    .Unconstrained()
+                                    .OffsetX(-SeparatorBleed)
+                                    .Width(FieldTile.Gap + (2 * SeparatorBleed))
+                                    .Height(SeparatorOverlap)
+                                    .Background(Colors.TableHeader);
+                                separator
+                                    .Item()
+                                    .Height(DetailHeight + TenthsHeight + DetailHeight)
+                                    .Background(Colors.TableHeader);
                             }
-                        }
+                        });
+                }
 
-                        if (!hasShot)
-                        {
-                            row.RelativeItem();
-                            continue;
-                        }
+                if (index >= series.Shots.Count)
+                {
+                    row.RelativeItem();
+                    continue;
+                }
 
-                        ShotModel shot = series.Shots[index];
-                        bool isBest = shot.Distance is { } distance && distance == bestDistance;
-                        string time =
-                            index == 0
-                                ? Formater.Time(shot.Time)
-                                : Formater.Interval(shot.Time - series.Shots[index - 1].Time);
+                ShotModel shot = series.Shots[index];
+                bool isBest = shot.Distance is { } distance && distance == bestDistance;
+                string time =
+                    index == 0 ? Formater.Time(shot.Time) : Formater.Interval(shot.Time - series.Shots[index - 1].Time);
 
-                        row.RelativeItem().Element(field => ComposeShot(field, shot, isBest, time));
-                    }
-                });
+                bool hasLeftSeparator = index > 0;
+                bool hasRightSeparator = index + 1 < series.Shots.Count;
+                row.RelativeItem()
+                    .Element(field => ComposeShot(field, shot, isBest, time, hasLeftSeparator, hasRightSeparator));
+            }
         });
     }
 
@@ -194,17 +226,10 @@ internal static class Serie
         string text,
         float fontSize,
         string fontColor,
-        float bottomPadding = ValuePadding
+        float height
     )
     {
-        column
-            .Item()
-            .PaddingTop(ValuePadding)
-            .PaddingBottom(bottomPadding)
-            .AlignCenter()
-            .Text(text)
-            .FontSize(fontSize)
-            .FontColor(fontColor);
+        column.Item().Height(height).AlignMiddle().AlignCenter().Text(text).FontSize(fontSize).FontColor(fontColor);
     }
 
     private static string? GetRightIcon(ShotModel shot, bool isBest)

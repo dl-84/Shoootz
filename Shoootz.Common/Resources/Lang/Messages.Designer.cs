@@ -1426,6 +1426,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Shooting time.
+        /// </summary>
+        internal static string ResultSheetShootingTime {
+            get {
+                return ResourceManager.GetString("ResultSheetShootingTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Team.
         /// </summary>
         internal static string ResultSheetTeam {

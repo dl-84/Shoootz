@@ -12,18 +12,18 @@ namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Header
 {
-    private const float DistributionWidth = 364;
+    private const float CountWidthFactor = 1.7f;
 
-    private const float TargetSize = 106;
+    private const float DistributionWidth = 368;
+
+    private const float TargetSize = 112;
 
     public static void Compose(IContainer container, SheetModel sheet)
     {
         IReadOnlyList<ShotModel> shots = sheet.Shots;
 
         container
-            .BorderBottom(1)
-            .BorderColor(Colors.Black)
-            .PaddingBottom(8)
+            .PaddingBottom(24)
             .Row(row =>
             {
                 IContainer target = row.ConstantItem(TargetSize).AlignMiddle().Width(TargetSize).Height(TargetSize);
@@ -34,22 +34,33 @@ internal static class Header
                 }
 
                 row.RelativeItem()
-                    .AlignMiddle()
-                    .Column(data =>
+                    .Height(TargetSize)
+                    .Layers(layers =>
                     {
-                        if (sheet.Competition is { } competition)
-                        {
-                            data.Item()
-                                .AlignRight()
-                                .Text(competition)
-                                .FontSize(FontSize.Normal)
-                                .FontColor(Colors.Muted);
-                        }
+                        layers
+                            .Layer()
+                            .AlignTop()
+                            .Column(data =>
+                            {
+                                if (sheet.Competition is { } competition)
+                                {
+                                    data.Item()
+                                        .AlignRight()
+                                        .Text(competition)
+                                        .FontSize(FontSize.Normal)
+                                        .FontColor(Colors.Muted);
+                                }
 
-                        data.Item().AlignRight().Text(GetShooterName(sheet)).FontSize(FontSize.Large).SemiBold();
-                        data.Item().PaddingTop(5).AlignRight().Element(fields => ComposeFields(fields, sheet));
-                        data.Item()
-                            .PaddingTop(20)
+                                data.Item()
+                                    .AlignRight()
+                                    .Text(GetShooterName(sheet))
+                                    .FontSize(FontSize.Large)
+                                    .SemiBold();
+                                data.Item().PaddingTop(4).AlignRight().Element(fields => ComposeFields(fields, sheet));
+                            });
+                        layers
+                            .PrimaryLayer()
+                            .AlignBottom()
                             .AlignRight()
                             .Element(distribution => ComposeDistribution(distribution, shots));
                     });
@@ -74,9 +85,19 @@ internal static class Header
 
         container
             .Width(DistributionWidth)
-            .Column(column =>
-                column.Item().Element(row => FieldRow.Compose(row, fields, FieldRowStyleModel.Distribution))
-            );
+            .Row(row =>
+            {
+                row.Spacing(FieldTile.Gap);
+
+                for (int i = 0; i < fields.Count; i++)
+                {
+                    FieldModel field = fields[i];
+                    bool isCount = i == fields.Count - 1;
+
+                    row.RelativeItem(isCount ? CountWidthFactor : 1)
+                        .Element(tile => FieldTile.Compose(tile, field, FieldTileStyleModel.Distribution));
+                }
+            });
     }
 
     private static void ComposeFields(IContainer container, SheetModel sheet)
