@@ -26,9 +26,9 @@ internal class FieldTileStyleModel
 
     public static readonly FieldTileStyleModel Total = new()
     {
-        Background = Colors.Petrol,
+        Background = Colors.TotalBackground,
         IsValueBold = true,
-        LabelColor = Colors.PetrolLabel,
+        LabelColor = Colors.White,
         LabelFontSize = FontSize.Normal,
         LabelHeight = 16,
         ValueColor = Colors.White,

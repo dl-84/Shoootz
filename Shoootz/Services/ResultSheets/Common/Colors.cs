@@ -8,17 +8,13 @@ internal static class Colors
 
     public const string Muted = "#404040";
 
-    public const string Petrol = "#1b4f5f";
-
-    public const string PetrolLabel = "#d3e0e4";
-
     public const string ShotDefault = "#3d9b4f";
 
     public const string ShotNine = "#ffd60a";
 
     public const string ShotTen = "#a8141b";
 
-    public const string TableHeader = "#d7dee1";
+    public const string TableHeader = "#eef1f2";
 
     public const string TargetCenter = "#ffffff";
 
@@ -29,6 +25,8 @@ internal static class Colors
     public const string TargetRingDark = "#8c8766";
 
     public const string TargetRingLight = "#c9c9c9";
+
+    public const string TotalBackground = "#2f6690";
 
     public const string White = "#ffffff";
 
