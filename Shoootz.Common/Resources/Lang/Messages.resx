@@ -640,23 +640,41 @@
   <data name="ResultSheetAverageTenthRings" xml:space="preserve">
     <value>Ø tenth rings</value>
   </data>
-  <data name="ResultSheetBestDistance" xml:space="preserve">
-    <value>Best distance</value>
+  <data name="ResultSheetBestShot" xml:space="preserve">
+    <value>Best shot</value>
   </data>
   <data name="ResultSheetCount" xml:space="preserve">
     <value>Count</value>
   </data>
-  <data name="ResultSheetCreatedBy" xml:space="preserve">
-    <value>Created {0} by Shoootz</value>
-  </data>
-  <data name="ResultSheetCompetition" xml:space="preserve">
-    <value>Competition</value>
-  </data>
   <data name="ResultSheetDiscType" xml:space="preserve">
     <value>Weapon type</value>
   </data>
-  <data name="ResultSheetManualLegend" xml:space="preserve">
-    <value>* entered manually</value>
+  <data name="ResultSheetGroupDiameter" xml:space="preserve">
+    <value>Group size</value>
+  </data>
+  <data name="ResultSheetGroupPosition" xml:space="preserve">
+    <value>Group position</value>
+  </data>
+  <data name="ResultSheetHigh" xml:space="preserve">
+    <value>high</value>
+  </data>
+  <data name="ResultSheetInnerTen" xml:space="preserve">
+    <value>Inner ten</value>
+  </data>
+  <data name="ResultSheetInnerTenAbbreviation" xml:space="preserve">
+    <value>IT</value>
+  </data>
+  <data name="ResultSheetLeft" xml:space="preserve">
+    <value>left</value>
+  </data>
+  <data name="ResultSheetLow" xml:space="preserve">
+    <value>low</value>
+  </data>
+  <data name="ResultSheetManual" xml:space="preserve">
+    <value>Entered manually</value>
+  </data>
+  <data name="ResultSheetMinutes" xml:space="preserve">
+    <value>min</value>
   </data>
   <data name="ResultSheetNoValidShots" xml:space="preserve">
     <value>No valid shots in the selection.</value>
@@ -667,14 +685,20 @@
   <data name="ResultSheetPageOf" xml:space="preserve">
     <value>of</value>
   </data>
-  <data name="ResultSheetResult" xml:space="preserve">
-    <value>Result</value>
-  </data>
-  <data name="ResultSheetResultTenths" xml:space="preserve">
-    <value>Result (tenths)</value>
+  <data name="ResultSheetRight" xml:space="preserve">
+    <value>right</value>
   </data>
   <data name="ResultSheetRings" xml:space="preserve">
     <value>Rings</value>
+  </data>
+  <data name="ResultSheetTeam" xml:space="preserve">
+    <value>Team</value>
+  </data>
+  <data name="ResultSheetTotal" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="ResultSheetTotalTenths" xml:space="preserve">
+    <value>Total (tenths)</value>
   </data>
   <data name="SelectShots" xml:space="preserve">
     <value>Select shots</value>

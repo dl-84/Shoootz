@@ -1273,20 +1273,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Best distance.
+        ///   Looks up a localized string similar to Best shot.
         /// </summary>
-        internal static string ResultSheetBestDistance {
+        internal static string ResultSheetBestShot {
             get {
-                return ResourceManager.GetString("ResultSheetBestDistance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Competition.
-        /// </summary>
-        internal static string ResultSheetCompetition {
-            get {
-                return ResourceManager.GetString("ResultSheetCompetition", resourceCulture);
+                return ResourceManager.GetString("ResultSheetBestShot", resourceCulture);
             }
         }
         
@@ -1300,15 +1291,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Created {0} by Shoootz.
-        /// </summary>
-        internal static string ResultSheetCreatedBy {
-            get {
-                return ResourceManager.GetString("ResultSheetCreatedBy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Weapon type.
         /// </summary>
         internal static string ResultSheetDiscType {
@@ -1318,11 +1300,83 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to * entered manually.
+        ///   Looks up a localized string similar to Group size.
         /// </summary>
-        internal static string ResultSheetManualLegend {
+        internal static string ResultSheetGroupDiameter {
             get {
-                return ResourceManager.GetString("ResultSheetManualLegend", resourceCulture);
+                return ResourceManager.GetString("ResultSheetGroupDiameter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Group position.
+        /// </summary>
+        internal static string ResultSheetGroupPosition {
+            get {
+                return ResourceManager.GetString("ResultSheetGroupPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to high.
+        /// </summary>
+        internal static string ResultSheetHigh {
+            get {
+                return ResourceManager.GetString("ResultSheetHigh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inner ten.
+        /// </summary>
+        internal static string ResultSheetInnerTen {
+            get {
+                return ResourceManager.GetString("ResultSheetInnerTen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IT.
+        /// </summary>
+        internal static string ResultSheetInnerTenAbbreviation {
+            get {
+                return ResourceManager.GetString("ResultSheetInnerTenAbbreviation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to left.
+        /// </summary>
+        internal static string ResultSheetLeft {
+            get {
+                return ResourceManager.GetString("ResultSheetLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to low.
+        /// </summary>
+        internal static string ResultSheetLow {
+            get {
+                return ResourceManager.GetString("ResultSheetLow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entered manually.
+        /// </summary>
+        internal static string ResultSheetManual {
+            get {
+                return ResourceManager.GetString("ResultSheetManual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to min.
+        /// </summary>
+        internal static string ResultSheetMinutes {
+            get {
+                return ResourceManager.GetString("ResultSheetMinutes", resourceCulture);
             }
         }
         
@@ -1354,20 +1408,11 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Result.
+        ///   Looks up a localized string similar to right.
         /// </summary>
-        internal static string ResultSheetResult {
+        internal static string ResultSheetRight {
             get {
-                return ResourceManager.GetString("ResultSheetResult", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Result (tenths).
-        /// </summary>
-        internal static string ResultSheetResultTenths {
-            get {
-                return ResourceManager.GetString("ResultSheetResultTenths", resourceCulture);
+                return ResourceManager.GetString("ResultSheetRight", resourceCulture);
             }
         }
         
@@ -1377,6 +1422,33 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ResultSheetRings {
             get {
                 return ResourceManager.GetString("ResultSheetRings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Team.
+        /// </summary>
+        internal static string ResultSheetTeam {
+            get {
+                return ResourceManager.GetString("ResultSheetTeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total.
+        /// </summary>
+        internal static string ResultSheetTotal {
+            get {
+                return ResourceManager.GetString("ResultSheetTotal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total (tenths).
+        /// </summary>
+        internal static string ResultSheetTotalTenths {
+            get {
+                return ResourceManager.GetString("ResultSheetTotalTenths", resourceCulture);
             }
         }
         

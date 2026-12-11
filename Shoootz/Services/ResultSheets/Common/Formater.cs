@@ -9,7 +9,7 @@ namespace Shoootz.Services.ResultSheets.Common;
 
 internal static class Formater
 {
-    private const string Dash = "–";
+    public const string Dash = "–";
 
     public static string AverageRings(IReadOnlyCollection<ShotModel> shots)
     {
@@ -39,6 +39,21 @@ internal static class Formater
     public static decimal? FindBestDistance(IEnumerable<ShotModel> shots)
     {
         return shots.Min(shot => shot.Distance);
+    }
+
+    public static string Duration(TimeSpan duration)
+    {
+        return $"{(int)duration.TotalMinutes}:{duration.Seconds:00}";
+    }
+
+    public static string Interval(TimeSpan interval)
+    {
+        if (interval <= TimeSpan.Zero)
+        {
+            return Dash;
+        }
+
+        return $"+{(int)interval.TotalMinutes}:{interval.Seconds:00}";
     }
 
     public static string Rings(IEnumerable<ShotModel> shots)

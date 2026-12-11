@@ -12,7 +12,7 @@ internal class SheetModel
 
     public required string DiscType { get; init; }
 
-    public string? Discipline { get; init; }
+    public string? Competition { get; init; }
 
     public required IReadOnlyList<SeriesModel> Series { get; init; }
 

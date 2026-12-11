@@ -28,24 +28,25 @@ internal static class ShotDataMapper
 
     private static SheetModel BuildSheet(ShooterModel shooter, List<Models.Shot.ShotModel> validShots)
     {
+        string discType = validShots[0].DiscType ?? string.Empty;
+        TargetGeometryModel? geometry = TargetGeometryProvider.Get(discType);
+
         List<SeriesModel> series =
         [
             .. validShots
-                .Select((shot, index) => BuildShot(shot, index + 1))
+                .Select((shot, index) => BuildShot(shot, index + 1, geometry))
                 .Chunk(SeriesModel.Capacity)
                 .Select((seriesShots, index) => new SeriesModel { Number = index + 1, Shots = seriesShots }),
         ];
-
-        string discType = validShots[0].DiscType ?? string.Empty;
 
         return new SheetModel
         {
             Date = validShots[0].ShotDateTime.Date,
             DiscType = discType,
-            Discipline = validShots[0].ShotInfo?.MenuPointName,
+            Competition = validShots[0].ShotInfo?.MenuPointName,
             Series = series,
             Shooter = shooter,
-            TargetGeometry = TargetGeometryProvider.Get(discType),
+            TargetGeometry = geometry,
         };
     }
 
@@ -63,19 +64,33 @@ internal static class ShotDataMapper
             : new ShotPositionModel { HorizontalMillimeters = shot.X / 100d, VerticalMillimeters = shot.Y / 100d };
     }
 
-    private static ShotModel BuildShot(Models.Shot.ShotModel shot, int number)
+    private static ShotModel BuildShot(Models.Shot.ShotModel shot, int number, TargetGeometryModel? geometry)
     {
         bool isManual = shot.Source == ShotSourceType.Manual;
         decimal? distance = !isManual && shot.Distance is { } measured ? Math.Round((decimal)measured, 1) : null;
+        decimal tenths = Math.Round((decimal)shot.DecValue, 1);
 
         return new ShotModel
         {
             Distance = distance,
+            IsInnerTen = IsInnerTen(tenths, distance, geometry),
             IsManual = isManual,
             Number = number,
             Position = BuildPosition(shot),
-            Tenths = Math.Round((decimal)shot.DecValue, 1),
+            Tenths = tenths,
             Time = shot.ShotDateTime,
         };
+    }
+
+    private static bool IsInnerTen(decimal tenths, decimal? distance, TargetGeometryModel? geometry)
+    {
+        if (geometry is null)
+        {
+            return false;
+        }
+
+        return distance is { } measured
+            ? measured <= (decimal)geometry.InnerTenMinimumDistance * 100
+            : tenths >= geometry.InnerTenMinimumTenths;
     }
 }

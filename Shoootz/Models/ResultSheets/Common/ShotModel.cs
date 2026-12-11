@@ -6,6 +6,8 @@ internal class ShotModel
 {
     public decimal? Distance { get; init; }
 
+    public bool IsInnerTen { get; init; }
+
     public bool IsManual { get; init; }
 
     public required int Number { get; init; }

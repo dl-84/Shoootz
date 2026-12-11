@@ -64,7 +64,7 @@ internal static class FieldRow
                         (isRightAligned ? body.AlignRight() : body.AlignCenter())
                             .Text(field.Value)
                             .FontSize(isEmphasized ? FontSize.Large : FontSize.Normal)
-                            .FontColor(field.Value == "0" ? Colors.Muted : Colors.Black);
+                            .FontColor(field.Value is "0" or Formater.Dash ? Colors.Muted : Colors.Black);
                     });
             }
         });

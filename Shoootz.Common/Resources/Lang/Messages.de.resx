@@ -640,23 +640,41 @@
   <data name="ResultSheetAverageTenthRings" xml:space="preserve">
     <value>Ø Zehntelringe</value>
   </data>
-  <data name="ResultSheetBestDistance" xml:space="preserve">
-    <value>Bester Teiler</value>
+  <data name="ResultSheetBestShot" xml:space="preserve">
+    <value>Bester Schuss</value>
   </data>
   <data name="ResultSheetCount" xml:space="preserve">
     <value>Anzahl</value>
   </data>
-  <data name="ResultSheetCreatedBy" xml:space="preserve">
-    <value>Erstellt {0} by Shoootz</value>
-  </data>
-  <data name="ResultSheetCompetition" xml:space="preserve">
-    <value>Wettkampf</value>
-  </data>
   <data name="ResultSheetDiscType" xml:space="preserve">
     <value>Waffenart</value>
   </data>
-  <data name="ResultSheetManualLegend" xml:space="preserve">
-    <value>* manuell erfasst</value>
+  <data name="ResultSheetGroupDiameter" xml:space="preserve">
+    <value>Trefferkreis</value>
+  </data>
+  <data name="ResultSheetGroupPosition" xml:space="preserve">
+    <value>Trefferlage</value>
+  </data>
+  <data name="ResultSheetHigh" xml:space="preserve">
+    <value>hoch</value>
+  </data>
+  <data name="ResultSheetInnerTen" xml:space="preserve">
+    <value>Innenzehner</value>
+  </data>
+  <data name="ResultSheetInnerTenAbbreviation" xml:space="preserve">
+    <value>IZ</value>
+  </data>
+  <data name="ResultSheetLeft" xml:space="preserve">
+    <value>links</value>
+  </data>
+  <data name="ResultSheetLow" xml:space="preserve">
+    <value>tief</value>
+  </data>
+  <data name="ResultSheetManual" xml:space="preserve">
+    <value>Manuell erfasst</value>
+  </data>
+  <data name="ResultSheetMinutes" xml:space="preserve">
+    <value>min</value>
   </data>
   <data name="ResultSheetNoValidShots" xml:space="preserve">
     <value>Die Auswahl enthält keine gültigen Schüsse.</value>
@@ -667,14 +685,20 @@
   <data name="ResultSheetPageOf" xml:space="preserve">
     <value>von</value>
   </data>
-  <data name="ResultSheetResult" xml:space="preserve">
-    <value>Ergebnis</value>
-  </data>
-  <data name="ResultSheetResultTenths" xml:space="preserve">
-    <value>Ergebnis (Zehntel)</value>
+  <data name="ResultSheetRight" xml:space="preserve">
+    <value>rechts</value>
   </data>
   <data name="ResultSheetRings" xml:space="preserve">
     <value>Ringe</value>
+  </data>
+  <data name="ResultSheetTeam" xml:space="preserve">
+    <value>Mannschaft</value>
+  </data>
+  <data name="ResultSheetTotal" xml:space="preserve">
+    <value>Gesamt</value>
+  </data>
+  <data name="ResultSheetTotalTenths" xml:space="preserve">
+    <value>Gesamt (Zehntel)</value>
   </data>
   <data name="SelectShots" xml:space="preserve">
     <value>Schüsse auswählen</value>

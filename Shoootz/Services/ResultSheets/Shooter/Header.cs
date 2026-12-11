@@ -37,6 +37,15 @@ internal static class Header
                     .AlignMiddle()
                     .Column(data =>
                     {
+                        if (sheet.Competition is { } competition)
+                        {
+                            data.Item()
+                                .AlignRight()
+                                .Text(competition)
+                                .FontSize(FontSize.Normal)
+                                .FontColor(Colors.Muted);
+                        }
+
                         data.Item().AlignRight().Text(GetShooterName(sheet)).FontSize(FontSize.Large).SemiBold();
                         data.Item().PaddingTop(5).AlignRight().Element(fields => ComposeFields(fields, sheet));
                         data.Item()
@@ -51,19 +60,16 @@ internal static class Header
     {
         List<FieldModel> fields =
         [
+            CreateField(nameof(Messages.ResultSheetInnerTenAbbreviation), FormatCount(Statistics.InnerTens(shots))),
             .. Enumerable
                 .Range(0, 11)
                 .Reverse()
                 .Select(ring => new FieldModel
                 {
                     Label = $"{ring}",
-                    Value = $"{shots.Count(shot => shot.Rings == ring)}",
+                    Value = FormatCount(shots.Count(shot => shot.Rings == ring)),
                 }),
-            new FieldModel
-            {
-                Label = LocalizationService.Instance[nameof(Messages.ResultSheetCount)],
-                Value = $"{shots.Count}",
-            },
+            CreateField(nameof(Messages.ResultSheetCount), $"{shots.Count}"),
         ];
 
         container
@@ -75,36 +81,19 @@ internal static class Header
 
     private static void ComposeFields(IContainer container, SheetModel sheet)
     {
-        List<FieldModel> fields =
-        [
-            new()
-            {
-                Label = LocalizationService.Instance[nameof(Messages.Club)],
-                Value = Formater.Value(sheet.Shooter.Club),
-            },
-            new()
-            {
-                Label = LocalizationService.Instance[nameof(Messages.ResultSheetDiscType)],
-                Value = Formater.DiscType(sheet.DiscType),
-            },
-            new() { Label = LocalizationService.Instance[nameof(Messages.Date)], Value = Formater.Date(sheet.Date) },
-        ];
+        List<FieldModel> fields = [CreateField(nameof(Messages.Club), Formater.Value(sheet.Shooter.Club))];
 
-        if (sheet.Discipline is { } discipline)
+        if (!string.IsNullOrWhiteSpace(sheet.Shooter.Team))
         {
-            fields.Insert(
-                1,
-                new FieldModel
-                {
-                    Label = LocalizationService.Instance[nameof(Messages.ResultSheetCompetition)],
-                    Value = discipline,
-                }
-            );
+            fields.Add(CreateField(nameof(Messages.ResultSheetTeam), sheet.Shooter.Team));
         }
+
+        fields.Add(CreateField(nameof(Messages.ResultSheetDiscType), Formater.DiscType(sheet.DiscType)));
+        fields.Add(CreateField(nameof(Messages.Date), Formater.Date(sheet.Date)));
 
         container.Row(row =>
         {
-            row.Spacing(22);
+            row.Spacing(16);
 
             foreach (FieldModel field in fields)
             {
@@ -116,6 +105,16 @@ internal static class Header
                     });
             }
         });
+    }
+
+    private static FieldModel CreateField(string messageKey, string value)
+    {
+        return new FieldModel { Label = LocalizationService.Instance[messageKey], Value = value };
+    }
+
+    private static string FormatCount(int count)
+    {
+        return count == 0 ? Formater.Dash : $"{count}";
     }
 
     private static string GetShooterName(SheetModel sheet)

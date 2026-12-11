@@ -14,11 +14,17 @@ internal static class Colors
 
     public const string ShotTen = "#a8141b";
 
-    public const string TargetCenter = "#012e3b";
+    public const string TableHeader = "#eef1f2";
 
-    public const string TargetFace = "#c9d6da";
+    public const string TargetCenter = "#ffffff";
 
-    public const string TargetRing = "#55707a";
+    public const string TargetFace = "#111111";
+
+    public const string TargetPaper = "#fbf3c6";
+
+    public const string TargetRingDark = "#8c8766";
+
+    public const string TargetRingLight = "#c9c9c9";
 
     public const string White = "#ffffff";
 

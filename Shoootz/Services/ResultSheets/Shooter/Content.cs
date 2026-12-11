@@ -9,7 +9,7 @@ namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Content
 {
-    private const float BlockSpacing = 29;
+    private const float BlockSpacing = 32;
 
     private const int SeriesPerPage = 4;
 

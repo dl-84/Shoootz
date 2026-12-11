@@ -28,6 +28,7 @@ internal static class SvgBuilder
         AppendRings(svg, view, geometry);
         AppendRingLabels(svg, geometry);
         AppendShots(svg, view, shots);
+        AppendUnknownMark(svg, view, shots);
         AppendFrame(svg, view);
 
         return svg.ToString();
@@ -42,7 +43,7 @@ internal static class SvgBuilder
         svg.Append("</clipPath></defs><g clip-path='url(#view)'>");
 
         svg.Append(
-            $"<rect x='{view.Origin}' y='{view.Origin}' width='{view.Size}' height='{view.Size}' fill='{Colors.White}'/>"
+            $"<rect x='{view.Origin}' y='{view.Origin}' width='{view.Size}' height='{view.Size}' fill='{Colors.TargetPaper}'/>"
         );
 
         svg.Append($"<circle r='{Format(geometry.BlackAreaRadius)}' fill='{Colors.TargetFace}'/>");
@@ -76,7 +77,7 @@ internal static class SvgBuilder
                 svg.Append(
                     $"<text x='{Format(x)}' y='{Format(y)}' font-family='Lato' "
                         + $"font-size='{Format(geometry.RingLabelSize)}' text-anchor='middle' "
-                        + $"fill='{Colors.Muted}'>{label.Ring}</text>"
+                        + $"fill='{Colors.White}'>{label.Ring}</text>"
                 );
             }
         }
@@ -86,8 +87,10 @@ internal static class SvgBuilder
     {
         foreach (double radius in geometry.CircleRadii)
         {
+            string ringColor = radius <= geometry.BlackAreaRadius ? Colors.TargetRingLight : Colors.TargetRingDark;
+
             svg.Append(
-                $"<circle r='{Format(radius)}' fill='none' stroke='{Colors.TargetRing}' "
+                $"<circle r='{Format(radius)}' fill='none' stroke='{ringColor}' "
                     + $"stroke-width='{Format(view.Radius * 0.008)}'/>"
             );
         }
@@ -111,6 +114,19 @@ internal static class SvgBuilder
                     + $"stroke-width='{Format(view.Radius * 0.012)}'/>"
             );
         }
+    }
+
+    private static void AppendUnknownMark(StringBuilder svg, ViewBox view, IReadOnlyCollection<ShotModel> shots)
+    {
+        if (shots.Count == 0 || shots.Any(shot => shot.Position is not null))
+        {
+            return;
+        }
+
+        svg.Append(
+            $"<text x='0' y='{Format(view.Radius * 0.3)}' font-family='Lato' font-size='{Format(view.Radius * 0.9)}' "
+                + $"text-anchor='middle' fill='{Colors.White}' fill-opacity='0.75'>?</text>"
+        );
     }
 
     private static string Format(double value)

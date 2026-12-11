@@ -10,6 +10,10 @@ internal class TargetGeometryModel
 
     public required IReadOnlyList<double> CircleRadii { get; init; }
 
+    public required double InnerTenMinimumDistance { get; init; }
+
+    public required decimal InnerTenMinimumTenths { get; init; }
+
     public required double MinimumViewRadius { get; init; }
 
     public required IReadOnlyList<RingLabelModel> RingLabels { get; init; }
