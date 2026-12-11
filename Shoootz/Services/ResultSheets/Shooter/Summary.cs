@@ -6,91 +6,78 @@ using QuestPDF.Infrastructure;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.ResultSheets.Common;
+using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Services.ResultSheets.Common;
 
 namespace Shoootz.Services.ResultSheets.Shooter;
 
 internal static class Summary
 {
-    private const float LineWidth = 0.75f;
+    private const float BlockSpacing = 8;
 
-    private const float RowPadding = 4;
+    private const float GroupPositionWidthFactor = 2;
 
-    public static void Compose(IContainer container, IReadOnlyCollection<ShotModel> shots)
+    public static void Compose(IContainer container, SheetModel sheet)
     {
+        IReadOnlyList<ShotModel> shots = sheet.Shots;
+        List<FieldModel> totals =
+        [
+            CreateField(nameof(Messages.ResultSheetTotal), Formater.Rings(shots)),
+            CreateField(nameof(Messages.ResultSheetTotalTenths), Formater.Tenths(shots)),
+        ];
         List<FieldModel> averages =
         [
             CreateField(nameof(Messages.ResultSheetAverageRings), Formater.AverageRings(shots)),
             CreateField(nameof(Messages.ResultSheetAverageTenthRings), Formater.AverageTenths(shots)),
+            CreateField(nameof(Messages.ResultSheetShootingTime), FormatShootingTime(sheet)),
         ];
         List<FieldModel> group =
         [
             CreateField(nameof(Messages.ResultSheetGroupDiameter), FormatGroupDiameter(shots)),
             CreateField(nameof(Messages.ResultSheetGroupPosition), FormatGroupPosition(shots)),
         ];
-        List<FieldModel> totalRings = [CreateField(nameof(Messages.ResultSheetTotal), Formater.Rings(shots))];
-        List<FieldModel> totalTenths = [CreateField(nameof(Messages.ResultSheetTotalTenths), Formater.Tenths(shots))];
 
-        container
-            .BorderBottom(1)
-            .BorderColor(Colors.Black)
-            .PaddingBottom(7)
-            .Column(column =>
-            {
-                column.Item().Row(row => ComposeColumns(row, averages, group, false));
-                column.Item().PaddingTop(RowPadding).LineHorizontal(LineWidth).LineColor(Colors.Line);
-                column.Item().PaddingTop(7).Row(row => ComposeColumns(row, totalRings, totalTenths, true));
-            });
-    }
-
-    private static void ComposeColumn(IContainer container, IReadOnlyList<FieldModel> fields, bool isEmphasized)
-    {
         container.Column(column =>
         {
-            for (int index = 0; index < fields.Count; index++)
-            {
-                bool isFirst = index == 0;
-                bool isLast = index == fields.Count - 1;
-                IContainer line = column.Item();
-
-                if (!isLast)
-                {
-                    line = line.BorderBottom(LineWidth).BorderColor(Colors.Line).PaddingBottom(RowPadding);
-                }
-
-                if (!isFirst)
-                {
-                    line = line.PaddingTop(RowPadding);
-                }
-
-                ComposeField(line, fields[index], isEmphasized);
-            }
+            column.Spacing(BlockSpacing);
+            column.Item().Row(row => ComposeTotals(row, totals));
+            column.Item().Row(row => ComposeFacts(row, averages, group));
         });
     }
 
-    private static void ComposeColumns(
+    private static void ComposeFacts(
         RowDescriptor row,
-        IReadOnlyList<FieldModel> left,
-        IReadOnlyList<FieldModel> right,
-        bool isEmphasized
+        IReadOnlyList<FieldModel> averages,
+        IReadOnlyList<FieldModel> group
     )
     {
-        row.Spacing(24);
-        row.RelativeItem().Element(column => ComposeColumn(column, left, isEmphasized));
-        row.RelativeItem().Element(column => ComposeColumn(column, right, isEmphasized));
+        row.Spacing(FieldTile.Gap);
+        row.RelativeItem().Row(left => ComposeTiles(left, averages, 1));
+        row.RelativeItem().Row(right => ComposeTiles(right, group, GroupPositionWidthFactor));
     }
 
-    private static void ComposeField(IContainer container, FieldModel field, bool isEmphasized)
+    private static void ComposeTiles(RowDescriptor row, IReadOnlyList<FieldModel> fields, float lastWidthFactor)
     {
-        FontWeight weight = isEmphasized ? FontWeight.SemiBold : FontWeight.Normal;
+        row.Spacing(FieldTile.Gap);
 
-        container
-            .DefaultTextStyle(style => style.FontSize(FontSize.Normal).Weight(weight))
-            .Row(row =>
-            {
-                row.AutoItem().Text(field.Label).FontColor(isEmphasized ? Colors.Black : Colors.Muted);
-                row.RelativeItem().AlignRight().Text(field.Value);
-            });
+        for (int index = 0; index < fields.Count; index++)
+        {
+            FieldModel field = fields[index];
+            bool isLast = index == fields.Count - 1;
+
+            row.RelativeItem(isLast ? lastWidthFactor : 1)
+                .Element(tile => FieldTile.Compose(tile, field, FieldTileStyleModel.Fact));
+        }
+    }
+
+    private static void ComposeTotals(RowDescriptor row, IReadOnlyList<FieldModel> totals)
+    {
+        row.Spacing(FieldTile.Gap);
+
+        foreach (FieldModel total in totals)
+        {
+            row.RelativeItem().Element(tile => FieldTile.Compose(tile, total, FieldTileStyleModel.Total));
+        }
     }
 
     private static FieldModel CreateField(string messageKey, string value)
@@ -126,5 +113,19 @@ internal static class Summary
     private static string FormatMillimeters(double value)
     {
         return $"{value.ToString("0.00", CultureInfo.CurrentCulture)} mm";
+    }
+
+    private static string FormatShootingTime(SheetModel sheet)
+    {
+        TimeSpan total = TimeSpan.Zero;
+
+        foreach (SeriesModel series in sheet.Series)
+        {
+            total += series.Shots[^1].Time - series.Shots[0].Time;
+        }
+
+        string minutes = LocalizationService.Instance[nameof(Messages.ResultSheetMinutes)];
+
+        return total > TimeSpan.Zero ? $"{Formater.Duration(total)} {minutes}" : Formater.Dash;
     }
 }
