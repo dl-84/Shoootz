@@ -763,4 +763,13 @@
   <data name="DeleteClubsTitle" xml:space="preserve">
     <value>Vereine löschen</value>
   </data>
+  <data name="ClubNameLabel" xml:space="preserve">
+    <value>Vereinsname</value>
+  </data>
+  <data name="ClubNumberLabel" xml:space="preserve">
+    <value>Vereinsnummer</value>
+  </data>
+  <data name="OptionalField" xml:space="preserve">
+    <value>Optionale Angabe</value>
+  </data>
 </root>

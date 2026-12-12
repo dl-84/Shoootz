@@ -1,0 +1,50 @@
+<UserControl x:Class="Shoootz.Views.Data.Clubs.Dialogs.ClubEditDialog.ClubEditDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Width="720">
+
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="{DynamicResource SpacingXSmall}"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{common:Localization ClubNumberLabel}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{common:Localization OptionalField}" />
+            </StackPanel>
+            <TextBox x:Name="NumberField"
+                     Grid.Column="1"
+                     MaxLength="50"
+                     PlaceholderText="{common:Localization ClubNumberLabel}"
+                     VerticalAlignment="Center"
+                     Width="356"
+                     common:InputFieldClearExtension.IsEnabled="True"
+                     common:InputFieldFilterExtension.AllowedPattern="[0-9]" />
+        </Grid>
+        <Border Classes="settings-row-divider" />
+
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="{DynamicResource SpacingXSmall}"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{common:Localization ClubNameLabel}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{common:Localization RequiredField}" />
+            </StackPanel>
+            <TextBox x:Name="NameField"
+                     Grid.Column="1"
+                     MaxLength="255"
+                     PlaceholderText="{common:Localization ClubNameLabel}"
+                     VerticalAlignment="Center"
+                     Width="356"
+                     common:InputFieldClearExtension.IsEnabled="True" />
+        </Grid>
+        <Border Classes="settings-row-divider"
+                Margin="0,24,0,0" />
+    </StackPanel>
+</UserControl>

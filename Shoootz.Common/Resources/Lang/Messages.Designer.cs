@@ -283,11 +283,29 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Club name.
+        /// </summary>
+        internal static string ClubNameLabel {
+            get {
+                return ResourceManager.GetString("ClubNameLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number.
         /// </summary>
         internal static string ClubNumber {
             get {
                 return ResourceManager.GetString("ClubNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Club number.
+        /// </summary>
+        internal static string ClubNumberLabel {
+            get {
+                return ResourceManager.GetString("ClubNumberLabel", resourceCulture);
             }
         }
         
@@ -1206,6 +1224,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string OpenFolderDescription {
             get {
                 return ResourceManager.GetString("OpenFolderDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional.
+        /// </summary>
+        internal static string OptionalField {
+            get {
+                return ResourceManager.GetString("OptionalField", resourceCulture);
             }
         }
         

@@ -10,12 +10,12 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
-using Controls.FormField;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Club;
 using Shoootz.ViewModels.Data.Clubs;
+using Shoootz.Views.Data.Clubs.Dialogs.ClubEditDialog;
 using Shoootz.Views.Extensions;
 
 namespace Shoootz.Views.Data.Clubs;
@@ -112,51 +112,25 @@ public partial class ClubsView : UserControl
         Func<string, string?, Task> onConfirmed
     )
     {
-        FormFieldControl numberField = new()
-        {
-            AllowedPattern = "[0-9]",
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            Label = LocalizationService.Instance[nameof(Messages.ClubNumber)],
-            MaxLength = 50,
-            Text = initialNumber,
-            Width = double.NaN,
-        };
-
-        FormFieldControl nameField = new()
-        {
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            Label = LocalizationService.Instance[nameof(Messages.Name)],
-            MaxLength = 255,
-            Text = initialName,
-            Width = double.NaN,
-        };
-
-        StackPanel dialogContent = new() { Children = { numberField, nameField }, Spacing = 12 };
+        ClubEditDialogView editView = new();
+        editView.LoadClub(initialName, initialNumber);
 
         ContentDialog dialog = new()
         {
-            DialogContent = dialogContent,
+            DialogContent = editView,
             DialogTitle = dialogTitle,
-            IsSubmitEnabled = !string.IsNullOrWhiteSpace(initialName),
-            SizeToContent = SizeToContent.Height,
+            IsSubmitEnabled = editView.IsValid,
+            SizeToContent = SizeToContent.WidthAndHeight,
             SubmitIcon = Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[submitTextKey],
-            Width = 480,
         };
-
-        nameField.PropertyChanged += (_, args) =>
-        {
-            if (args.Property == FormFieldControl.TextProperty)
-            {
-                dialog.IsSubmitEnabled = !string.IsNullOrWhiteSpace(nameField.Text);
-            }
-        };
+        editView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = editView.IsValid;
 
         bool? result = await DialogService.ShowAsync(this, dialog.ShowDialog<bool?>);
 
         if (result is true)
         {
-            await onConfirmed(nameField.Text ?? string.Empty, numberField.Text);
+            await onConfirmed(editView.ClubName, editView.ClubNumber);
         }
     }
 
