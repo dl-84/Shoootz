@@ -117,7 +117,7 @@ public partial class ShooterResultView : UserControl
             Height = 480,
             SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
             SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
-            Width = 640,
+            Width = 752,
         };
 
         dialog.Bind(

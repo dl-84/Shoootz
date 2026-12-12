@@ -153,8 +153,6 @@ public static class DialogService
             content.Children.Add(optionRow);
         }
 
-        content.Children.Add(new Border { Classes = { "settings-row-divider" }, Margin = new Thickness(0, 24, 0, 0) });
-
         bool? result = await ShowAsync(visual, dialogWindow =>
             new ContentDialog
             {

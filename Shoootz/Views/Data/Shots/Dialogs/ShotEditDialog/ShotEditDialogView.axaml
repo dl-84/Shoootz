@@ -35,7 +35,5 @@
                      common:InputFieldClearExtension.IsEnabled="True"
                      common:InputFieldFilterExtension.AllowedPattern="[0-9,]" />
         </Grid>
-        <Border Classes="settings-row-divider"
-                Margin="0,24,0,0" />
     </StackPanel>
 </UserControl>

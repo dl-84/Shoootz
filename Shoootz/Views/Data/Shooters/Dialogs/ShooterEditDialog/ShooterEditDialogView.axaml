@@ -85,7 +85,5 @@
                                    Grid.Column="1"
                                    Width="356" />
         </Grid>
-        <Border Classes="settings-row-divider"
-                Margin="0,24,0,0" />
     </StackPanel>
 </UserControl>
