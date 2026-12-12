@@ -28,7 +28,7 @@ public partial class ShotsView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-        ShotsListBox.AddHandler(InputElement.PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        ShotsListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
@@ -146,22 +146,26 @@ public partial class ShotsView : UserControl
         ShotAddDialogView entryView = new();
         entryView.SetShooterOptions(shooters);
 
-        bool? result = await DialogService.ShowAsync(this, window =>
-            new ContentDialog
+        await DialogService.ShowAsync(this, window =>
+        {
+            ContentDialog dialog = new()
             {
                 DialogContent = entryView,
                 DialogTitle = LocalizationService.Instance[nameof(Messages.AddShotTitle)],
+                IsSubmitEnabled = entryView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitAction = () => viewModel.ExecuteSaveManualShotsAsync(entryView.BuildShots()),
                 SubmitIcon = Application.Current?.FindResource("PlusOutlineIcon") as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Add)],
-                SubmitValidator = entryView.Validate,
-            }.ShowDialog<bool?>(window)
-        );
+            };
+            entryView.ValidityChanged += (_, _) =>
+            {
+                dialog.ErrorText = entryView.ValidationMessage;
+                dialog.IsSubmitEnabled = entryView.IsValid;
+            };
 
-        if (result is true)
-        {
-            await viewModel.ExecuteSaveManualShotsAsync(entryView.BuildShots());
-        }
+            return dialog.ShowDialog<bool?>(window);
+        });
     }
 
     private async Task OpenShotEditDialogAsync(ShotsViewModel viewModel, ShotModel shot)

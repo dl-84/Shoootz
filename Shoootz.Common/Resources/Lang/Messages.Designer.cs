@@ -229,6 +229,24 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check series {0}.
+        /// </summary>
+        internal static string CheckSeries {
+            get {
+                return ResourceManager.GetString("CheckSeries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check shot {0}.
+        /// </summary>
+        internal static string CheckShot {
+            get {
+                return ResourceManager.GetString("CheckShot", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Close.
         /// </summary>
         internal static string Close {
@@ -1165,6 +1183,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Point in time.
+        /// </summary>
+        internal static string PointInTime {
+            get {
+                return ResourceManager.GetString("PointInTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Port.
         /// </summary>
         internal static string Port {
@@ -1570,7 +1597,25 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Series total (10 shots).
+        ///   Looks up a localized string similar to 10 shots per series.
+        /// </summary>
+        internal static string SeriesHint {
+            get {
+                return ResourceManager.GetString("SeriesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Series.
+        /// </summary>
+        internal static string SeriesPlural {
+            get {
+                return ResourceManager.GetString("SeriesPlural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Series (10 shots).
         /// </summary>
         internal static string SeriesTotal {
             get {
@@ -1966,6 +2011,24 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Up to 4 shots.
+        /// </summary>
+        internal static string SingleShotsHint {
+            get {
+                return ResourceManager.GetString("SingleShotsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Single shots.
+        /// </summary>
+        internal static string SingleShotsPlural {
+            get {
+                return ResourceManager.GetString("SingleShotsPlural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start.
         /// </summary>
         internal static string Start {
@@ -2079,6 +2142,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Time {
             get {
                 return ResourceManager.GetString("Time", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time.
+        /// </summary>
+        internal static string TimeOfDay {
+            get {
+                return ResourceManager.GetString("TimeOfDay", resourceCulture);
             }
         }
         

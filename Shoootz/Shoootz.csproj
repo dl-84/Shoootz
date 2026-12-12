@@ -54,6 +54,7 @@
     <ProjectReference Include="..\..\Library\Avalonia\Controls\IconButton\IconButton.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\SiteActionBar\SiteActionBar.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\TextEditor\TextEditor.csproj" />
+    <ProjectReference Include="..\..\Library\Avalonia\Controls\TimeInput\TimeInput.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Themes\Lagoon\Lagoon.csproj" />
     <ProjectReference Include="..\..\Library\C#\Result\Result.csproj" />
     <ProjectReference Include="..\Shoootz.Common\Shoootz.Common.csproj" />

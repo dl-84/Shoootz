@@ -87,18 +87,18 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         }
     }
 
-    public async Task ExecuteSaveManualShotsAsync(List<ShotModel> shots)
+    public async Task<string?> ExecuteSaveManualShotsAsync(List<ShotModel> shots)
     {
         Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveManualShotsAsync(shots);
 
-        await result.Match(
-            async _ => await LoadShotsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is null)
+        {
+            await LoadShotsAsync();
+        }
+
+        return errorMessage;
     }
 
     public ShotModel? GetSelectedShot()

@@ -515,7 +515,28 @@
     <value>Single shot</value>
   </data>
   <data name="SeriesTotal" xml:space="preserve">
-    <value>Series total (10 shots)</value>
+    <value>Series (10 shots)</value>
+  </data>
+  <data name="CheckSeries" xml:space="preserve">
+    <value>Check series {0}</value>
+  </data>
+  <data name="CheckShot" xml:space="preserve">
+    <value>Check shot {0}</value>
+  </data>
+  <data name="SeriesHint" xml:space="preserve">
+    <value>10 shots per series</value>
+  </data>
+  <data name="SeriesPlural" xml:space="preserve">
+    <value>Series</value>
+  </data>
+  <data name="SingleShotsHint" xml:space="preserve">
+    <value>Up to 4 shots</value>
+  </data>
+  <data name="SingleShotsPlural" xml:space="preserve">
+    <value>Single shots</value>
+  </data>
+  <data name="PointInTime" xml:space="preserve">
+    <value>Point in time</value>
   </data>
   <data name="SeriesTotalInvalidMessage" xml:space="preserve">
     <value>Please enter a valid series total (0-100).</value>
@@ -710,6 +731,9 @@
     <value>Select shots</value>
   </data>
   <data name="Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="TimeOfDay" xml:space="preserve">
     <value>Time</value>
   </data>
   <data name="ClubNumber" xml:space="preserve">
