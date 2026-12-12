@@ -174,16 +174,26 @@ public partial class ShotsView : UserControl
         editView.LoadShot(shot);
 
         bool? result = await DialogService.ShowAsync(this, window =>
-            new ContentDialog
+        {
+            ContentDialog dialog = new()
             {
                 DialogContent = editView,
                 DialogTitle = LocalizationService.Instance[nameof(Messages.EditShotTitle)],
                 SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
-                SubmitValidator = editView.Validate,
-            }.ShowDialog<bool?>(window)
-        );
+            };
+            dialog.SubmitValidator = () =>
+            {
+                bool isValid = editView.Validate();
+                dialog.ErrorText = editView.ErrorMessage;
+
+                return isValid;
+            };
+            editView.ValidityChanged += (_, _) => dialog.ErrorText = null;
+
+            return dialog.ShowDialog<bool?>(window);
+        });
 
         if (result is true)
         {

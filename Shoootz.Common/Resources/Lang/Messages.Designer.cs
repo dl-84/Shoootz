@@ -823,7 +823,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid distance value..
+        ///   Looks up a localized string similar to Please enter a valid distance value (0-9999.9)..
         /// </summary>
         internal static string DistanceInvalidMessage {
             get {
@@ -1539,6 +1539,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ResultSheetTotalTenths {
             get {
                 return ResourceManager.GetString("ResultSheetTotalTenths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ring value.
+        /// </summary>
+        internal static string RingValue {
+            get {
+                return ResourceManager.GetString("RingValue", resourceCulture);
             }
         }
         

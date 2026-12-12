@@ -12,6 +12,7 @@ using Shoootz.Common.Services.Localization;
 using Shoootz.DisagOriginUpdMessage;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
+using Shoootz.Views.Extensions;
 
 namespace Shoootz.Views.Data.Shots.Dialogs.ShotAddDialog;
 
@@ -48,8 +49,8 @@ public partial class ShotAddDialogView : UserControl
             _seriesFields[index].PlaceholderText = $"{seriesText} {index + 1}";
             _shotFields[index].PlaceholderText = shotText;
 
-            _distanceFields[index].AddHandler(TextInputEvent, OnDecimalFieldTextInput, RoutingStrategies.Tunnel);
-            _shotFields[index].AddHandler(TextInputEvent, OnDecimalFieldTextInput, RoutingStrategies.Tunnel);
+            _distanceFields[index].AddHandler(TextInputEvent, OnDistanceTextInput, RoutingStrategies.Tunnel);
+            _shotFields[index].AddHandler(TextInputEvent, OnShotTextInput, RoutingStrategies.Tunnel);
 
             _distanceFields[index].TextChanged += OnFieldTextChanged;
             _seriesFields[index].TextChanged += OnFieldTextChanged;
@@ -141,9 +142,17 @@ public partial class ShotAddDialogView : UserControl
 
                 double? distance = string.IsNullOrWhiteSpace(_distanceFields[index].Text)
                     ? null
-                    : ParseDecimal(_distanceFields[index].Text);
+                    : DecimalFieldInputExtension.Parse(_distanceFields[index].Text);
 
-                shots.Add(CreateShot(shooter, discType, shotDateTime, ParseDecimal(_shotFields[index].Text), distance));
+                shots.Add(
+                    CreateShot(
+                        shooter,
+                        discType,
+                        shotDateTime,
+                        DecimalFieldInputExtension.Parse(_shotFields[index].Text),
+                        distance
+                    )
+                );
             }
 
             return shots;
@@ -216,28 +225,15 @@ public partial class ShotAddDialogView : UserControl
             return !hasDistance;
         }
 
-        bool isShotValid =
-            TryParseDecimal(shotText, out double decValue) && decValue is >= 0 and <= ShotModel.MaxDecValue;
-
-        bool isDistanceValid = !hasDistance || (TryParseDecimal(distanceText, out double distance) && distance >= 0);
-
-        return isShotValid && isDistanceValid;
+        return DecimalFieldInputExtension.IsValid(shotText, ShotModel.MaxDecValue)
+            && (!hasDistance || DecimalFieldInputExtension.IsValid(distanceText, ShotModel.MaxDistance));
     }
 
-    private static void OnDecimalFieldTextInput(object? sender, TextInputEventArgs e)
+    private static void OnDistanceTextInput(object? sender, TextInputEventArgs e)
     {
-        if (sender is not TextBox textBox || e.Text != ",")
+        if (sender is TextBox textBox)
         {
-            return;
-        }
-
-        string text = textBox.Text ?? string.Empty;
-        int selectionStart = Math.Min(Math.Min(textBox.SelectionStart, textBox.SelectionEnd), text.Length);
-        int selectionEnd = Math.Min(Math.Max(textBox.SelectionStart, textBox.SelectionEnd), text.Length);
-
-        if (text.Remove(selectionStart, selectionEnd - selectionStart).Contains(','))
-        {
-            e.Handled = true;
+            DecimalFieldInputExtension.Filter(textBox, e, ShotModel.MaxDistance);
         }
     }
 
@@ -246,15 +242,12 @@ public partial class ShotAddDialogView : UserControl
         e.Handled = true;
     }
 
-    private static double ParseDecimal(string? text)
+    private static void OnShotTextInput(object? sender, TextInputEventArgs e)
     {
-        TryParseDecimal(text, out double value);
-        return value;
-    }
-
-    private static bool TryParseDecimal(string? text, out double value)
-    {
-        return double.TryParse(text?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        if (sender is TextBox textBox)
+        {
+            DecimalFieldInputExtension.Filter(textBox, e, ShotModel.MaxDecValue);
+        }
     }
 
     private int GetInvalidSeriesIndex()

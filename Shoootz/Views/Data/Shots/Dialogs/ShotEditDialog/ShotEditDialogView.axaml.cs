@@ -1,6 +1,9 @@
-using System.Globalization;
+using System;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Shoootz.Common.Resources.Lang;
+using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Shot;
 using Shoootz.Views.Extensions;
 
@@ -9,56 +12,83 @@ namespace Shoootz.Views.Data.Shots.Dialogs.ShotEditDialog;
 /// <inheritdoc/>
 public partial class ShotEditDialogView : UserControl
 {
+    private const string ErrorClass = "error";
+
     private bool _isEmptyDistanceAllowed;
 
     public ShotEditDialogView()
     {
         InitializeComponent();
+        DecValueField.AddHandler(TextInputEvent, OnDecValueTextInput, RoutingStrategies.Tunnel);
+        DecValueField.TextChanged += OnFieldTextChanged;
+        DistanceField.AddHandler(TextInputEvent, OnDistanceTextInput, RoutingStrategies.Tunnel);
+        DistanceField.TextChanged += OnFieldTextChanged;
     }
+
+    internal event EventHandler? ValidityChanged;
+
+    internal string? ErrorMessage { get; private set; }
 
     internal void ApplyTo(ShotModel shot)
     {
-        shot.DecValue = ParseDecimal(DecValueField.Text);
-        shot.Distance = string.IsNullOrWhiteSpace(DistanceField.Text) ? null : ParseDecimal(DistanceField.Text);
+        shot.DecValue = DecimalFieldInputExtension.Parse(DecValueField.Text);
+        shot.Distance = string.IsNullOrWhiteSpace(DistanceField.Text)
+            ? null
+            : DecimalFieldInputExtension.Parse(DistanceField.Text);
     }
 
     internal void LoadShot(ShotModel shot)
     {
         _isEmptyDistanceAllowed = shot.Source == ShotSourceType.Manual;
-        DecValueField.Text = shot.DecValue.ToString("0.0", CultureInfo.CurrentCulture);
-        DistanceField.Text = shot.Distance?.ToString("0.0", CultureInfo.CurrentCulture);
+        DecValueField.Text = DecimalFieldInputExtension.Format(shot.DecValue);
+        DistanceField.Text = shot.Distance is { } distance ? DecimalFieldInputExtension.Format(distance) : null;
     }
 
     internal bool Validate()
     {
-        bool isDecValueValid = DecValueField.SetError(
-            TryParseDecimal(DecValueField.Text, out double decValue)
-                && decValue >= 0
-                && decValue <= ShotModel.MaxDecValue,
-            nameof(Messages.ShotValueInvalidMessage)
-        );
+        bool isDecValueValid = DecimalFieldInputExtension.IsValid(DecValueField.Text, ShotModel.MaxDecValue);
 
-        bool isDistanceValid = DistanceField.SetError(
+        bool isDistanceValid =
             (_isEmptyDistanceAllowed && string.IsNullOrWhiteSpace(DistanceField.Text))
-                || (
-                    TryParseDecimal(DistanceField.Text, out double distance)
-                    && distance >= 0
-                    && double.IsFinite(distance)
-                ),
-            nameof(Messages.DistanceInvalidMessage)
-        );
+            || DecimalFieldInputExtension.IsValid(DistanceField.Text, ShotModel.MaxDistance);
+
+        DecValueField.Classes.Set(ErrorClass, !isDecValueValid);
+        DistanceField.Classes.Set(ErrorClass, !isDistanceValid);
+
+        string? messageKey = null;
+
+        if (!isDecValueValid)
+        {
+            messageKey = nameof(Messages.ShotValueInvalidMessage);
+        }
+        else if (!isDistanceValid)
+        {
+            messageKey = nameof(Messages.DistanceInvalidMessage);
+        }
+
+        ErrorMessage = messageKey is null ? null : LocalizationService.Instance[messageKey];
 
         return isDecValueValid && isDistanceValid;
     }
 
-    private static double ParseDecimal(string? text)
+    private void OnDecValueTextInput(object? sender, TextInputEventArgs e)
     {
-        TryParseDecimal(text, out double value);
-        return value;
+        DecimalFieldInputExtension.Filter(DecValueField, e, ShotModel.MaxDecValue);
     }
 
-    private static bool TryParseDecimal(string? text, out double value)
+    private void OnDistanceTextInput(object? sender, TextInputEventArgs e)
     {
-        return double.TryParse(text?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        DecimalFieldInputExtension.Filter(DistanceField, e, ShotModel.MaxDistance);
+    }
+
+    private void OnFieldTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (sender is TextBox textBox)
+        {
+            textBox.Classes.Set(ErrorClass, false);
+        }
+
+        ErrorMessage = null;
+        ValidityChanged?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -448,6 +448,9 @@
   <data name="LastnameAndFirstname" xml:space="preserve">
     <value>Last name and first name</value>
   </data>
+  <data name="RingValue" xml:space="preserve">
+    <value>Ring value</value>
+  </data>
   <data name="RequiredField" xml:space="preserve">
     <value>Required field</value>
   </data>
@@ -482,7 +485,7 @@
     <value>Please enter a valid shot value (0-10.9).</value>
   </data>
   <data name="DistanceInvalidMessage" xml:space="preserve">
-    <value>Please enter a valid distance value.</value>
+    <value>Please enter a valid distance value (0-9999.9).</value>
   </data>
   <data name="ShotSourceReceiverTooltip" xml:space="preserve">
     <value>Received electronically</value>

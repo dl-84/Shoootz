@@ -448,6 +448,9 @@
   <data name="LastnameAndFirstname" xml:space="preserve">
     <value>Nachname und Vorname</value>
   </data>
+  <data name="RingValue" xml:space="preserve">
+    <value>Ringwert</value>
+  </data>
   <data name="RequiredField" xml:space="preserve">
     <value>Pflichtfeld</value>
   </data>
@@ -482,7 +485,7 @@
     <value>Bitte einen gültigen Schusswert eingeben (0-10,9).</value>
   </data>
   <data name="DistanceInvalidMessage" xml:space="preserve">
-    <value>Bitte einen gültigen Teiler eingeben.</value>
+    <value>Bitte einen gültigen Teiler eingeben (0-9999,9).</value>
   </data>
   <data name="ShotSourceReceiverTooltip" xml:space="preserve">
     <value>Elektronisch empfangen</value>

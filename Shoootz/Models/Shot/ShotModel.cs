@@ -7,6 +7,8 @@ internal class ShotModel
 {
     public const double MaxDecValue = 10.9;
 
+    public const double MaxDistance = 9999.9;
+
     public int Count { get; set; }
 
     public double DecValue { get; set; }
