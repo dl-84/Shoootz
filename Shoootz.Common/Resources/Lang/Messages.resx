@@ -436,6 +436,9 @@
   <data name="RelayedPackets" xml:space="preserve">
     <value>Relayed Packets</value>
   </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>Required field</value>
+  </data>
   <data name="RequiredFieldsHint" xml:space="preserve">
     <value>* Required field</value>
   </data>

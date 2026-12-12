@@ -14,9 +14,14 @@
 
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
-            <TextBlock Grid.Column="0"
-                       Classes="settings-row-label"
-                       Text="{common:Localization Shooter}" />
+            <StackPanel Grid.Column="0"
+                        Spacing="{DynamicResource SpacingXSmall}"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{common:Localization Shooter}" />
+                <TextBlock Classes="settings-row-description"
+                           Text="{common:Localization RequiredField}" />
+            </StackPanel>
             <ComboBox x:Name="ShooterComboBox"
                       Grid.Column="1"
                       IsTextSearchEnabled="False"

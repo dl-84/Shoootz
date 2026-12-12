@@ -436,6 +436,9 @@
   <data name="RelayedPackets" xml:space="preserve">
     <value>Weitergeleitete Pakete</value>
   </data>
+  <data name="RequiredField" xml:space="preserve">
+    <value>Pflichtfeld</value>
+  </data>
   <data name="RequiredFieldsHint" xml:space="preserve">
     <value>* Pflichtfeld</value>
   </data>
