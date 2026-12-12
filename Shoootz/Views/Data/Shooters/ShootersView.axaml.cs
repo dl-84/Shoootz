@@ -11,6 +11,7 @@ using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Shooter;
 using Shoootz.ViewModels.Data.Shooters;
+using Shoootz.Views.Data.Shooters.Dialogs.ClubAssignDialog;
 using Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
 using Shoootz.Views.Extensions;
 
@@ -89,29 +90,30 @@ public partial class ShootersView : UserControl
 
         List<string> clubNames = await viewModel.GetClubNamesAsync();
 
-        string hint = string.Format(
-            LocalizationService.Instance[
-                selectedCount == 1
-                    ? nameof(Messages.AssignClubSelectedShooter)
-                    : nameof(Messages.AssignClubSelectedShooters)
-            ],
-            selectedCount
-        );
+        ClubAssignDialogView assignView = new();
+        assignView.SetClubOptions(clubNames);
+        assignView.SetSelectedShooterCount(selectedCount);
 
-        string? clubName = await DialogService.ShowSelectDialogAsync(
-            this,
-            LocalizationService.Instance[nameof(Messages.AssignClubTitle)],
-            LocalizationService.Instance[nameof(Messages.Club)],
-            clubNames,
-            LocalizationService.Instance[nameof(Messages.Assign)],
-            Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
-            hint
-        );
-
-        if (clubName is not null)
+        await DialogService.ShowAsync(this, window =>
         {
-            await viewModel.ExecuteAssignClubAsync(clubName);
-        }
+            ContentDialog dialog = new()
+            {
+                DialogContent = assignView,
+                DialogTitle = LocalizationService.Instance[nameof(Messages.AssignClubTitle)],
+                IsSubmitEnabled = assignView.IsValid,
+                SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitAction = async () =>
+                {
+                    await viewModel.ExecuteAssignClubAsync(assignView.SelectedClub!);
+                    return null;
+                },
+                SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Assign)],
+            };
+            assignView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = assignView.IsValid;
+
+            return dialog.ShowDialog<bool?>(window);
+        });
     }
 
     private async Task OpenConfirmDeleteDialogAsync(ShootersViewModel viewModel)

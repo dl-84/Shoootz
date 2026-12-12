@@ -2,6 +2,7 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
              xmlns:loc="using:Shoootz.Extensions"
+             xmlns:sc="using:Controls.SearchableComboBox"
              xmlns:shooter="using:Shoootz.Models.Shooter"
              xmlns:ti="using:Controls.TimeInput"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
@@ -22,112 +23,10 @@
                 <TextBlock Classes="settings-row-description"
                            Text="{common:Localization RequiredField}" />
             </StackPanel>
-            <ComboBox x:Name="ShooterComboBox"
-                      Grid.Column="1"
-                      IsTextSearchEnabled="False"
-                      MaxDropDownHeight="240"
-                      Width="356">
-                <ComboBox.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel />
-                    </ItemsPanelTemplate>
-                </ComboBox.ItemsPanel>
-                <ComboBox.Template>
-                    <ControlTemplate TargetType="ComboBox">
-                        <DataValidationErrors>
-                            <Grid ColumnDefinitions="*,32">
-                                <Border x:Name="Background"
-                                        Grid.Column="0"
-                                        Grid.ColumnSpan="2"
-                                        Background="{TemplateBinding Background}"
-                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}"
-                                        CornerRadius="{TemplateBinding CornerRadius}"
-                                        MinWidth="{DynamicResource ComboBoxThemeMinWidth}" />
-                                <Border x:Name="HighlightBackground"
-                                        Grid.Column="0"
-                                        Grid.ColumnSpan="2"
-                                        Background="{DynamicResource ComboBoxBackgroundUnfocused}"
-                                        BorderBrush="{DynamicResource ComboBoxBackgroundBorderBrushUnfocused}"
-                                        BorderThickness="{TemplateBinding BorderThickness}"
-                                        CornerRadius="{TemplateBinding CornerRadius}"
-                                        IsVisible="False" />
-                                <ContentControl x:Name="ContentPresenter"
-                                                Grid.Column="0"
-                                                Content="{TemplateBinding SelectionBoxItem}"
-                                                ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
-                                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                Margin="{TemplateBinding Padding}"
-                                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
-                                <PathIcon x:Name="DropDownGlyph"
-                                          Grid.Column="1"
-                                          Data="M1939 486L2029 576L1024 1581L19 576L109 486L1024 1401L1939 486Z"
-                                          Foreground="{DynamicResource ComboBoxDropDownGlyphForeground}"
-                                          Height="12"
-                                          HorizontalAlignment="Right"
-                                          IsHitTestVisible="False"
-                                          Margin="0,0,10,0"
-                                          UseLayoutRounding="False"
-                                          VerticalAlignment="Center"
-                                          Width="12" />
-                                <Popup x:Name="PART_Popup"
-                                       InheritsTransform="True"
-                                       IsLightDismissEnabled="True"
-                                       IsOpen="{TemplateBinding IsDropDownOpen,
-                                                                Mode=TwoWay}"
-                                       MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
-                                       PlacementTarget="Background"
-                                       WindowManagerAddShadowHint="False">
-                                    <Border x:Name="PopupBorder"
-                                            Background="{DynamicResource ComboBoxDropDownBackground}"
-                                            BorderBrush="{DynamicResource ComboBoxDropDownBorderBrush}"
-                                            BorderThickness="{DynamicResource ComboBoxDropdownBorderThickness}"
-                                            CornerRadius="{DynamicResource OverlayCornerRadius}"
-                                            HorizontalAlignment="Stretch"
-                                            Padding="{DynamicResource ComboBoxDropdownBorderPadding}">
-                                        <StackPanel>
-                                            <TextBox x:Name="ShooterSearchBox"
-                                                     Margin="8,8,8,4">
-                                                <TextBox.InnerRightContent>
-                                                    <Panel>
-                                                        <Path x:Name="ShooterSearchIcon"
-                                                              Data="{DynamicResource SearchOutlineIcon}"
-                                                              Height="16"
-                                                              Margin="0,0,10,0"
-                                                              Stretch="Uniform"
-                                                              Stroke="{DynamicResource TextMutedBrush}"
-                                                              StrokeJoin="Round"
-                                                              StrokeLineCap="Round"
-                                                              StrokeThickness="1.5"
-                                                              Width="16" />
-                                                        <Border x:Name="ShooterSearchClearButton"
-                                                                Classes="icon-action"
-                                                                Margin="0,0,4,0"
-                                                                Padding="6"
-                                                                IsVisible="False">
-                                                            <Path Data="{DynamicResource XOutlineIcon}"
-                                                                  Height="12"
-                                                                  Width="12" />
-                                                        </Border>
-                                                    </Panel>
-                                                </TextBox.InnerRightContent>
-                                            </TextBox>
-                                            <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                                          IsScrollChainingEnabled="False"
-                                                          MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                                          VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
-                                                <ItemsPresenter x:Name="PART_ItemsPresenter"
-                                                                ItemsPanel="{TemplateBinding ItemsPanel}"
-                                                                Margin="{DynamicResource ComboBoxDropdownContentMargin}" />
-                                            </ScrollViewer>
-                                        </StackPanel>
-                                    </Border>
-                                </Popup>
-                            </Grid>
-                        </DataValidationErrors>
-                    </ControlTemplate>
-                </ComboBox.Template>
-                <ComboBox.ItemTemplate>
+            <sc:SearchableComboBox x:Name="ShooterComboBox"
+                                   Grid.Column="1"
+                                   Width="356">
+                <sc:SearchableComboBox.ItemTemplate>
                     <DataTemplate x:DataType="shooter:ShooterModel">
                         <TextBlock>
                             <TextBlock.Text>
@@ -138,8 +37,8 @@
                             </TextBlock.Text>
                         </TextBlock>
                     </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
+                </sc:SearchableComboBox.ItemTemplate>
+            </sc:SearchableComboBox>
         </Grid>
         <Border Classes="settings-row-divider" />
 

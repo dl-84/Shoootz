@@ -4,11 +4,8 @@ using System.Globalization;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Primitives;
-using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using Controls.TimeInput;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
@@ -32,12 +29,6 @@ public partial class ShotAddDialogView : UserControl
     private readonly TextBox[] _seriesFields;
 
     private readonly TextBox[] _shotFields;
-
-    private TextBox? _shooterSearchBox;
-
-    private Border? _shooterSearchClearButton;
-
-    private Path? _shooterSearchIcon;
 
     public ShotAddDialogView()
     {
@@ -84,10 +75,9 @@ public partial class ShotAddDialogView : UserControl
 
         Loaded += OnLoaded;
         DiscTypeComboBox.SelectionChanged += OnComboBoxSelectionChanged;
-        ShooterComboBox.AddHandler(KeyDownEvent, OnShooterKeyDown, RoutingStrategies.Tunnel);
-        ShooterComboBox.DropDownOpened += OnShooterDropDownOpened;
+        ShooterComboBox.SearchTextSelector = item =>
+            item is ShooterModel shooter ? $"{shooter.Lastname} {shooter.Firstname}" : string.Empty;
         ShooterComboBox.SelectionChanged += OnComboBoxSelectionChanged;
-        ShooterComboBox.TemplateApplied += OnShooterTemplateApplied;
         ShotDatePicker.SelectedDateChanged += OnDateChanged;
         TimeField.PropertyChanged += OnTimeFieldPropertyChanged;
     }
@@ -234,15 +224,6 @@ public partial class ShotAddDialogView : UserControl
         return isShotValid && isDistanceValid;
     }
 
-    private static bool MatchesSearch(ShooterModel shooter, string filter)
-    {
-        string fullName = $"{shooter.Lastname} {shooter.Firstname}";
-
-        return filter
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .All(token => fullName.Contains(token, StringComparison.OrdinalIgnoreCase));
-    }
-
     private static void OnDecimalFieldTextInput(object? sender, TextInputEventArgs e)
     {
         if (sender is not TextBox textBox || e.Text != ",")
@@ -274,35 +255,6 @@ public partial class ShotAddDialogView : UserControl
     private static bool TryParseDecimal(string? text, out double value)
     {
         return double.TryParse(text?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
-    }
-
-    private void ApplyShooterFilter()
-    {
-        string filter = _shooterSearchBox?.Text ?? string.Empty;
-        int index = 0;
-
-        foreach (object? item in ShooterComboBox.Items)
-        {
-            if (item is ShooterModel shooter && ShooterComboBox.ContainerFromIndex(index) is { } container)
-            {
-                container.IsVisible = MatchesSearch(shooter, filter);
-            }
-
-            index++;
-        }
-    }
-
-    private ComboBoxItem? GetFirstVisibleShooterContainer()
-    {
-        for (int index = 0; index < ShooterComboBox.ItemCount; index++)
-        {
-            if (ShooterComboBox.ContainerFromIndex(index) is ComboBoxItem { IsVisible: true } container)
-            {
-                return container;
-            }
-        }
-
-        return null;
     }
 
     private int GetInvalidSeriesIndex()
@@ -378,98 +330,6 @@ public partial class ShotAddDialogView : UserControl
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
         ShooterComboBox.Focus(NavigationMethod.Tab);
-    }
-
-    private void OnShooterDropDownOpened(object? sender, EventArgs e)
-    {
-        TextBox? searchBox = _shooterSearchBox;
-
-        if (searchBox is null)
-        {
-            return;
-        }
-
-        searchBox.Text = string.Empty;
-        ApplyShooterFilter();
-        Dispatcher.UIThread.Post(() => searchBox.Focus(), DispatcherPriority.Input);
-    }
-
-    private void OnShooterKeyDown(object? sender, KeyEventArgs e)
-    {
-        if (
-            e.Key == Key.Up
-            && ShooterComboBox.IsDropDownOpen
-            && e.Source is ComboBoxItem item
-            && item == GetFirstVisibleShooterContainer()
-        )
-        {
-            _shooterSearchBox?.Focus();
-            e.Handled = true;
-        }
-    }
-
-    private void OnShooterSearchClearPressed(object? sender, PointerPressedEventArgs e)
-    {
-        if (_shooterSearchBox is null)
-        {
-            return;
-        }
-
-        _shooterSearchBox.Text = string.Empty;
-        _shooterSearchBox.Focus();
-        e.Handled = true;
-    }
-
-    private void OnShooterSearchKeyDown(object? sender, KeyEventArgs e)
-    {
-        ComboBoxItem? firstVisible = GetFirstVisibleShooterContainer();
-
-        if (e.Key == Key.Down && firstVisible is not null)
-        {
-            firstVisible.Focus(NavigationMethod.Directional);
-            e.Handled = true;
-        }
-        else if (e.Key == Key.Enter && firstVisible?.DataContext is ShooterModel shooter)
-        {
-            ShooterComboBox.SelectedItem = shooter;
-            ShooterComboBox.IsDropDownOpen = false;
-            e.Handled = true;
-        }
-    }
-
-    private void OnShooterSearchTextChanged(object? sender, TextChangedEventArgs e)
-    {
-        bool hasText = !string.IsNullOrEmpty(_shooterSearchBox?.Text);
-
-        if (_shooterSearchIcon is not null)
-        {
-            _shooterSearchIcon.IsVisible = !hasText;
-        }
-
-        if (_shooterSearchClearButton is not null)
-        {
-            _shooterSearchClearButton.IsVisible = hasText;
-        }
-
-        ApplyShooterFilter();
-    }
-
-    private void OnShooterTemplateApplied(object? sender, TemplateAppliedEventArgs e)
-    {
-        _shooterSearchBox = e.NameScope.Find<TextBox>("ShooterSearchBox");
-        _shooterSearchClearButton = e.NameScope.Find<Border>("ShooterSearchClearButton");
-        _shooterSearchIcon = e.NameScope.Find<Path>("ShooterSearchIcon");
-
-        if (_shooterSearchBox is not null)
-        {
-            _shooterSearchBox.KeyDown += OnShooterSearchKeyDown;
-            _shooterSearchBox.TextChanged += OnShooterSearchTextChanged;
-        }
-
-        if (_shooterSearchClearButton is not null)
-        {
-            _shooterSearchClearButton.PointerPressed += OnShooterSearchClearPressed;
-        }
     }
 
     private void OnTimeFieldPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)

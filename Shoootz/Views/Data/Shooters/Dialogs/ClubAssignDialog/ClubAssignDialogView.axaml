@@ -1,0 +1,26 @@
+<UserControl x:Class="Shoootz.Views.Data.Shooters.Dialogs.ClubAssignDialog.ClubAssignDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:sc="using:Controls.SearchableComboBox"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Width="720">
+
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Spacing="{DynamicResource SpacingXSmall}"
+                        VerticalAlignment="Center">
+                <TextBlock Classes="settings-row-label"
+                           Text="{common:Localization Club}" />
+                <TextBlock x:Name="SelectedShootersText"
+                           Classes="settings-row-description" />
+            </StackPanel>
+            <sc:SearchableComboBox x:Name="ClubComboBox"
+                                   Grid.Column="1"
+                                   Width="356" />
+        </Grid>
+        <Border Classes="settings-row-divider"
+                Margin="0,24,0,0" />
+    </StackPanel>
+</UserControl>
