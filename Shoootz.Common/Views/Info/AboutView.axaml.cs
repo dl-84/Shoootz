@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -17,6 +18,9 @@ public partial class AboutView : UserControl
         InitializeComponent();
     }
 
+    [GeneratedRegex(@"(?<!\n)\r?\n(?!\r?\n)")]
+    private static partial Regex SingleLineBreakPattern();
+
     private void OnLicenseContentRequested(object? sender, string content)
     {
         _ = OpenLicenseDialogAsync(content);
@@ -26,8 +30,7 @@ public partial class AboutView : UserControl
     {
         TextBlock licenseText = new()
         {
-            Margin = new Thickness(24, 16, 24, 0),
-            Text = content,
+            Text = SingleLineBreakPattern().Replace(content, " "),
             TextWrapping = TextWrapping.Wrap,
         };
 
@@ -36,8 +39,9 @@ public partial class AboutView : UserControl
             {
                 DialogContent = licenseText,
                 DialogTitle = LocalizationService.Instance[nameof(Messages.MitLicense)],
-                Height = 650,
-                Width = 800,
+                SizeToContent = SizeToContent.Height,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
+                Width = 752,
             }.ShowDialog(window)
         );
     }

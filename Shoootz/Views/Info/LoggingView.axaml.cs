@@ -59,7 +59,8 @@ public partial class LoggingView : UserControl
                 DialogTitle =
                     $"{LocalizationService.Instance[nameof(Messages.LoggingRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
                 Height = 650,
-                Width = 800,
+                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
+                Width = 752,
             }.ShowDialog(window)
         );
     }

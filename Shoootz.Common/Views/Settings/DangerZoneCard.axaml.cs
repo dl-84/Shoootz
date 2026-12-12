@@ -148,6 +148,7 @@ public partial class DangerZoneCard : UserControl
                 DialogContent = BuildTextEditor(content),
                 DialogTitle = LocalizationService.Instance[nameof(Messages.Settings)],
                 Height = Math.Min(SettingsDialogHeight, window.ClientSize.Height - SettingsDialogMargin),
+                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
                 Width = Math.Min(SettingsDialogWidth, window.ClientSize.Width - SettingsDialogMargin),
             }.ShowDialog(window)
         );
