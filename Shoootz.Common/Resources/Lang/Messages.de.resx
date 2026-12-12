@@ -174,8 +174,8 @@
   <data name="DeleteSettingsFile" xml:space="preserve">
     <value>Einstellungsdatei löschen</value>
   </data>
-  <data name="DeleteShooterShotsToo" xml:space="preserve">
-    <value>Die Schüsse dieses Schützen löschen</value>
+  <data name="AlsoDelete" xml:space="preserve">
+    <value>Ebenfalls löschen</value>
   </data>
   <data name="DeleteShooterTitle" xml:space="preserve">
     <value>Schütze löschen</value>
@@ -642,9 +642,6 @@
   </data>
   <data name="ConfirmDeleteShootersMessage" xml:space="preserve">
     <value>Wollen Sie die {0} markierten Schützen wirklich löschen?</value>
-  </data>
-  <data name="DeleteShootersShotsToo" xml:space="preserve">
-    <value>Die Schüsse der markierten Schützen löschen</value>
   </data>
   <data name="DeleteShootersTitle" xml:space="preserve">
     <value>Schützen löschen</value>

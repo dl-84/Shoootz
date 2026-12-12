@@ -174,8 +174,8 @@
   <data name="DeleteSettingsFile" xml:space="preserve">
     <value>Delete settings file</value>
   </data>
-  <data name="DeleteShooterShotsToo" xml:space="preserve">
-    <value>Also delete this shooter's shots</value>
+  <data name="AlsoDelete" xml:space="preserve">
+    <value>Also delete</value>
   </data>
   <data name="DeleteShooterTitle" xml:space="preserve">
     <value>Delete shooter</value>
@@ -642,9 +642,6 @@
   </data>
   <data name="ConfirmDeleteShootersMessage" xml:space="preserve">
     <value>Delete the {0} selected shooters?</value>
-  </data>
-  <data name="DeleteShootersShotsToo" xml:space="preserve">
-    <value>Delete the shots of the selected shooters</value>
   </data>
   <data name="DeleteShootersTitle" xml:space="preserve">
     <value>Delete shooters</value>

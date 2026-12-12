@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Controls.ContentDialog;
 using Shoootz.Common.Resources.Lang;
@@ -143,27 +144,57 @@ public partial class ShootersView : UserControl
                 TextWrapping = TextWrapping.Wrap,
             };
 
-        CheckBox deleteShotsCheckBox = new()
+        ToggleSwitch deleteShotsToggle = new()
         {
-            Content = LocalizationService.Instance[
-                isSingle ? nameof(Messages.DeleteShooterShotsToo) : nameof(Messages.DeleteShootersShotsToo)
-            ],
-            FontSize = 16,
-            IsChecked = false,
-            Margin = new Thickness(10, 12, 0, 0),
+            OffContent = null,
+            OnContent = null,
+            VerticalAlignment = VerticalAlignment.Center,
         };
 
-        StackPanel dialogContent = new() { Children = { confirmationText, deleteShotsCheckBox } };
+        Grid.SetColumn(deleteShotsToggle, 1);
+
+        Grid deleteShotsRow = new()
+        {
+            Children =
+            {
+                new StackPanel
+                {
+                    Children =
+                    {
+                        new TextBlock
+                        {
+                            Classes = { "settings-row-label" },
+                            Text = LocalizationService.Instance[nameof(Messages.Shots)],
+                        },
+                        new TextBlock
+                        {
+                            Classes = { "settings-row-description" },
+                            Text = LocalizationService.Instance[nameof(Messages.AlsoDelete)],
+                        },
+                    },
+                    Spacing = 4,
+                    VerticalAlignment = VerticalAlignment.Center,
+                },
+                deleteShotsToggle,
+            },
+            Classes = { "settings-row" },
+            ColumnDefinitions = new ColumnDefinitions("*,Auto"),
+        };
 
         string title = LocalizationService.Instance[
             isSingle ? nameof(Messages.DeleteShooterTitle) : nameof(Messages.DeleteShootersTitle)
         ];
 
-        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(this, title, dialogContent);
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
+            this,
+            title,
+            confirmationText,
+            deleteShotsRow
+        );
 
         if (confirmed)
         {
-            await viewModel.ExecuteDeleteSelectedShootersAsync(deleteShotsCheckBox.IsChecked ?? false);
+            await viewModel.ExecuteDeleteSelectedShootersAsync(deleteShotsToggle.IsChecked ?? false);
         }
     }
 

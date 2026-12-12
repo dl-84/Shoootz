@@ -112,6 +112,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Also delete.
+        /// </summary>
+        internal static string AlsoDelete {
+            get {
+                return ResourceManager.GetString("AlsoDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Application.
         /// </summary>
         internal static string App {
@@ -684,24 +693,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DeleteSettingsFileDescription {
             get {
                 return ResourceManager.GetString("DeleteSettingsFileDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Also delete this shooter&apos;s shots.
-        /// </summary>
-        internal static string DeleteShooterShotsToo {
-            get {
-                return ResourceManager.GetString("DeleteShooterShotsToo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete the shots of the selected shooters.
-        /// </summary>
-        internal static string DeleteShootersShotsToo {
-            get {
-                return ResourceManager.GetString("DeleteShootersShotsToo", resourceCulture);
             }
         }
         

@@ -128,18 +128,42 @@ public static class DialogService
         return await ShowConfirmDialogAsync(visual, title, message, submitText, submitIcon);
     }
 
-    public static async Task<bool> ShowDeleteConfirmDialogAsync(Visual visual, string title, object content)
+    public static async Task<bool> ShowDeleteConfirmDialogAsync(
+        Visual visual,
+        string title,
+        object message,
+        Control? optionRow = null
+    )
     {
+        Control messageControl =
+            message as Control ?? new TextBlock { Text = message.ToString(), TextWrapping = TextWrapping.Wrap };
+
+        StackPanel content = new()
+        {
+            Children =
+            {
+                new Grid { Children = { messageControl }, Classes = { "settings-row" } },
+            },
+            Width = 720,
+        };
+
+        if (optionRow is not null)
+        {
+            content.Children.Add(new Border { Classes = { "settings-row-divider" } });
+            content.Children.Add(optionRow);
+        }
+
+        content.Children.Add(new Border { Classes = { "settings-row-divider" }, Margin = new Thickness(0, 24, 0, 0) });
+
         bool? result = await ShowAsync(visual, dialogWindow =>
             new ContentDialog
             {
                 DialogContent = content,
                 DialogTitle = title,
                 IsDanger = true,
-                SizeToContent = SizeToContent.Height,
+                SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
-                Width = 460,
             }.ShowDialog<bool?>(dialogWindow)
         );
 
