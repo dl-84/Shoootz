@@ -144,7 +144,9 @@ public partial class DangerZoneCard : UserControl
         await DialogService.ShowAsync(this, window =>
             new ContentDialog
             {
+                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
                 CopyText = content,
+                CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
                 DialogContent = BuildTextEditor(content),
                 DialogTitle = LocalizationService.Instance[nameof(Messages.Settings)],
                 Height = Math.Min(SettingsDialogHeight, window.ClientSize.Height - SettingsDialogMargin),

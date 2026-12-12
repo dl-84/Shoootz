@@ -54,7 +54,9 @@ public partial class LoggingView : UserControl
         await DialogService.ShowAsync(this, window =>
             new ContentDialog
             {
+                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
                 CopyText = prettyJson,
+                CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
                 DialogContent = BuildTextEditor(prettyJson),
                 DialogTitle =
                     $"{LocalizationService.Instance[nameof(Messages.LoggingRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
