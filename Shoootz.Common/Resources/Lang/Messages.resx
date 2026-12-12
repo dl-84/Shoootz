@@ -529,12 +529,6 @@
   <data name="Series" xml:space="preserve">
     <value>Series</value>
   </data>
-  <data name="SingleShot" xml:space="preserve">
-    <value>Single shot</value>
-  </data>
-  <data name="SeriesTotal" xml:space="preserve">
-    <value>Series (10 shots)</value>
-  </data>
   <data name="CheckSeries" xml:space="preserve">
     <value>Check series {0}</value>
   </data>
@@ -759,6 +753,9 @@
   </data>
   <data name="DeleteClubsTitle" xml:space="preserve">
     <value>Delete clubs</value>
+  </data>
+  <data name="BirthyearPlaceholder" xml:space="preserve">
+    <value>Birth year</value>
   </data>
   <data name="ClubNameLabel" xml:space="preserve">
     <value>Club name</value>

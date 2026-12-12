@@ -238,6 +238,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Birth year.
+        /// </summary>
+        internal static string BirthyearPlaceholder {
+            get {
+                return ResourceManager.GetString("BirthyearPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Starts forwarding in the background when the application starts.
         /// </summary>
         internal static string BridgeAutoConnectDescription {
@@ -1687,15 +1696,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Series (10 shots).
-        /// </summary>
-        internal static string SeriesTotal {
-            get {
-                return ResourceManager.GetString("SeriesTotal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Please enter a valid series total (0-100)..
         /// </summary>
         internal static string SeriesTotalInvalidMessage {
@@ -2070,15 +2070,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShowSettingsDescription {
             get {
                 return ResourceManager.GetString("ShowSettingsDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Single shot.
-        /// </summary>
-        internal static string SingleShot {
-            get {
-                return ResourceManager.GetString("SingleShot", resourceCulture);
             }
         }
         

@@ -63,7 +63,7 @@
                 </ComboBox>
                 <TextBox x:Name="BirthyearField"
                          MaxLength="4"
-                         PlaceholderText="{common:Localization Birthyear}"
+                         PlaceholderText="{common:Localization BirthyearPlaceholder}"
                          Width="170"
                          common:InputFieldClearExtension.IsEnabled="True"
                          common:InputFieldFilterExtension.AllowedPattern="[0-9]" />
