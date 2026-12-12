@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Avalonia;
+using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Controls.FormField;
+using Avalonia.Threading;
 using Shoootz.Models.Shooter;
 
 namespace Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
@@ -12,16 +14,25 @@ namespace Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
 /// <inheritdoc/>
 public partial class ShooterEditDialogView : UserControl
 {
+    private TextBox? _clubSearchBox;
+    private Border? _clubSearchClearButton;
+    private Path? _clubSearchIcon;
     private string? _shooterId;
 
     public ShooterEditDialogView()
     {
         InitializeComponent();
+        GenderComboBox.ItemsSource = new[] { GenderType.Male, GenderType.Female, GenderType.Diverse };
+        GenderComboBox.SelectedItem = GenderType.Male;
+
         Loaded += OnLoaded;
-        BirthyearField.PropertyChanged += OnFieldPropertyChanged;
+        BirthyearField.TextChanged += OnFieldTextChanged;
+        ClubComboBox.AddHandler(KeyDownEvent, OnClubKeyDown, RoutingStrategies.Tunnel);
+        ClubComboBox.DropDownOpened += OnClubDropDownOpened;
         ClubComboBox.SelectionChanged += OnClubSelectionChanged;
-        FirstnameField.PropertyChanged += OnFieldPropertyChanged;
-        LastnameField.PropertyChanged += OnFieldPropertyChanged;
+        ClubComboBox.TemplateApplied += OnClubTemplateApplied;
+        FirstnameField.TextChanged += OnFieldTextChanged;
+        LastnameField.TextChanged += OnFieldTextChanged;
     }
 
     internal event EventHandler? ValidityChanged;
@@ -46,14 +57,14 @@ public partial class ShooterEditDialogView : UserControl
 
     internal ShooterModel BuildShooter()
     {
-        int.TryParse(BirthyearField.Text, out int birthyear);
+        int birthyear = int.TryParse(BirthyearField.Text, out int parsedBirthyear) ? parsedBirthyear : 0;
 
         return new ShooterModel
         {
             Birthyear = birthyear,
             Club = ClubComboBox.SelectedItem as string,
             Firstname = FirstnameField.Text,
-            Gender = GetSelectedGender(),
+            Gender = GenderComboBox.SelectedItem as GenderType? ?? GenderType.Male,
             Id = _shooterId,
             Lastname = LastnameField.Text,
         };
@@ -66,11 +77,7 @@ public partial class ShooterEditDialogView : UserControl
         FirstnameField.Text = shooter.Firstname;
         BirthyearField.Text = shooter.Birthyear == 0 ? null : shooter.Birthyear.ToString();
         ClubComboBox.SelectedItem = shooter.Club;
-
-        GenderType gender = shooter.Gender ?? GenderType.Male;
-        MaleRadioButton.IsChecked = gender == GenderType.Male;
-        FemaleRadioButton.IsChecked = gender == GenderType.Female;
-        DiverseRadioButton.IsChecked = gender == GenderType.Diverse;
+        GenderComboBox.SelectedItem = shooter.Gender ?? GenderType.Male;
     }
 
     internal void SetClubOptions(IEnumerable<string> clubNames)
@@ -78,52 +85,114 @@ public partial class ShooterEditDialogView : UserControl
         ClubComboBox.ItemsSource = clubNames;
     }
 
-    private void FocusInitialControl()
+    private static bool MatchesSearch(string clubName, string filter)
     {
-        if (_shooterId is not null)
-        {
-            if (string.IsNullOrWhiteSpace(LastnameField.Text))
-            {
-                LastnameField.FocusInput();
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(FirstnameField.Text))
-            {
-                FirstnameField.FocusInput();
-                return;
-            }
-
-            if (!IsBirthyearValid)
-            {
-                BirthyearField.FocusInput();
-                return;
-            }
-
-            if (ClubComboBox.SelectedItem is not string)
-            {
-                ClubComboBox.Focus(NavigationMethod.Tab);
-                return;
-            }
-        }
-
-        RadioButton selectedRadioButton = GetSelectedGender() switch
-        {
-            GenderType.Female => FemaleRadioButton,
-            GenderType.Diverse => DiverseRadioButton,
-            _ => MaleRadioButton,
-        };
-        selectedRadioButton.Focus(NavigationMethod.Tab);
+        return filter
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+            .All(token => clubName.Contains(token, StringComparison.OrdinalIgnoreCase));
     }
 
-    private GenderType GetSelectedGender()
+    private void ApplyClubFilter()
     {
-        if (FemaleRadioButton.IsChecked == true)
+        string filter = _clubSearchBox?.Text ?? string.Empty;
+        int index = 0;
+
+        foreach (object? item in ClubComboBox.Items)
         {
-            return GenderType.Female;
+            if (item is string clubName && ClubComboBox.ContainerFromIndex(index) is { } container)
+            {
+                container.IsVisible = MatchesSearch(clubName, filter);
+            }
+
+            index++;
+        }
+    }
+
+    private ComboBoxItem? GetFirstVisibleClubContainer()
+    {
+        for (int index = 0; index < ClubComboBox.ItemCount; index++)
+        {
+            if (ClubComboBox.ContainerFromIndex(index) is ComboBoxItem { IsVisible: true } container)
+            {
+                return container;
+            }
         }
 
-        return DiverseRadioButton.IsChecked == true ? GenderType.Diverse : GenderType.Male;
+        return null;
+    }
+
+    private void OnClubDropDownOpened(object? sender, EventArgs e)
+    {
+        TextBox? searchBox = _clubSearchBox;
+
+        if (searchBox is null)
+        {
+            return;
+        }
+
+        searchBox.Text = string.Empty;
+        ApplyClubFilter();
+        Dispatcher.UIThread.Post(() => searchBox.Focus(), DispatcherPriority.Input);
+    }
+
+    private void OnClubKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (
+            e.Key == Key.Up
+            && ClubComboBox.IsDropDownOpen
+            && e.Source is ComboBoxItem item
+            && item == GetFirstVisibleClubContainer()
+        )
+        {
+            _clubSearchBox?.Focus();
+            e.Handled = true;
+        }
+    }
+
+    private void OnClubSearchClearPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_clubSearchBox is null)
+        {
+            return;
+        }
+
+        _clubSearchBox.Text = string.Empty;
+        _clubSearchBox.Focus();
+        e.Handled = true;
+    }
+
+    private void OnClubSearchKeyDown(object? sender, KeyEventArgs e)
+    {
+        ComboBoxItem? firstVisible = GetFirstVisibleClubContainer();
+
+        if (e.Key == Key.Down && firstVisible is not null)
+        {
+            firstVisible.Focus(NavigationMethod.Directional);
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Enter && firstVisible?.DataContext is string clubName)
+        {
+            ClubComboBox.SelectedItem = clubName;
+            ClubComboBox.IsDropDownOpen = false;
+            e.Handled = true;
+        }
+    }
+
+    private void OnClubSearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        bool hasText = !string.IsNullOrEmpty(_clubSearchBox?.Text);
+
+        if (_clubSearchIcon is not null)
+        {
+            _clubSearchIcon.IsVisible = !hasText;
+        }
+
+        if (_clubSearchClearButton is not null)
+        {
+            _clubSearchClearButton.IsVisible = hasText;
+        }
+
+        ApplyClubFilter();
     }
 
     private void OnClubSelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -131,16 +200,32 @@ public partial class ShooterEditDialogView : UserControl
         ValidityChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    private void OnFieldPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void OnClubTemplateApplied(object? sender, TemplateAppliedEventArgs e)
     {
-        if (e.Property == FormFieldControl.TextProperty)
+        _clubSearchBox = e.NameScope.Find<TextBox>("ClubSearchBox");
+        _clubSearchClearButton = e.NameScope.Find<Border>("ClubSearchClearButton");
+        _clubSearchIcon = e.NameScope.Find<Path>("ClubSearchIcon");
+
+        if (_clubSearchBox is not null)
         {
-            ValidityChanged?.Invoke(this, EventArgs.Empty);
+            _clubSearchBox.KeyDown += OnClubSearchKeyDown;
+            _clubSearchBox.TextChanged += OnClubSearchTextChanged;
         }
+
+        if (_clubSearchClearButton is not null)
+        {
+            _clubSearchClearButton.PointerPressed += OnClubSearchClearPressed;
+        }
+    }
+
+    private void OnFieldTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        ValidityChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
-        FocusInitialControl();
+        LastnameField.Focus();
+        LastnameField.CaretIndex = LastnameField.Text?.Length ?? 0;
     }
 }

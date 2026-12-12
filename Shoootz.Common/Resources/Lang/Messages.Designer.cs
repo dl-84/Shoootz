@@ -85,6 +85,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Additional details.
+        /// </summary>
+        internal static string AdditionalDetails {
+            get {
+                return ResourceManager.GetString("AdditionalDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add shooter.
         /// </summary>
         internal static string AddShooterTitle {
@@ -162,6 +171,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string AssignClubTitle {
             get {
                 return ResourceManager.GetString("AssignClubTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Assigned club.
+        /// </summary>
+        internal static string AssignedClub {
+            get {
+                return ResourceManager.GetString("AssignedClub", resourceCulture);
             }
         }
         
@@ -931,6 +949,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Gender and birth year.
+        /// </summary>
+        internal static string GenderAndBirthyear {
+            get {
+                return ResourceManager.GetString("GenderAndBirthyear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Diverse.
         /// </summary>
         internal static string GenderDiverse {
@@ -1062,6 +1089,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Lastname {
             get {
                 return ResourceManager.GetString("Lastname", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last name and first name.
+        /// </summary>
+        internal static string LastnameAndFirstname {
+            get {
+                return ResourceManager.GetString("LastnameAndFirstname", resourceCulture);
             }
         }
         

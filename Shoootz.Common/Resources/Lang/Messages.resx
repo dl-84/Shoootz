@@ -436,6 +436,18 @@
   <data name="RelayedPackets" xml:space="preserve">
     <value>Relayed Packets</value>
   </data>
+  <data name="AdditionalDetails" xml:space="preserve">
+    <value>Additional details</value>
+  </data>
+  <data name="AssignedClub" xml:space="preserve">
+    <value>Assigned club</value>
+  </data>
+  <data name="GenderAndBirthyear" xml:space="preserve">
+    <value>Gender and birth year</value>
+  </data>
+  <data name="LastnameAndFirstname" xml:space="preserve">
+    <value>Last name and first name</value>
+  </data>
   <data name="RequiredField" xml:space="preserve">
     <value>Required field</value>
   </data>
