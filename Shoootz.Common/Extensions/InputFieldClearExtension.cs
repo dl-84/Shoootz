@@ -40,7 +40,9 @@ public static class InputFieldClearExtension
             Padding = new Thickness(6),
         };
 
+        icon.IsVisible = !string.IsNullOrEmpty(textBox.Text);
         icon.PointerPressed += (_, _) => textBox.Text = string.Empty;
+        textBox.TextChanged += (_, _) => icon.IsVisible = !string.IsNullOrEmpty(textBox.Text);
 
         textBox.InnerRightContent = icon;
     }

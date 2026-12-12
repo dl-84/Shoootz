@@ -28,11 +28,13 @@
                 <TextBox x:Name="LastnameField"
                          MaxLength="100"
                          PlaceholderText="{common:Localization Lastname}"
-                         Width="170" />
+                         Width="170"
+                         common:InputFieldClearExtension.IsEnabled="True" />
                 <TextBox x:Name="FirstnameField"
                          MaxLength="100"
                          PlaceholderText="{common:Localization Firstname}"
-                         Width="170" />
+                         Width="170"
+                         common:InputFieldClearExtension.IsEnabled="True" />
             </StackPanel>
         </Grid>
         <Border Classes="settings-row-divider" />
@@ -63,6 +65,7 @@
                          MaxLength="4"
                          PlaceholderText="{common:Localization Birthyear}"
                          Width="170"
+                         common:InputFieldClearExtension.IsEnabled="True"
                          common:InputFieldFilterExtension.AllowedPattern="[0-9]" />
             </StackPanel>
         </Grid>

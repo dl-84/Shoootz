@@ -16,6 +16,7 @@
                      MaxLength="4"
                      VerticalAlignment="Center"
                      Width="170"
+                     common:InputFieldClearExtension.IsEnabled="True"
                      common:InputFieldFilterExtension.AllowedPattern="[0-9,]" />
         </Grid>
         <Border Classes="settings-row-divider" />
@@ -31,6 +32,7 @@
                      MaxLength="6"
                      VerticalAlignment="Center"
                      Width="170"
+                     common:InputFieldClearExtension.IsEnabled="True"
                      common:InputFieldFilterExtension.AllowedPattern="[0-9,]" />
         </Grid>
         <Border Classes="settings-row-divider"
