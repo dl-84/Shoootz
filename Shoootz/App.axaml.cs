@@ -53,6 +53,7 @@ public class App : AppBase
     public override void OnFrameworkInitializationCompleted()
     {
         QuestPDF.Settings.License = LicenseType.Community;
+        QuestPDF.Settings.ThrowOnMissingFontFamilies = false;
         RegisterSheetFont("Inter-Regular.ttf");
         RegisterSheetFont("Inter-Bold.ttf");
         IServiceProvider serviceProvider = InitServiceProvider();

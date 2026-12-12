@@ -159,6 +159,7 @@ public static class DialogService
             new InfoDialog
             {
                 CloseText = LocalizationService.Instance[nameof(Messages.Ok)],
+                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
                 CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
                 DialogTitle = LocalizationService.Instance[nameof(Messages.Error)],
                 IconType = IconType.Error,
