@@ -18,7 +18,9 @@ internal class Page(IReadOnlyList<SheetModel> sheets) : IDocument
             {
                 page.Size(PageSizes.A4);
                 page.Margin(1.75f, Unit.Centimetre);
-                page.DefaultTextStyle(style => style.FontSize(FontSize.Normal).FontColor(Colors.Black));
+                page.DefaultTextStyle(style =>
+                    style.FontFamily(Font.Family).FontSize(FontSize.Normal).FontColor(Colors.Black)
+                );
                 page.Header().Column(header => header.Item().ShowOnce().Element(first => Header.Compose(first, sheet)));
                 page.Content().Element(content => Content.Compose(content, sheet));
                 page.Footer().Element(footer => Footer.Compose(footer, sheet.Shots));

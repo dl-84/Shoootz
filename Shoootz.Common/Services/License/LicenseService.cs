@@ -82,22 +82,22 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
             ),
         ];
 
-        // Lato is embedded in Shoootz only, so the Bridge must not list it.
+        // The Inter license text is embedded in Shoootz only, so the Bridge must not list it.
         if (assembly.GetName().Name == "Shoootz")
         {
-            using (Stream stream = assembly.GetManifestResourceStream("Shoootz.Fonts.Lato-OFL.txt")!)
+            using (Stream stream = assembly.GetManifestResourceStream("Shoootz.Fonts.Inter-OFL.txt")!)
             {
                 using (StreamReader reader = new StreamReader(stream))
                 {
                     packages.Add(
                         new PackageModel(
-                            "Lato",
-                            "2.015",
+                            "Inter",
+                            "3.019",
                             "SIL Open Font License 1.1",
                             null,
                             reader.ReadToEnd(),
-                            "Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name \"Lato\"",
-                            "https://www.latofonts.com"
+                            "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+                            "https://rsms.me/inter"
                         )
                     );
                 }

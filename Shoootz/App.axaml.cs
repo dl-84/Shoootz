@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform;
 using Controls.LicenseView.Models;
 using Microsoft.Extensions.DependencyInjection;
 using QuestPDF.Drawing;
@@ -51,8 +53,8 @@ public class App : AppBase
     public override void OnFrameworkInitializationCompleted()
     {
         QuestPDF.Settings.License = LicenseType.Community;
-        FontManager.RegisterFontFromEmbeddedResource("Shoootz.Fonts.Lato-Regular.ttf");
-        FontManager.RegisterFontFromEmbeddedResource("Shoootz.Fonts.Lato-SemiBold.ttf");
+        RegisterSheetFont("Inter-Regular.ttf");
+        RegisterSheetFont("Inter-Bold.ttf");
         IServiceProvider serviceProvider = InitServiceProvider();
         InitLocalization(serviceProvider);
         MainWindowViewModel mainWindowViewModel = serviceProvider.GetRequiredService<MainWindowViewModel>();
@@ -118,6 +120,12 @@ public class App : AppBase
         services.AddTransient<LoggingViewModel>();
         services.AddTransient<ShootersViewModel>();
         services.AddTransient<ShotsViewModel>();
+    }
+
+    private static void RegisterSheetFont(string fileName)
+    {
+        using Stream stream = AssetLoader.Open(new Uri($"avares://Avalonia.Fonts.Inter/Assets/{fileName}"));
+        FontManager.RegisterFontFromStream(stream);
     }
 
     private void InitContext(ServiceCollection serviceCollection)

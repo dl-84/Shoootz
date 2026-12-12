@@ -75,7 +75,7 @@ internal static class SvgBuilder
             foreach ((double x, double y) in positions)
             {
                 svg.Append(
-                    $"<text x='{Format(x)}' y='{Format(y)}' font-family='Lato' "
+                    $"<text x='{Format(x)}' y='{Format(y)}' font-family='{Font.Family}' "
                         + $"font-size='{Format(geometry.RingLabelSize)}' text-anchor='middle' "
                         + $"fill='{Colors.White}'>{label.Ring}</text>"
                 );
@@ -124,7 +124,7 @@ internal static class SvgBuilder
         }
 
         svg.Append(
-            $"<text x='0' y='{Format(view.Radius * 0.3)}' font-family='Lato' font-size='{Format(view.Radius * 0.9)}' "
+            $"<text x='0' y='{Format(view.Radius * 0.3)}' font-family='{Font.Family}' font-size='{Format(view.Radius * 0.9)}' "
                 + $"text-anchor='middle' fill='{Colors.White}' fill-opacity='0.75'>?</text>"
         );
     }

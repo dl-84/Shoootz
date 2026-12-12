@@ -18,9 +18,7 @@
 
   <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
-    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-OFL.txt" LogicalName="Shoootz.Fonts.Lato-OFL.txt" />
-    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-Regular.ttf" LogicalName="Shoootz.Fonts.Lato-Regular.ttf" />
-    <EmbeddedResource Include="Resources\Fonts\Lato\Lato-SemiBold.ttf" LogicalName="Shoootz.Fonts.Lato-SemiBold.ttf" />
+    <EmbeddedResource Include="Resources\Fonts\Inter\Inter-OFL.txt" LogicalName="Shoootz.Fonts.Inter-OFL.txt" />
     <EmbeddedResource Include="Resources\Licenses\licenses.json" />
     <EmbeddedResource Include="..\LICENSE" LogicalName="Shoootz.LICENSE" />
     <AdditionalFiles Include="..\stylecop.json" />
