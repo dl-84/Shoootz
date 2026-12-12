@@ -7,7 +7,6 @@ using Avalonia.Media;
 using Controls.ContentDialog;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
-using Controls.SelectDialog;
 using Controls.WaitingDialog;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
@@ -194,31 +193,6 @@ public static class DialogService
                 Message = message,
             }.ShowDialog(dialogWindow)
         );
-    }
-
-    public static async Task<string?> ShowSelectDialogAsync(
-        Visual visual,
-        string title,
-        string label,
-        IEnumerable<string> options,
-        string submitText,
-        Geometry? submitIcon,
-        string? hint = null
-    )
-    {
-        SelectDialog dialog = new()
-        {
-            DialogTitle = title,
-            Hint = hint,
-            Label = label,
-            Options = options,
-            SubmitIcon = submitIcon,
-            SubmitText = submitText,
-        };
-
-        bool? result = await ShowAsync(visual, dialog.ShowDialog<bool?>);
-
-        return result is true ? dialog.SelectedItem as string : null;
     }
 
     public static async Task<bool> ShowUnsavedChangesDialogAsync(Window window)
