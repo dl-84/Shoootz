@@ -94,12 +94,7 @@ public static class DialogService
         bool? result = await ShowAsync(visual, dialogWindow =>
             new ContentDialog
             {
-                DialogContent = new TextBlock
-                {
-                    MaxWidth = 360,
-                    Text = message,
-                    TextWrapping = TextWrapping.Wrap,
-                },
+                DialogContent = CreateMessageContent(message),
                 DialogTitle = title,
                 IsDanger = isDanger,
                 SizeToContent = SizeToContent.WidthAndHeight,
@@ -135,17 +130,7 @@ public static class DialogService
         Control? optionRow = null
     )
     {
-        Control messageControl =
-            message as Control ?? new TextBlock { Text = message.ToString(), TextWrapping = TextWrapping.Wrap };
-
-        StackPanel content = new()
-        {
-            Children =
-            {
-                new Grid { Children = { messageControl }, Classes = { "settings-row" } },
-            },
-            Width = 720,
-        };
+        StackPanel content = CreateMessageContent(message);
 
         if (optionRow is not null)
         {
@@ -173,6 +158,7 @@ public static class DialogService
         await ShowAsync(visual, dialogWindow =>
             new InfoDialog
             {
+                CloseText = LocalizationService.Instance[nameof(Messages.Ok)],
                 DialogTitle = LocalizationService.Instance[nameof(Messages.Error)],
                 IconType = IconType.Error,
                 Message = message,
@@ -186,11 +172,7 @@ public static class DialogService
         {
             ContentDialog dialog = new()
             {
-                DialogContent = new TextBlock
-                {
-                    Text = LocalizationService.Instance[nameof(Messages.ExitAppMessage)],
-                    TextWrapping = TextWrapping.NoWrap,
-                },
+                DialogContent = CreateMessageContent(LocalizationService.Instance[nameof(Messages.ExitAppMessage)]),
                 DialogTitle = string.Format(LocalizationService.Instance[nameof(Messages.ExitAppTitle)], window.Title),
                 IsDanger = true,
                 SecondaryIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
@@ -210,6 +192,7 @@ public static class DialogService
         await ShowAsync(visual, dialogWindow =>
             new InfoDialog
             {
+                CloseText = LocalizationService.Instance[nameof(Messages.Ok)],
                 DialogTitle = title,
                 IconType = IconType.Info,
                 Message = message,
@@ -222,11 +205,9 @@ public static class DialogService
         bool? result = await ShowAsync(window, dialogWindow =>
             new ContentDialog
             {
-                DialogContent = new TextBlock
-                {
-                    Text = LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)],
-                    TextWrapping = TextWrapping.NoWrap,
-                },
+                DialogContent = CreateMessageContent(
+                    LocalizationService.Instance[nameof(Messages.UnsavedChangesMessage)]
+                ),
                 DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
                 IsDanger = true,
                 SizeToContent = SizeToContent.WidthAndHeight,
@@ -236,5 +217,20 @@ public static class DialogService
         );
 
         return result is true;
+    }
+
+    private static StackPanel CreateMessageContent(object message)
+    {
+        Control messageControl =
+            message as Control ?? new TextBlock { Text = message.ToString(), TextWrapping = TextWrapping.Wrap };
+
+        return new StackPanel
+        {
+            Children =
+            {
+                new Grid { Children = { messageControl }, Classes = { "settings-row" } },
+            },
+            Width = 720,
+        };
     }
 }
