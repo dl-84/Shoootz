@@ -4,6 +4,7 @@ using System.Reflection;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Common.Views;
@@ -62,8 +63,8 @@ public class AppBase : Application
         }
 
         AssemblyName? appAssemblyName = Assembly.GetEntryAssembly()?.GetName();
-        string version = appAssemblyName?.Version?.ToString(3) ?? "n/a";
-        string appName = _mainWindow?.Title ?? appAssemblyName?.Name ?? "n/a";
+        string version = appAssemblyName?.Version?.ToString(3) ?? PlaceholderTexts.NotAvailable;
+        string appName = _mainWindow?.Title ?? appAssemblyName?.Name ?? PlaceholderTexts.NotAvailable;
 
         headerMenuItem.Header = $"{appName} - {version}";
         showMenuItem.Header = LocalizationService.Instance[nameof(Messages.Show)];

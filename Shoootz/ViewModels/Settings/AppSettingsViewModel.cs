@@ -229,6 +229,19 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         return error;
     }
 
+    private static string GetErrorMessage(DbConnectionError error)
+    {
+        return error.Type switch
+        {
+            DbConnectionErrorType.ConnectionFailed => LocalizationService.Instance[nameof(Messages.ConnectionFailed)],
+            DbConnectionErrorType.DatabaseFileNotFound => string.Format(
+                LocalizationService.Instance[nameof(Messages.DatabaseFileNotFound)],
+                error.Detail
+            ),
+            _ => error.Detail ?? string.Empty,
+        };
+    }
+
     [RelayCommand]
     private async Task ConnectDb()
     {
@@ -246,7 +259,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
             },
             error =>
             {
-                ConnectionTestCompleted?.Invoke(false, error.Value.Message);
+                ConnectionTestCompleted?.Invoke(false, GetErrorMessage(error.Value));
                 return Task.CompletedTask;
             }
         );

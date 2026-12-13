@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Controls.ContentDialog;
 using Controls.JsonEditor;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -62,7 +63,7 @@ public partial class MonitoringView : UserControl
                     $"{LocalizationService.Instance[nameof(Messages.MonitoringRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
                 Height = 650,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
-                Width = 752,
+                Width = DialogSizes.Width,
             }.ShowDialog(window)
         );
     }

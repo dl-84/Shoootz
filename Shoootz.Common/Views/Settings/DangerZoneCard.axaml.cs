@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Controls.ContentDialog;
 using Controls.JsonEditor;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -113,7 +114,7 @@ public partial class DangerZoneCard : UserControl
             title,
             message,
             LocalizationService.Instance[nameof(Messages.Delete)],
-            Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
+            Application.Current?.FindResource(IconKeys.Trash) as Geometry,
             isDanger: true
         );
 

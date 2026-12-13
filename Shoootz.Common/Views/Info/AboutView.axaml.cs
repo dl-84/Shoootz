@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 using Controls.ContentDialog;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -41,7 +42,7 @@ public partial class AboutView : UserControl
                 DialogTitle = LocalizationService.Instance[nameof(Messages.MitLicense)],
                 SizeToContent = SizeToContent.Height,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
-                Width = 752,
+                Width = DialogSizes.Width,
             }.ShowDialog(window)
         );
     }

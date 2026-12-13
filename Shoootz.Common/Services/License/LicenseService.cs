@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text.Json;
 using Controls.Icons;
 using Controls.LicenseView.Models;
+using Shoootz.Common.Constants;
 
 namespace Shoootz.Common.Services.License;
 
@@ -49,7 +50,7 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
                 LicenseType = LicenseType,
                 Name = assembly.GetName().Name!,
                 PackageUrl = "https://github.com/dl-84/Shoootz",
-                Version = assembly.GetName().Version?.ToString(3) ?? "n/a",
+                Version = assembly.GetName().Version?.ToString(3) ?? PlaceholderTexts.NotAvailable,
             },
         ];
 

@@ -10,6 +10,7 @@ using Controls.TimeInput;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.DisagOriginUpdMessage;
+using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
 using Shoootz.Views.Extensions;
@@ -21,9 +22,7 @@ public partial class ShotAddDialogView : UserControl
 {
     private const int MaxShotValue = 10;
 
-    private const int MaxSeriesTotal = ShotsPerSeries * MaxShotValue;
-
-    private const int ShotsPerSeries = 10;
+    private const int MaxSeriesTotal = SeriesModel.Capacity * MaxShotValue;
 
     private readonly TextBox[] _distanceFields;
 
@@ -202,9 +201,9 @@ public partial class ShotAddDialogView : UserControl
 
     private static List<int> DistributeSeriesTotal(int total)
     {
-        int fullShots = Math.Min(total / MaxShotValue, ShotsPerSeries);
+        int fullShots = Math.Min(total / MaxShotValue, SeriesModel.Capacity);
         int remainder = total - (fullShots * MaxShotValue);
-        int remainingSlots = ShotsPerSeries - fullShots;
+        int remainingSlots = SeriesModel.Capacity - fullShots;
 
         List<int> values = Enumerable.Repeat(MaxShotValue, fullShots).ToList();
 

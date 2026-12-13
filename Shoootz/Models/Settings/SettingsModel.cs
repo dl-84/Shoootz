@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Text.Json.Serialization;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Models.Language;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Models.Settings.Database;
@@ -12,8 +13,8 @@ internal class SettingsModel : ILanguageSettings
 {
     [JsonRequired]
     [AllowedValues(
-        "de",
-        "en",
+        LanguageCodes.German,
+        LanguageCodes.English,
         ErrorMessageResourceName = nameof(Messages.SettingsAllowedValuesError),
         ErrorMessageResourceType = typeof(Messages)
     )]

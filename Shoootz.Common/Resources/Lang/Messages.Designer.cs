@@ -310,6 +310,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Club {0} not found..
+        /// </summary>
+        internal static string ClubNotFound {
+            get {
+                return ResourceManager.GetString("ClubNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Number.
         /// </summary>
         internal static string ClubNumber {
@@ -549,6 +558,24 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Database {
             get {
                 return ResourceManager.GetString("Database", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database file not found: {0}.
+        /// </summary>
+        internal static string DatabaseFileNotFound {
+            get {
+                return ResourceManager.GetString("DatabaseFileNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Database not found..
+        /// </summary>
+        internal static string DatabaseNotFound {
+            get {
+                return ResourceManager.GetString("DatabaseNotFound", resourceCulture);
             }
         }
         
@@ -1089,6 +1116,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string InitializeDb {
             get {
                 return ResourceManager.GetString("InitializeDb", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid bridge message length: {0}.
+        /// </summary>
+        internal static string InvalidBridgeMessageLength {
+            get {
+                return ResourceManager.GetString("InvalidBridgeMessageLength", resourceCulture);
             }
         }
         
@@ -2034,6 +2070,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShotIntegrityIssuesMessage {
             get {
                 return ResourceManager.GetString("ShotIntegrityIssuesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shot {0} not found..
+        /// </summary>
+        internal static string ShotNotFound {
+            get {
+                return ResourceManager.GetString("ShotNotFound", resourceCulture);
             }
         }
         

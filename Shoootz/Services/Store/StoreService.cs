@@ -11,6 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Result;
 using Result.Types;
 using SettingsStore;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Club;
@@ -37,7 +38,7 @@ internal class StoreService(
 
     public event EventHandler? ConnectionChanged;
 
-    public string DbVersion { get; private set; } = "N/A";
+    public string DbVersion { get; private set; } = PlaceholderTexts.NotAvailable;
 
     public bool IsConnected { get; private set; } = true;
 
@@ -96,7 +97,9 @@ internal class StoreService(
 
             if (!deleted)
             {
-                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel("Database not found."));
+                return new Error<StoreSaveErrorModel>(
+                    new StoreSaveErrorModel(LocalizationService.Instance[nameof(Messages.DatabaseNotFound)])
+                );
             }
 
             SqliteConnection.ClearAllPools();
@@ -176,7 +179,11 @@ internal class StoreService(
 
             if (entity is null)
             {
-                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel($"Shot {shot.Id} not found."));
+                return new Error<StoreSaveErrorModel>(
+                    new StoreSaveErrorModel(
+                        string.Format(LocalizationService.Instance[nameof(Messages.ShotNotFound)], shot.Id)
+                    )
+                );
             }
 
             entity.DecValue = shot.DecValue;
@@ -347,7 +354,11 @@ internal class StoreService(
 
                 if (entity is null)
                 {
-                    return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel($"Club {club.Id} not found."));
+                    return new Error<StoreSaveErrorModel>(
+                        new StoreSaveErrorModel(
+                            string.Format(LocalizationService.Instance[nameof(Messages.ClubNotFound)], club.Id)
+                        )
+                    );
                 }
 
                 entity.Name = club.Name;
@@ -554,7 +565,7 @@ internal class StoreService(
     {
         if (migrationName is null || migrationName.Length < 14)
         {
-            return "N/A";
+            return PlaceholderTexts.NotAvailable;
         }
 
         return DateTime.TryParseExact(
@@ -565,7 +576,7 @@ internal class StoreService(
             out DateTime timestamp
         )
             ? timestamp.ToString("yyMMdd", CultureInfo.InvariantCulture)
-            : "N/A";
+            : PlaceholderTexts.NotAvailable;
     }
 
     private static Models.Shooter.GenderType MapToGenderModel(Shoootz.Store.Types.GenderType? gender)

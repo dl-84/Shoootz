@@ -664,8 +664,23 @@
   <data name="AssignClubSelectedShooters" xml:space="preserve">
     <value>{0} Schützen ausgewählt</value>
   </data>
+  <data name="ClubNotFound" xml:space="preserve">
+    <value>Verein {0} wurde nicht gefunden.</value>
+  </data>
   <data name="Competition" xml:space="preserve">
     <value>Wettkampf</value>
+  </data>
+  <data name="DatabaseFileNotFound" xml:space="preserve">
+    <value>Datenbankdatei nicht gefunden: {0}</value>
+  </data>
+  <data name="DatabaseNotFound" xml:space="preserve">
+    <value>Datenbank wurde nicht gefunden.</value>
+  </data>
+  <data name="InvalidBridgeMessageLength" xml:space="preserve">
+    <value>Ungültige Länge der Bridge-Nachricht: {0}</value>
+  </data>
+  <data name="ShotNotFound" xml:space="preserve">
+    <value>Schuss {0} wurde nicht gefunden.</value>
   </data>
   <data name="NoDiscipline" xml:space="preserve">
     <value>Ohne Disziplin</value>

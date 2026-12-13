@@ -9,6 +9,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -155,7 +156,7 @@ public partial class ShotsView : UserControl
                 IsSubmitEnabled = entryView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitAction = () => viewModel.ExecuteSaveManualShotsAsync(entryView.BuildShots()),
-                SubmitIcon = Application.Current?.FindResource("PlusOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.Plus) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Add)],
             };
             entryView.ValidityChanged += (_, _) =>
@@ -180,7 +181,7 @@ public partial class ShotsView : UserControl
                 DialogContent = editView,
                 DialogTitle = LocalizationService.Instance[nameof(Messages.EditShotTitle)],
                 SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.Save) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
             };
             dialog.SubmitValidator = () =>

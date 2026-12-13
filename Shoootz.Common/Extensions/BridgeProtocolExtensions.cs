@@ -2,6 +2,8 @@ using System.Buffers.Binary;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
+using Shoootz.Common.Resources.Lang;
+using Shoootz.Common.Services.Localization;
 
 namespace Shoootz.Common.Extensions;
 
@@ -20,7 +22,9 @@ public static class BridgeProtocolExtensions
 
         if (payloadLength is < 0 or > MaxPayloadLength)
         {
-            throw new InvalidDataException($"Invalid bridge message length: {payloadLength}");
+            throw new InvalidDataException(
+                string.Format(LocalizationService.Instance[nameof(Messages.InvalidBridgeMessageLength)], payloadLength)
+            );
         }
 
         byte[] payload = new byte[payloadLength];

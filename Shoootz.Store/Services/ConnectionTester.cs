@@ -31,7 +31,9 @@ public class ConnectionTester : IConnectionTester
 
                 if (!canConnect)
                 {
-                    return new Error<DbConnectionError>(new DbConnectionError("Connection failed."));
+                    return new Error<DbConnectionError>(
+                        new DbConnectionError { Type = DbConnectionErrorType.ConnectionFailed }
+                    );
                 }
 
                 return Unit.Value;
@@ -39,7 +41,9 @@ public class ConnectionTester : IConnectionTester
         }
         catch (Exception exception)
         {
-            return new Error<DbConnectionError>(new DbConnectionError(exception.Message));
+            return new Error<DbConnectionError>(
+                new DbConnectionError { Detail = exception.Message, Type = DbConnectionErrorType.Exception }
+            );
         }
     }
 
@@ -51,7 +55,9 @@ public class ConnectionTester : IConnectionTester
 
             if (!File.Exists(dataSource))
             {
-                return new Error<DbConnectionError>(new DbConnectionError($"Database file not found: {dataSource}"));
+                return new Error<DbConnectionError>(
+                    new DbConnectionError { Detail = dataSource, Type = DbConnectionErrorType.DatabaseFileNotFound }
+                );
             }
 
             using (SqliteConnection connection = new SqliteConnection(connectionString))
@@ -67,7 +73,9 @@ public class ConnectionTester : IConnectionTester
         }
         catch (Exception exception)
         {
-            return new Error<DbConnectionError>(new DbConnectionError(exception.Message));
+            return new Error<DbConnectionError>(
+                new DbConnectionError { Detail = exception.Message, Type = DbConnectionErrorType.Exception }
+            );
         }
     }
 }

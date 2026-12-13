@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Controls.ContentDialog;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -108,7 +109,7 @@ public partial class ShootersView : UserControl
                     await viewModel.ExecuteAssignClubAsync(assignView.SelectedClub!);
                     return null;
                 },
-                SubmitIcon = Application.Current?.FindResource("SaveOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.Save) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Assign)],
             };
             assignView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = assignView.IsValid;
@@ -221,8 +222,7 @@ public partial class ShootersView : UserControl
                 IsSubmitEnabled = editView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitAction = () => viewModel.ExecuteSaveShooterAsync(editView.BuildShooter(), !isEdit),
-                SubmitIcon =
-                    Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(isEdit ? IconKeys.Save : IconKeys.Plus) as Geometry,
                 SubmitText = LocalizationService.Instance[isEdit ? nameof(Messages.Save) : nameof(Messages.Add)],
             };
             editView.ValidityChanged += (_, _) =>

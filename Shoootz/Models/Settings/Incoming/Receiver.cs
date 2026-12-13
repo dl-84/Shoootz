@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 
 namespace Shoootz.Models.Settings.Incoming;
@@ -14,11 +15,11 @@ internal class Receiver
     [JsonRequired]
     [Range(
         1,
-        65535,
+        NetworkPorts.Maximum,
         ErrorMessageResourceName = nameof(Messages.SettingsRangeError),
         ErrorMessageResourceType = typeof(Messages)
     )]
-    public int Port { get; set; } = 30169;
+    public int Port { get; set; } = NetworkPorts.DefaultUdp;
 
     [JsonRequired]
     public ReceiverType Type { get; set; } = ReceiverType.Udp;

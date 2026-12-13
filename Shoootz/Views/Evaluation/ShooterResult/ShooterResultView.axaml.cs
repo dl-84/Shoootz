@@ -7,6 +7,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Controls.ContentDialog;
 using Controls.Viewer;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -115,9 +116,9 @@ public partial class ShooterResultView : UserControl
             DialogContent = new ShotSelectionDialogView { DataContext = shotSelection },
             DialogTitle = LocalizationService.Instance[nameof(Messages.SelectShots)],
             Height = 480,
-            SubmitIcon = Application.Current?.FindResource("ChartLineOutlineIcon") as Geometry,
+            SubmitIcon = Application.Current?.FindResource(IconKeys.ChartLine) as Geometry,
             SubmitText = LocalizationService.Instance[nameof(Messages.Evaluate)],
-            Width = 752,
+            Width = DialogSizes.Width,
         };
 
         dialog.Bind(

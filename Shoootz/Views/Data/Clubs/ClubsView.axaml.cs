@@ -10,6 +10,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -121,7 +122,7 @@ public partial class ClubsView : UserControl
             DialogTitle = dialogTitle,
             IsSubmitEnabled = editView.IsValid,
             SizeToContent = SizeToContent.WidthAndHeight,
-            SubmitIcon = Application.Current?.FindResource(isEdit ? "SaveOutlineIcon" : "PlusOutlineIcon") as Geometry,
+            SubmitIcon = Application.Current?.FindResource(isEdit ? IconKeys.Save : IconKeys.Plus) as Geometry,
             SubmitText = LocalizationService.Instance[submitTextKey],
         };
         editView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = editView.IsValid;

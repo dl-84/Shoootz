@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
 using Avalonia.Markup.Xaml.MarkupExtensions;
+using Shoootz.Common.Constants;
 
 namespace Shoootz.Common.Extensions;
 
@@ -30,7 +31,7 @@ public static class InputFieldClearExtension
         }
 
         Path path = new() { Height = 12, Width = 12 };
-        path.Bind(Path.DataProperty, new DynamicResourceExtension("XOutlineIcon"));
+        path.Bind(Path.DataProperty, new DynamicResourceExtension(IconKeys.X));
 
         Border icon = new()
         {

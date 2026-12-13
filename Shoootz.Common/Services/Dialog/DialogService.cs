@@ -8,6 +8,7 @@ using Controls.ContentDialog;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
 using Controls.WaitingDialog;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 
@@ -122,7 +123,7 @@ public static class DialogService
 
         string submitText = LocalizationService.Instance[isUpdate ? Messages.ApplyDbUpdate : Messages.InitializeDb];
         Geometry? submitIcon =
-            Application.Current?.FindResource(isUpdate ? "RefreshCwOutlineIcon" : "DatabaseOutlineIcon") as Geometry;
+            Application.Current?.FindResource(isUpdate ? IconKeys.RefreshCw : IconKeys.Database) as Geometry;
 
         return await ShowConfirmDialogAsync(visual, title, message, submitText, submitIcon);
     }
@@ -149,7 +150,7 @@ public static class DialogService
                 DialogTitle = title,
                 IsDanger = true,
                 SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon = Application.Current?.FindResource("TrashOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.Trash) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Delete)],
             }.ShowDialog<bool?>(dialogWindow)
         );
@@ -181,10 +182,10 @@ public static class DialogService
                 DialogContent = CreateMessageContent(LocalizationService.Instance[nameof(Messages.ExitAppMessage)]),
                 DialogTitle = string.Format(LocalizationService.Instance[nameof(Messages.ExitAppTitle)], window.Title),
                 IsDanger = true,
-                SecondaryIcon = Application.Current?.FindResource("Minimize2OutlineIcon") as Geometry,
+                SecondaryIcon = Application.Current?.FindResource(IconKeys.Minimize) as Geometry,
                 SecondaryText = LocalizationService.Instance[nameof(Messages.RunInBackground)],
                 SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon = Application.Current?.FindResource("PowerOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.Power) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Exit)],
             };
             dialog.SecondaryRequested += (_, _) => dialog.Close(false);
@@ -217,7 +218,7 @@ public static class DialogService
                 DialogTitle = LocalizationService.Instance[nameof(Messages.UnsavedChangesTitle)],
                 IsDanger = true,
                 SizeToContent = SizeToContent.WidthAndHeight,
-                SubmitIcon = Application.Current?.FindResource("LogOutOutlineIcon") as Geometry,
+                SubmitIcon = Application.Current?.FindResource(IconKeys.LogOut) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Leave)],
             }.ShowDialog<bool?>(dialogWindow)
         );

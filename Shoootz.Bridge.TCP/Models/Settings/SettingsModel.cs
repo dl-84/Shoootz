@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using System.Text.Json.Serialization;
+using Shoootz.Common.Constants;
 using Shoootz.Common.Models.Language;
 using Shoootz.Common.Resources.Lang;
 
@@ -13,8 +14,8 @@ internal class SettingsModel : ILanguageSettings
 
     [JsonRequired]
     [AllowedValues(
-        "de",
-        "en",
+        LanguageCodes.German,
+        LanguageCodes.English,
         ErrorMessageResourceName = nameof(Messages.SettingsAllowedValuesError),
         ErrorMessageResourceType = typeof(Messages)
     )]
@@ -23,18 +24,18 @@ internal class SettingsModel : ILanguageSettings
     [JsonRequired]
     [Range(
         1,
-        65535,
+        NetworkPorts.Maximum,
         ErrorMessageResourceName = nameof(Messages.SettingsRangeError),
         ErrorMessageResourceType = typeof(Messages)
     )]
-    public int TcpPort { get; set; } = 30170;
+    public int TcpPort { get; set; } = NetworkPorts.DefaultTcp;
 
     [JsonRequired]
     [Range(
         1,
-        65535,
+        NetworkPorts.Maximum,
         ErrorMessageResourceName = nameof(Messages.SettingsRangeError),
         ErrorMessageResourceType = typeof(Messages)
     )]
-    public int UdpPort { get; set; } = 30169;
+    public int UdpPort { get; set; } = NetworkPorts.DefaultUdp;
 }
