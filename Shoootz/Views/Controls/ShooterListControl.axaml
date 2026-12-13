@@ -14,137 +14,113 @@
     <Border Classes="card"
             ClipToBounds="True"
             Padding="0">
-        <Grid Grid.IsSharedSizeScope="True"
-              RowDefinitions="Auto,*">
-            <Border BorderBrush="{DynamicResource BorderTableBrush}"
-                    BorderThickness="0,0,0,1"
-                    Padding="24,4">
-                <Grid ColumnSpacing="0"
-                      Height="32">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition SharedSizeGroup="Selection"
-                                          Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <CheckBox Grid.Column="0"
-                              IsChecked="{Binding #Root.IsAllSelected, Mode=TwoWay}"
-                              Margin="0,0,16,0"
-                              VerticalAlignment="Center"
-                              IsVisible="{Binding #Root.IsMultiSelectVisible}" />
-                    <Grid Grid.Column="1"
-                          ColumnSpacing="{DynamicResource SpacingMedium}">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition SharedSizeGroup="Birthyear"
-                                              Width="Auto" />
-                            <ColumnDefinition Width="24" />
-                            <ColumnDefinition SharedSizeGroup="Gender"
-                                              Width="Auto" />
-                            <ColumnDefinition Width="24" />
-                            <ColumnDefinition SharedSizeGroup="ShotCount"
-                                              Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0"
-                                   Classes="table-header"
-                                   Text="{common:Localization Lastname}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1"
-                                   Classes="table-header"
-                                   Text="{common:Localization Firstname}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="2"
-                                   Classes="table-header"
-                                   Text="{common:Localization Club}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="3"
-                                   Classes="table-header"
-                                   Text="{common:Localization Birthyear}"
-                                   TextAlignment="Center"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="5"
-                                   Classes="table-header"
-                                   Text="{common:Localization Gender}"
-                                   TextAlignment="Center"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="7"
-                                   Classes="table-header"
-                                   Text="{common:Localization Shots}"
-                                   TextAlignment="Right"
-                                   VerticalAlignment="Center" />
-                    </Grid>
-                </Grid>
-            </Border>
-            <ListBox x:Name="ShooterListBox"
-                     Grid.Row="1"
-                     Classes="table-rows"
-                     ItemsSource="{Binding #Root.Items}"
-                     Margin="0"
-                     SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
-                <ListBox.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ShooterRowViewModel">
-                        <Grid ColumnSpacing="0"
-                              Height="40"
-                              Margin="24,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition SharedSizeGroup="Selection"
-                                                  Width="Auto" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <RadioButton Grid.Column="0"
-                                         IsChecked="{Binding $parent[ListBoxItem].IsSelected, Mode=OneWay}"
-                                         IsHitTestVisible="False"
-                                         Margin="0,0,16,0"
-                                         VerticalAlignment="Center"
-                                         IsVisible="{Binding $parent[controls:ShooterListControl].IsSingleSelectVisible}" />
-                            <CheckBox Grid.Column="0"
-                                      IsChecked="{Binding IsSelected}"
-                                      Margin="0,0,16,0"
-                                      VerticalAlignment="Center"
-                                      IsVisible="{Binding $parent[controls:ShooterListControl].IsMultiSelectVisible}" />
-                            <Grid Grid.Column="1"
-                                  ColumnSpacing="{DynamicResource SpacingMedium}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition SharedSizeGroup="Birthyear"
-                                                      Width="Auto" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition SharedSizeGroup="Gender"
-                                                      Width="Auto" />
-                                    <ColumnDefinition Width="24" />
-                                    <ColumnDefinition SharedSizeGroup="ShotCount"
-                                                      Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0"
-                                           Text="{Binding Shooter.Lastname}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="1"
-                                           Text="{Binding Shooter.Firstname}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2"
-                                           Text="{Binding Shooter.Club}"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="3"
-                                           Text="{Binding Shooter.Birthyear}"
-                                           TextAlignment="Center"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="5"
-                                           Text="{Binding Shooter.Gender, Converter={StaticResource GenderTypeConverter}}"
-                                           TextAlignment="Center"
-                                           VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="7"
-                                           FontFeatures="+tnum"
-                                           Text="{Binding Shooter.ShotCount}"
-                                           TextAlignment="Right"
-                                           VerticalAlignment="Center" />
-                            </Grid>
-                        </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
-        </Grid>
+        <DataGrid x:Name="ShooterDataGrid"
+                  HeadersVisibility="Column"
+                  IsReadOnly="True"
+                  ItemsSource="{Binding #Root.Items}"
+                  SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn CanUserSort="False"
+                                        Width="62">
+                    <DataGridTemplateColumn.Header>
+                        <CheckBox IsChecked="{Binding #Root.IsAllSelected, Mode=TwoWay}"
+                                  Margin="18,0,0,0"
+                                  IsVisible="{Binding #Root.IsMultiSelectVisible}" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <Panel Margin="24,0,0,0">
+                                <RadioButton IsChecked="{Binding $parent[DataGridRow].IsSelected, Mode=OneWay}"
+                                             IsHitTestVisible="False"
+                                             IsVisible="{Binding $parent[controls:ShooterListControl].IsSingleSelectVisible}" />
+                                <CheckBox IsChecked="{Binding IsSelected}"
+                                          IsVisible="{Binding $parent[controls:ShooterListControl].IsMultiSelectVisible}" />
+                            </Panel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{common:Localization Lastname}"
+                                        SortMemberPath="Shooter.Lastname"
+                                        Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock Text="{Binding Shooter.Lastname}"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{common:Localization Firstname}"
+                                        SortMemberPath="Shooter.Firstname"
+                                        Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock Text="{Binding Shooter.Firstname}"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="{common:Localization Club}"
+                                        SortMemberPath="Shooter.Club"
+                                        Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock Text="{Binding Shooter.Club}"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn SortMemberPath="Shooter.Birthyear"
+                                        Width="120">
+                    <DataGridTemplateColumn.Header>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{common:Localization Birthyear}" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock Text="{Binding Shooter.Birthyear}"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn SortMemberPath="Shooter.Gender"
+                                        Width="130">
+                    <DataGridTemplateColumn.Header>
+                        <TextBlock HorizontalAlignment="Center"
+                                   Text="{common:Localization Gender}" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock Text="{Binding Shooter.Gender, Converter={StaticResource GenderTypeConverter}}"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn SortMemberPath="Shooter.ShotCount"
+                                        Width="90">
+                    <DataGridTemplateColumn.Header>
+                        <TextBlock HorizontalAlignment="Right"
+                                   Text="{common:Localization Shots}" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <TextBlock FontFeatures="+tnum"
+                                       Text="{Binding Shooter.ShotCount}"
+                                       TextAlignment="Right"
+                                       VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn CanUserSort="False"
+                                        Width="18">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="vm:ShooterRowViewModel">
+                            <Panel />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
     </Border>
 </UserControl>

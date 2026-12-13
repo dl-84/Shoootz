@@ -1,5 +1,7 @@
 using System;
 using System.Collections;
+ using System.ComponentModel;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
@@ -41,7 +43,7 @@ internal partial class ShooterListControl : UserControl
     public ShooterListControl()
     {
         InitializeComponent();
-        ShooterListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        ShooterDataGrid.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
     }
 
     internal event EventHandler<ShooterModel>? RowDoubleTapped;
@@ -76,6 +78,15 @@ internal partial class ShooterListControl : UserControl
         set => SetValue(SelectedItemProperty, value);
     }
 
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+
+        ShooterDataGrid
+            .Columns.Single(column => column.SortMemberPath == "Shooter.Lastname")
+            .Sort(ListSortDirection.Ascending);
+    }
+
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)
     {
         if (e.Source is CheckBox)
@@ -83,7 +94,7 @@ internal partial class ShooterListControl : UserControl
             return;
         }
 
-        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShooterRowViewModel row })
+        if ((e.Source as Visual)?.FindAncestorOfType<DataGridRow>() is not { DataContext: ShooterRowViewModel row })
         {
             return;
         }

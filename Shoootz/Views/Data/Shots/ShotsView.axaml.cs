@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -29,7 +30,16 @@ public partial class ShotsView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-        ShotsListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        ShotsDataGrid.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+    }
+
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+
+        ShotsDataGrid
+            .Columns.Single(column => column.SortMemberPath == "Shot.ShotDateTime")
+            .Sort(ListSortDirection.Descending);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
@@ -100,7 +110,7 @@ public partial class ShotsView : UserControl
             return;
         }
 
-        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ShotRowViewModel row })
+        if ((e.Source as Visual)?.FindAncestorOfType<DataGridRow>() is not { DataContext: ShotRowViewModel row })
         {
             return;
         }
