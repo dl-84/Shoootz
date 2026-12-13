@@ -253,11 +253,19 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand]
     private async Task ConnectDb()
     {
-        Result<Unit, DbConnectionError> result = await _connectionTester.Run(SelectedProvider, ConnectionString);
+        ProviderType provider = SelectedProvider;
+        string connectionString = ConnectionString;
+
+        Result<Unit, DbConnectionError> result = await _connectionTester.Run(provider, connectionString);
 
         await result.Match(
             async _ =>
             {
+                _settingsStore.Current.DatabaseConnection.ConnectionString = connectionString;
+                _settingsStore.Current.DatabaseConnection.Provider = provider;
+                _settingsStore.Save();
+                NotifySaveStateChanged();
+
                 await RefreshDbStatusAsync();
 
                 if (DbStatusType is DbStatusType.UpToDate)

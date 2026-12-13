@@ -4,6 +4,7 @@ using System.IO;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform;
 using Controls.LicenseView.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using QuestPDF.Drawing;
 using QuestPDF.Infrastructure;
@@ -13,8 +14,8 @@ using Shoootz.Common;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
+using Shoootz.Factory;
 using Shoootz.Models.Settings;
-using Shoootz.Models.Settings.Database;
 using Shoootz.Models.Settings.Incoming;
 using Shoootz.Services.Data;
 using Shoootz.Services.Parser;
@@ -23,7 +24,6 @@ using Shoootz.Services.ResultSheets;
 using Shoootz.Services.ShotIntegrity;
 using Shoootz.Services.Store;
 using Shoootz.Store;
-using Shoootz.Store.Extensions;
 using Shoootz.Store.Services;
 using Shoootz.ViewModels;
 using Shoootz.Views;
@@ -110,14 +110,7 @@ public class App : AppBase
 
     private void InitContext(ServiceCollection serviceCollection)
     {
-        serviceCollection.AddDbContextFactory<AppDbContext>(
-            (_, options) =>
-            {
-                DatabaseConnection databaseConnection = _settingsStore.Current.DatabaseConnection;
-                options.UseProvider(databaseConnection.Provider, databaseConnection.ConnectionString);
-            }
-        );
-
+        serviceCollection.AddSingleton<IDbContextFactory<AppDbContext>, DatabaseContextFactory>();
         serviceCollection.AddSingleton<IStoreService, StoreService>();
     }
 
