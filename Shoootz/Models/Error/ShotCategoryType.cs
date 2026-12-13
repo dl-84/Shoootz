@@ -4,8 +4,7 @@ internal enum ShotCategoryType
 {
     Exception,
     HasMissingShooterData,
-    IncorrectNumberOfObjects,
-    IsNotTypeOfShot,
+    InvalidRecord,
     IsWarmup,
     MessageIsNull,
     ParsedSuccess,

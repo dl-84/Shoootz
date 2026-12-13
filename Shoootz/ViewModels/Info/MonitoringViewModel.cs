@@ -16,13 +16,10 @@ internal partial class MonitoringViewModel : ViewModelBase, IDisposable
     private readonly DispatcherTimer _refreshTimer;
 
     [ObservableProperty]
-    private int _incorrectNumberOfObjects;
+    private int _invalidRecords;
 
     [ObservableProperty]
     private int _missingShooterData;
-
-    [ObservableProperty]
-    private int _notTypeOfShot;
 
     [ObservableProperty]
     private int _parsedShots;
@@ -86,9 +83,8 @@ internal partial class MonitoringViewModel : ViewModelBase, IDisposable
 
     private void OnTimerTick(object? sender, EventArgs e)
     {
-        IncorrectNumberOfObjects = _dataProcessor.GetCount(ShotCategoryType.IncorrectNumberOfObjects);
+        InvalidRecords = _dataProcessor.GetCount(ShotCategoryType.InvalidRecord);
         MissingShooterData = _dataProcessor.GetCount(ShotCategoryType.HasMissingShooterData);
-        NotTypeOfShot = _dataProcessor.GetCount(ShotCategoryType.IsNotTypeOfShot);
         ParsedShots = _dataProcessor.GetCount(ShotCategoryType.ParsedSuccess);
         ParsedShotErrors =
             _dataProcessor.GetCount(ShotCategoryType.Exception)

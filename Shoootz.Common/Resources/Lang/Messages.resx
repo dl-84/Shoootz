@@ -336,23 +336,17 @@
   <data name="ShotCounterSavedErrorTooltip" xml:space="preserve">
     <value>Shot data that could not be saved to the database.</value>
   </data>
-  <data name="ShotCounterIncorrectNumberOfObjects" xml:space="preserve">
-    <value>Wrong Object Count</value>
+  <data name="ShotCounterInvalidRecord" xml:space="preserve">
+    <value>Invalid Record</value>
   </data>
-  <data name="ShotCounterIncorrectNumberOfObjectsTooltip" xml:space="preserve">
-    <value>Shot data discarded because it didn't contain exactly one object.</value>
+  <data name="ShotCounterInvalidRecordTooltip" xml:space="preserve">
+    <value>Shot data discarded because it didn't match the expected format.</value>
   </data>
   <data name="ShotCounterMissingShooterData" xml:space="preserve">
     <value>Missing Shooter Data</value>
   </data>
   <data name="ShotCounterMissingShooterDataTooltip" xml:space="preserve">
     <value>Shot data with incomplete shooter data (first/last name).</value>
-  </data>
-  <data name="ShotCounterNotTypeOfShot" xml:space="preserve">
-    <value>Not A Shot</value>
-  </data>
-  <data name="ShotCounterNotTypeOfShotTooltip" xml:space="preserve">
-    <value>Shot data discarded because its object wasn't a shot.</value>
   </data>
   <data name="ShotCounterWarmup" xml:space="preserve">
     <value>Warmup</value>
@@ -384,8 +378,14 @@
   <data name="Shooter" xml:space="preserve">
     <value>Shooter</value>
   </data>
+  <data name="ConfirmDeleteShotMessage" xml:space="preserve">
+    <value>Do you really want to delete the selected shot?</value>
+  </data>
   <data name="ConfirmDeleteShotsMessage" xml:space="preserve">
-    <value>Do you really want to delete the selected shots?</value>
+    <value>Do you really want to delete the {0} selected shots?</value>
+  </data>
+  <data name="DeleteShotTitle" xml:space="preserve">
+    <value>Delete shot</value>
   </data>
   <data name="DeleteShotsTitle" xml:space="preserve">
     <value>Delete shots</value>

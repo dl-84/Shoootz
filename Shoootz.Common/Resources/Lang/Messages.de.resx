@@ -339,23 +339,17 @@
   <data name="ShotCounterSavedErrorTooltip" xml:space="preserve">
     <value>Schussdaten, die nicht in der Datenbank gespeichert werden konnten.</value>
   </data>
-  <data name="ShotCounterIncorrectNumberOfObjects" xml:space="preserve">
-    <value>Anzahl Datensatz falsch</value>
+  <data name="ShotCounterInvalidRecord" xml:space="preserve">
+    <value>Ungültiger Datensatz</value>
   </data>
-  <data name="ShotCounterIncorrectNumberOfObjectsTooltip" xml:space="preserve">
-    <value>Schussdaten, die nicht genau ein Objekt enthielten und daher verworfen wurden.</value>
+  <data name="ShotCounterInvalidRecordTooltip" xml:space="preserve">
+    <value>Schussdaten, die nicht dem erwarteten Format entsprechen und daher verworfen wurden.</value>
   </data>
   <data name="ShotCounterMissingShooterData" xml:space="preserve">
     <value>Fehlende Schützendaten</value>
   </data>
   <data name="ShotCounterMissingShooterDataTooltip" xml:space="preserve">
     <value>Schussdaten ohne vollständige Schützendaten (Vor-/Nachname).</value>
-  </data>
-  <data name="ShotCounterNotTypeOfShot" xml:space="preserve">
-    <value>Datensatztyp falsch</value>
-  </data>
-  <data name="ShotCounterNotTypeOfShotTooltip" xml:space="preserve">
-    <value>Schussdaten, deren Objekt kein Schuss war und daher verworfen wurden.</value>
   </data>
   <data name="ShotCounterWarmup" xml:space="preserve">
     <value>Probe</value>
@@ -384,8 +378,14 @@
   <data name="Shooter" xml:space="preserve">
     <value>Schütze</value>
   </data>
+  <data name="ConfirmDeleteShotMessage" xml:space="preserve">
+    <value>Wollen Sie den markierten Schuss wirklich löschen?</value>
+  </data>
   <data name="ConfirmDeleteShotsMessage" xml:space="preserve">
-    <value>Wollen Sie die markierten Schüsse wirklich löschen?</value>
+    <value>Wollen Sie die {0} markierten Schüsse wirklich löschen?</value>
+  </data>
+  <data name="DeleteShotTitle" xml:space="preserve">
+    <value>Schuss löschen</value>
   </data>
   <data name="DeleteShotsTitle" xml:space="preserve">
     <value>Schüsse löschen</value>

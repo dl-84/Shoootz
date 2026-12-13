@@ -118,31 +118,14 @@
                                         Spacing="{DynamicResource SpacingXSmall}"
                                         VerticalAlignment="Center">
                                 <TextBlock Classes="settings-row-label"
-                                           Text="{common:Localization ShotCounterIncorrectNumberOfObjects}" />
+                                           Text="{common:Localization ShotCounterInvalidRecord}" />
                                 <TextBlock Classes="settings-row-description"
-                                           Text="{common:Localization ShotCounterIncorrectNumberOfObjectsTooltip}" />
+                                           Text="{common:Localization ShotCounterInvalidRecordTooltip}" />
                             </StackPanel>
                             <TextBlock Grid.Column="1"
                                        Classes="alert-value"
-                                       Classes.alert="{Binding IncorrectNumberOfObjects, Converter={StaticResource PositiveNumberConverter}}"
-                                       Text="{Binding IncorrectNumberOfObjects}"
-                                       VerticalAlignment="Center" />
-                        </Grid>
-                        <Border Classes="settings-row-divider" />
-                        <Grid Classes="settings-row"
-                              ColumnDefinitions="*,Auto">
-                            <StackPanel Grid.Column="0"
-                                        Spacing="{DynamicResource SpacingXSmall}"
-                                        VerticalAlignment="Center">
-                                <TextBlock Classes="settings-row-label"
-                                           Text="{common:Localization ShotCounterNotTypeOfShot}" />
-                                <TextBlock Classes="settings-row-description"
-                                           Text="{common:Localization ShotCounterNotTypeOfShotTooltip}" />
-                            </StackPanel>
-                            <TextBlock Grid.Column="1"
-                                       Classes="alert-value"
-                                       Classes.alert="{Binding NotTypeOfShot, Converter={StaticResource PositiveNumberConverter}}"
-                                       Text="{Binding NotTypeOfShot}"
+                                       Classes.alert="{Binding InvalidRecords, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding InvalidRecords}"
                                        VerticalAlignment="Center" />
                         </Grid>
                         <Border Classes="settings-row-divider" />

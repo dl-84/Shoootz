@@ -409,7 +409,16 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do you really want to delete the selected shots?.
+        ///   Looks up a localized string similar to Do you really want to delete the selected shot?.
+        /// </summary>
+        internal static string ConfirmDeleteShotMessage {
+            get {
+                return ResourceManager.GetString("ConfirmDeleteShotMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Do you really want to delete the {0} selected shots?.
         /// </summary>
         internal static string ConfirmDeleteShotsMessage {
             get {
@@ -747,6 +756,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DeleteShotsTitle {
             get {
                 return ResourceManager.GetString("DeleteShotsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete shot.
+        /// </summary>
+        internal static string DeleteShotTitle {
+            get {
+                return ResourceManager.GetString("DeleteShotTitle", resourceCulture);
             }
         }
         
@@ -1768,20 +1786,20 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Wrong Object Count.
+        ///   Looks up a localized string similar to Invalid Record.
         /// </summary>
-        internal static string ShotCounterIncorrectNumberOfObjects {
+        internal static string ShotCounterInvalidRecord {
             get {
-                return ResourceManager.GetString("ShotCounterIncorrectNumberOfObjects", resourceCulture);
+                return ResourceManager.GetString("ShotCounterInvalidRecord", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shot data discarded because it didn&apos;t contain exactly one object..
+        ///   Looks up a localized string similar to Shot data discarded because it didn&apos;t match the expected format..
         /// </summary>
-        internal static string ShotCounterIncorrectNumberOfObjectsTooltip {
+        internal static string ShotCounterInvalidRecordTooltip {
             get {
-                return ResourceManager.GetString("ShotCounterIncorrectNumberOfObjectsTooltip", resourceCulture);
+                return ResourceManager.GetString("ShotCounterInvalidRecordTooltip", resourceCulture);
             }
         }
         
@@ -1800,24 +1818,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShotCounterMissingShooterDataTooltip {
             get {
                 return ResourceManager.GetString("ShotCounterMissingShooterDataTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not A Shot.
-        /// </summary>
-        internal static string ShotCounterNotTypeOfShot {
-            get {
-                return ResourceManager.GetString("ShotCounterNotTypeOfShot", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Shot data discarded because its object wasn&apos;t a shot..
-        /// </summary>
-        internal static string ShotCounterNotTypeOfShotTooltip {
-            get {
-                return ResourceManager.GetString("ShotCounterNotTypeOfShotTooltip", resourceCulture);
             }
         }
         

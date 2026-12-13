@@ -26,14 +26,9 @@ internal class ShotDataParser : IShotDataParser
                 return new Error<ShotCategoryType>(ShotCategoryType.MessageIsNull);
             }
 
-            if (message.Objects?.Count is not 1)
+            if (message.Objects is not [{ } disagShot])
             {
-                return new Error<ShotCategoryType>(ShotCategoryType.IncorrectNumberOfObjects);
-            }
-
-            if (message.Objects[0] is not { } disagShot)
-            {
-                return new Error<ShotCategoryType>(ShotCategoryType.IsNotTypeOfShot);
+                return new Error<ShotCategoryType>(ShotCategoryType.InvalidRecord);
             }
 
             if (string.IsNullOrEmpty(disagShot.Shooter?.Firstname) || string.IsNullOrEmpty(disagShot.Shooter?.Lastname))
