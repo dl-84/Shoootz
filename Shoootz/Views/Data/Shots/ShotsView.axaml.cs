@@ -136,16 +136,22 @@ public partial class ShotsView : UserControl
 
     private async Task OpenConfirmDeleteDialogAsync(ShotsViewModel viewModel)
     {
-        if (!viewModel.Shots.Any(row => row.IsSelected))
+        int count = viewModel.Shots.Count(row => row.IsSelected);
+
+        if (count == 0)
         {
             return;
         }
 
-        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
-            this,
-            LocalizationService.Instance[nameof(Messages.DeleteShotsTitle)],
-            LocalizationService.Instance[nameof(Messages.ConfirmDeleteShotsMessage)]
-        );
+        bool isSingle = count == 1;
+        string title = LocalizationService.Instance[
+            isSingle ? nameof(Messages.DeleteShotTitle) : nameof(Messages.DeleteShotsTitle)
+        ];
+        string message = isSingle
+            ? LocalizationService.Instance[nameof(Messages.ConfirmDeleteShotMessage)]
+            : string.Format(LocalizationService.Instance[nameof(Messages.ConfirmDeleteShotsMessage)], count);
+
+        bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(this, title, message);
 
         if (confirmed)
         {
