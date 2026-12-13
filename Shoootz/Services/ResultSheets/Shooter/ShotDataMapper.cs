@@ -26,6 +26,20 @@ internal static class ShotDataMapper
         ];
     }
 
+    private static ShotPositionModel? BuildPosition(Models.Shot.ShotModel shot)
+    {
+        if (shot.Source != ShotSourceType.Receiver || shot.Distance is not { } distance)
+        {
+            return null;
+        }
+
+        double measuredDistance = Math.Sqrt(((double)shot.X * shot.X) + ((double)shot.Y * shot.Y));
+
+        return Math.Abs(measuredDistance - distance) > PositionTolerance
+            ? null
+            : new ShotPositionModel { HorizontalMillimeters = shot.X / 100d, VerticalMillimeters = shot.Y / 100d };
+    }
+
     private static SheetModel BuildSheet(ShooterModel shooter, List<Models.Shot.ShotModel> validShots)
     {
         string discType = validShots[0].DiscType ?? string.Empty;
@@ -48,20 +62,6 @@ internal static class ShotDataMapper
             Shooter = shooter,
             TargetGeometry = geometry,
         };
-    }
-
-    private static ShotPositionModel? BuildPosition(Models.Shot.ShotModel shot)
-    {
-        if (shot.Source != ShotSourceType.Receiver || shot.Distance is not { } distance)
-        {
-            return null;
-        }
-
-        double measuredDistance = Math.Sqrt(((double)shot.X * shot.X) + ((double)shot.Y * shot.Y));
-
-        return Math.Abs(measuredDistance - distance) > PositionTolerance
-            ? null
-            : new ShotPositionModel { HorizontalMillimeters = shot.X / 100d, VerticalMillimeters = shot.Y / 100d };
     }
 
     private static ShotModel BuildShot(Models.Shot.ShotModel shot, int number, TargetGeometryModel? geometry)
