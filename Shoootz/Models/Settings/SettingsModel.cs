@@ -1,5 +1,4 @@
 using System.ComponentModel.DataAnnotations;
-using System.Globalization;
 using System.Text.Json.Serialization;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Models.Language;
@@ -18,7 +17,7 @@ internal class SettingsModel : ILanguageSettings
         ErrorMessageResourceName = nameof(Messages.SettingsAllowedValuesError),
         ErrorMessageResourceType = typeof(Messages)
     )]
-    public string CurrentLanguageCode { get; set; } = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    public string CurrentLanguageCode { get; set; } = LanguageCodes.SystemDefault;
 
     [JsonRequired]
     public DatabaseConnection DatabaseConnection { get; init; } = new();
