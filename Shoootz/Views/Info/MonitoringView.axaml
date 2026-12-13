@@ -60,6 +60,21 @@
                                         Spacing="{DynamicResource SpacingXSmall}"
                                         VerticalAlignment="Center">
                                 <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterWarmup}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterWarmupTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding WarmupShots}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
                                            Text="{common:Localization ShotCounterParsed}" />
                                 <TextBlock Classes="settings-row-description"
                                            Text="{common:Localization ShotCounterParsedTooltip}" />
@@ -81,21 +96,6 @@
                             </StackPanel>
                             <TextBlock Grid.Column="1"
                                        Text="{Binding SavedShots}"
-                                       VerticalAlignment="Center" />
-                        </Grid>
-                        <Border Classes="settings-row-divider" />
-                        <Grid Classes="settings-row"
-                              ColumnDefinitions="*,Auto">
-                            <StackPanel Grid.Column="0"
-                                        Spacing="{DynamicResource SpacingXSmall}"
-                                        VerticalAlignment="Center">
-                                <TextBlock Classes="settings-row-label"
-                                           Text="{common:Localization ShotCounterWarmup}" />
-                                <TextBlock Classes="settings-row-description"
-                                           Text="{common:Localization ShotCounterWarmupTooltip}" />
-                            </StackPanel>
-                            <TextBlock Grid.Column="1"
-                                       Text="{Binding WarmupShots}"
                                        VerticalAlignment="Center" />
                         </Grid>
                     </StackPanel>
