@@ -76,16 +76,16 @@ internal class StoreService(
         ConnectionChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public Task<Result<Unit, StoreSaveErrorModel>> DeleteClubAsync(int id) =>
+    public Task<Result<Unit, StoreSaveErrorModel>> DeleteClubsAsync(IReadOnlyCollection<int> ids) =>
         SaveAsync(async context =>
         {
-            ClubEntity? entity = await context.Clubs.FindAsync(id).ConfigureAwait(false);
+            List<ClubEntity> entities = await context
+                .Clubs.Where(club => ids.Contains(club.Id))
+                .ToListAsync()
+                .ConfigureAwait(false);
 
-            if (entity is not null)
-            {
-                context.Clubs.Remove(entity);
-                await context.SaveChangesAsync().ConfigureAwait(false);
-            }
+            context.Clubs.RemoveRange(entities);
+            await context.SaveChangesAsync().ConfigureAwait(false);
 
             return Unit.Value;
         });
@@ -107,47 +107,56 @@ internal class StoreService(
             return Unit.Value;
         });
 
-    public Task<Result<Unit, StoreSaveErrorModel>> DeleteShooterAsync(string id, bool deleteShots) =>
+    public Task<Result<Unit, StoreSaveErrorModel>> DeleteShootersAsync(
+        IReadOnlyCollection<string> ids,
+        bool deleteShots
+    ) =>
         SaveAsync(async context =>
         {
-            ShooterEntity? entity = await context.Shooters.FindAsync(id).ConfigureAwait(false);
-
-            if (entity is not null)
+            await using (
+                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
+            )
             {
-                List<ShotEntity> shots = await context
-                    .Shots.Where(shot => shot.ShooterId == id)
-                    .ToListAsync()
-                    .ConfigureAwait(false);
+                IQueryable<ShotEntity> shots = context.Shots.Where(shot =>
+                    shot.ShooterId != null && ids.Contains(shot.ShooterId)
+                );
 
                 if (deleteShots)
                 {
-                    List<int> shotIds = shots.Select(shot => shot.Id).ToList();
-
-                    List<ShotChecksumEntity> checksums = await context
-                        .ShotChecksums.Where(checksum => shotIds.Contains(checksum.ShotId))
-                        .ToListAsync()
+                    await context
+                        .ShotChecksums.Where(checksum => shots.Any(shot => shot.Id == checksum.ShotId))
+                        .ExecuteDeleteAsync()
                         .ConfigureAwait(false);
 
-                    context.Shots.RemoveRange(shots);
-                    context.ShotChecksums.RemoveRange(checksums);
+                    await shots.ExecuteDeleteAsync().ConfigureAwait(false);
                 }
                 else
                 {
-                    List<ShotEntity> verifiedShots = await shotChecksumService
-                        .LoadVerifiedShotsAsync(context, id)
-                        .ConfigureAwait(false);
+                    List<ShotEntity> verifiedShots = [];
 
-                    foreach (ShotEntity shot in shots)
+                    foreach (string id in ids)
+                    {
+                        verifiedShots.AddRange(
+                            await shotChecksumService.LoadVerifiedShotsAsync(context, id).ConfigureAwait(false)
+                        );
+                    }
+
+                    foreach (ShotEntity shot in await shots.ToListAsync().ConfigureAwait(false))
                     {
                         shot.ShooterId = null;
                         shot.Shooter = null;
                     }
 
                     await StoreChecksumsAsync(context, verifiedShots).ConfigureAwait(false);
+                    await context.SaveChangesAsync().ConfigureAwait(false);
                 }
 
-                context.Shooters.Remove(entity);
-                await context.SaveChangesAsync().ConfigureAwait(false);
+                await context
+                    .Shooters.Where(shooter => ids.Contains(shooter.Id))
+                    .ExecuteDeleteAsync()
+                    .ConfigureAwait(false);
+
+                await transaction.CommitAsync().ConfigureAwait(false);
             }
 
             return Unit.Value;
@@ -156,19 +165,23 @@ internal class StoreService(
     public Task<Result<Unit, StoreSaveErrorModel>> DeleteShotsAsync(IReadOnlyCollection<int> ids) =>
         SaveAsync(async context =>
         {
-            List<ShotEntity> entities = await context
-                .Shots.Where(shot => ids.Contains(shot.Id))
-                .ToListAsync()
-                .ConfigureAwait(false);
+            await using (
+                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
+            )
+            {
+                // EF.Parameter sends one parameter, one per id exceeds the SQLite limit.
+                await context
+                    .ShotChecksums.Where(checksum => EF.Parameter(ids).Contains(checksum.ShotId))
+                    .ExecuteDeleteAsync()
+                    .ConfigureAwait(false);
 
-            List<ShotChecksumEntity> checksums = await context
-                .ShotChecksums.Where(checksum => ids.Contains(checksum.ShotId))
-                .ToListAsync()
-                .ConfigureAwait(false);
+                await context
+                    .Shots.Where(shot => EF.Parameter(ids).Contains(shot.Id))
+                    .ExecuteDeleteAsync()
+                    .ConfigureAwait(false);
 
-            context.Shots.RemoveRange(entities);
-            context.ShotChecksums.RemoveRange(checksums);
-            await context.SaveChangesAsync().ConfigureAwait(false);
+                await transaction.CommitAsync().ConfigureAwait(false);
+            }
 
             return Unit.Value;
         });
@@ -318,6 +331,23 @@ internal class StoreService(
                 .ConfigureAwait(false);
 
             return entities.Select(MapToShotModel).ToList();
+        });
+
+    public Task<Result<VerifiedShotsModel, StoreReadErrorModel>> GetVerifiedShotsAsync() =>
+        ReadAsync<VerifiedShotsModel>(async context =>
+        {
+            List<ShotEntity> entities = await context
+                .Shots.AsNoTracking()
+                .Include(shot => shot.Shooter)
+                .Include(shot => shot.Competition)
+                .ToListAsync()
+                .ConfigureAwait(false);
+
+            return new VerifiedShotsModel
+            {
+                Issues = await shotChecksumService.VerifyAsync(context, entities).ConfigureAwait(false),
+                Shots = entities.Select(MapToShotModel).ToList(),
+            };
         });
 
     public async Task<string?> InitializeAndConnectAsync()
@@ -485,11 +515,6 @@ internal class StoreService(
 
             return Unit.Value;
         });
-
-    public Task<Result<List<ShotIntegrityError>, StoreReadErrorModel>> VerifyShotIntegrityAsync() =>
-        ReadAsync<List<ShotIntegrityError>>(async context =>
-            await shotChecksumService.VerifyAsync(context).ConfigureAwait(false)
-        );
 
     private static async Task<ClubEntity?> FindOrCreateClubAsync(AppDbContext context, string? clubName)
     {
@@ -680,13 +705,12 @@ internal class StoreService(
             return null;
         }
 
+        // shortcut: matched by name only, until DISAG delivers a stable identification.
         ShooterEntity? entity = shooter.Id is null
             ? await context
-                .Shooters.FirstOrDefaultAsync(other =>
-                    other.Firstname == shooter.Firstname
-                    && other.Lastname == shooter.Lastname
-                    && other.Birthyear == shooter.Birthyear
-                )
+                .Shooters.Where(other => other.Firstname == shooter.Firstname && other.Lastname == shooter.Lastname)
+                .OrderByDescending(other => other.Birthyear == shooter.Birthyear)
+                .FirstOrDefaultAsync()
                 .ConfigureAwait(false)
             : await context.Shooters.FindAsync(shooter.Id).ConfigureAwait(false);
         ClubEntity? club = await FindOrCreateClubAsync(context, shooter.Club).ConfigureAwait(false);

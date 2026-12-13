@@ -32,7 +32,7 @@ internal class ShotChecksumService : IShotChecksumService
         List<int> shotIds = shots.Select(shot => shot.Id).ToList();
 
         Dictionary<int, string> hashByShotId = await context
-            .ShotChecksums.Where(checksum => shotIds.Contains(checksum.ShotId))
+            .ShotChecksums.Where(checksum => EF.Parameter(shotIds).Contains(checksum.ShotId))
             .ToDictionaryAsync(checksum => checksum.ShotId, checksum => checksum.Hash)
             .ConfigureAwait(false);
 
@@ -55,14 +55,8 @@ internal class ShotChecksumService : IShotChecksumService
         }
     }
 
-    public async Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context)
+    public async Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context, IReadOnlyCollection<ShotEntity> shots)
     {
-        List<ShotEntity> shots = await context
-            .Shots.AsNoTracking()
-            .Include(shot => shot.Shooter)
-            .ToListAsync()
-            .ConfigureAwait(false);
-
         List<ShotChecksumEntity> checksums = await context
             .ShotChecksums.AsNoTracking()
             .ToListAsync()

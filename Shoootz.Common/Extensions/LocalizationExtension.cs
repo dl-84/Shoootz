@@ -13,7 +13,7 @@ public class LocalizationExtension(string key) : MarkupExtension
     {
         return new Binding(nameof(LocalizationSourceAdapter.Value))
         {
-            Source = new LocalizationSourceAdapter(key, ToUpper),
+            Source = LocalizationSourceAdapter.Get(key, ToUpper),
             Mode = BindingMode.OneWay,
         };
     }

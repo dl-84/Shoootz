@@ -15,18 +15,9 @@ using Shoootz.ViewModels.Services;
 
 namespace Shoootz.ViewModels.Data.Shots;
 
-internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
+internal partial class ShotsViewModel(IStoreService storeService) : ListFilterService<ShotRowViewModel>
 {
-    private readonly IStoreService _storeService;
-
     private bool _isSelectingAll;
-
-    public ShotsViewModel(IStoreService storeService)
-    {
-        _storeService = storeService;
-
-        PropertyChanged += OnOwnPropertyChanged;
-    }
 
     public event Action<string>? ErrorOccurred;
 
@@ -50,7 +41,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteShotsAsync(ids);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteShotsAsync(ids);
 
         await result.Match(
             async _ => await LoadShotsAsync(),
@@ -64,7 +55,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     public async Task ExecuteEditShotAsync(ShotModel shot)
     {
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.EditShotAsync(shot);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.EditShotAsync(shot);
 
         await result.Match(
             async _ => await LoadShotsAsync(),
@@ -78,15 +69,25 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     public async Task ExecuteRefreshAsync()
     {
-        if (await LoadShotsAsync())
-        {
-            await VerifyShotIntegrityAsync();
-        }
+        Result<VerifiedShotsModel, StoreReadErrorModel> result = await storeService.GetVerifiedShotsAsync();
+
+        result.Match(
+            verifiedShots =>
+            {
+                ShowShots(verifiedShots.Shots);
+
+                if (verifiedShots.Issues.Count > 0)
+                {
+                    IntegrityIssuesFound?.Invoke(verifiedShots.Issues);
+                }
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
     }
 
     public async Task<string?> ExecuteSaveManualShotsAsync(List<ShotModel> shots)
     {
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveManualShotsAsync(shots);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveManualShotsAsync(shots);
 
         string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
 
@@ -105,7 +106,7 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
 
     public async Task<List<ShooterModel>> GetShootersAsync()
     {
-        Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
+        Result<List<ShooterModel>, StoreReadErrorModel> result = await storeService.GetShootersAsync();
 
         return result.Match(
             shooters => shooters,
@@ -128,9 +129,10 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
             || shot.ShotDateTimeText.Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 
+    protected override void OnSearchApplied() => ClearSelection();
+
     partial void OnIsAllSelectedChanged(bool value)
     {
-        // Notify once after the loop instead of once per row, every notification scans all rows.
         _isSelectingAll = true;
 
         foreach (ShotRowViewModel row in Shots)
@@ -142,30 +144,11 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         NotifySelectionChanged();
     }
 
-    private async Task<bool> LoadShotsAsync()
+    private async Task LoadShotsAsync()
     {
-        Result<List<ShotModel>, StoreReadErrorModel> result = await _storeService.GetShotsAsync();
+        Result<List<ShotModel>, StoreReadErrorModel> result = await storeService.GetShotsAsync();
 
-        return result.Match(
-            shots =>
-            {
-                List<ShotRowViewModel> rows = shots.Select(shot => new ShotRowViewModel(shot)).ToList();
-
-                foreach (ShotRowViewModel row in rows)
-                {
-                    row.PropertyChanged += OnRowPropertyChanged;
-                }
-
-                SetItems(rows);
-                IsAllSelected = false;
-                return true;
-            },
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return false;
-            }
-        );
+        result.Match(ShowShots, error => ErrorOccurred?.Invoke(error.Value.Message));
     }
 
     private void ClearSelection()
@@ -182,14 +165,6 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         NotifySelectionChanged();
     }
 
-    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SearchText))
-        {
-            ClearSelection();
-        }
-    }
-
     private void NotifySelectionChanged()
     {
         OnPropertyChanged(nameof(IsAnyShotSelected));
@@ -204,19 +179,16 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         }
     }
 
-    private async Task VerifyShotIntegrityAsync()
+    private void ShowShots(List<ShotModel> shots)
     {
-        Result<List<ShotIntegrityError>, StoreReadErrorModel> result = await _storeService.VerifyShotIntegrityAsync();
+        List<ShotRowViewModel> rows = shots.Select(shot => new ShotRowViewModel(shot)).ToList();
 
-        result.Match(
-            issues =>
-            {
-                if (issues.Count > 0)
-                {
-                    IntegrityIssuesFound?.Invoke(issues);
-                }
-            },
-            error => ErrorOccurred?.Invoke(error.Value.Message)
-        );
+        foreach (ShotRowViewModel row in rows)
+        {
+            row.PropertyChanged += OnRowPropertyChanged;
+        }
+
+        SetItems(rows);
+        IsAllSelected = false;
     }
 }

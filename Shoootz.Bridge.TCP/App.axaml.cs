@@ -7,16 +7,12 @@ using SettingsStore.Types;
 using Shoootz.Bridge.TCP.Models.Settings;
 using Shoootz.Bridge.TCP.Services.Bridge;
 using Shoootz.Bridge.TCP.ViewModels;
-using Shoootz.Bridge.TCP.ViewModels.General;
-using Shoootz.Bridge.TCP.ViewModels.Info;
-using Shoootz.Bridge.TCP.ViewModels.Settings;
 using Shoootz.Bridge.TCP.Views;
 using Shoootz.Common;
 using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP;
 
@@ -66,13 +62,6 @@ public class App : AppBase
         services.AddSingleton<MainWindowViewModel>();
     }
 
-    private static void InitTransient(ServiceCollection services)
-    {
-        services.AddTransient<AboutViewModel>();
-        services.AddTransient<AppSettingsViewModel>();
-        services.AddTransient<GeneralViewModel>();
-    }
-
     private void InitLocalization(IServiceProvider serviceProvider)
     {
         ILocalizationService localizationService = serviceProvider.GetRequiredService<ILocalizationService>();
@@ -88,7 +77,6 @@ public class App : AppBase
         serviceCollection.AddSingleton<ISettingsStore<SettingsModel>>(_settingsStore);
 
         InitSingletons(serviceCollection);
-        InitTransient(serviceCollection);
 
         return serviceCollection.BuildServiceProvider();
     }

@@ -14,5 +14,5 @@ internal interface IShotChecksumService
 
     Task StoreAsync(AppDbContext context, ShotEntity shot);
 
-    Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context);
+    Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context, IReadOnlyCollection<ShotEntity> shots);
 }

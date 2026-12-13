@@ -15,18 +15,9 @@ using Shoootz.ViewModels.Services;
 
 namespace Shoootz.ViewModels.Data.Clubs;
 
-internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
+internal partial class ClubsViewModel(IStoreService storeService) : ListFilterService<ClubRowViewModel>
 {
-    private readonly IStoreService _storeService;
-
     private bool _isSelectingAll;
-
-    public ClubsViewModel(IStoreService storeService)
-    {
-        _storeService = storeService;
-
-        PropertyChanged += OnOwnPropertyChanged;
-    }
 
     public event Action<string>? ErrorOccurred;
 
@@ -48,7 +39,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveClubAsync(
+        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveClubAsync(
             new ClubModel { Name = name, Number = number }
         );
 
@@ -64,27 +55,23 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
 
     public async Task ExecuteDeleteSelectedClubsAsync()
     {
-        List<ClubModel> clubs = Clubs.Where(row => row.IsSelected).Select(row => row.Club).ToList();
+        List<int> clubIds = Clubs.Where(row => row.IsSelected).Select(row => row.Club.Id).ToList();
 
-        if (clubs.Count == 0)
+        if (clubIds.Count == 0)
         {
             return;
         }
 
-        foreach (ClubModel club in clubs)
-        {
-            Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteClubAsync(club.Id);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteClubsAsync(clubIds);
 
-            string? error = result.Match(_ => null!, failure => failure.Value.Message);
-
-            if (error is not null)
+        await result.Match(
+            async _ => await LoadClubsAsync(),
+            error =>
             {
-                ErrorOccurred?.Invoke(error);
-                break;
+                ErrorOccurred?.Invoke(error.Value.Message);
+                return Task.CompletedTask;
             }
-        }
-
-        await LoadClubsAsync();
+        );
     }
 
     public async Task ExecuteRenameClubAsync(ClubModel club, string newName, string? newNumber)
@@ -99,7 +86,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveClubAsync(
+        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveClubAsync(
             new ClubModel
             {
                 Id = club.Id,
@@ -125,7 +112,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
 
     public async Task LoadClubsAsync()
     {
-        Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
+        Result<List<ClubModel>, StoreReadErrorModel> result = await storeService.GetClubsAsync();
 
         result.Match(
             clubs =>
@@ -153,6 +140,8 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
             || club.ShooterCount.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
+
+    protected override void OnSearchApplied() => ClearSelection();
 
     private void ClearSelection()
     {
@@ -186,14 +175,6 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
 
         _isSelectingAll = false;
         NotifySelectionChanged();
-    }
-
-    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SearchText))
-        {
-            ClearSelection();
-        }
     }
 
     private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)

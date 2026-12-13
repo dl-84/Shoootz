@@ -25,11 +25,11 @@ internal interface IStoreService
 
     void Disconnect();
 
-    Task<Result<Unit, StoreSaveErrorModel>> DeleteClubAsync(int id);
+    Task<Result<Unit, StoreSaveErrorModel>> DeleteClubsAsync(IReadOnlyCollection<int> ids);
 
     Task<Result<Unit, StoreSaveErrorModel>> DeleteDatabaseAsync();
 
-    Task<Result<Unit, StoreSaveErrorModel>> DeleteShooterAsync(string id, bool deleteShots);
+    Task<Result<Unit, StoreSaveErrorModel>> DeleteShootersAsync(IReadOnlyCollection<string> ids, bool deleteShots);
 
     Task<Result<Unit, StoreSaveErrorModel>> DeleteShotsAsync(IReadOnlyCollection<int> ids);
 
@@ -45,6 +45,8 @@ internal interface IStoreService
 
     Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsForShooterAsync(string shooterId);
 
+    Task<Result<VerifiedShotsModel, StoreReadErrorModel>> GetVerifiedShotsAsync();
+
     Task<string?> InitializeAndConnectAsync();
 
     Task<Result<Unit, StoreSaveErrorModel>> SaveClubAsync(ClubModel club);
@@ -54,6 +56,4 @@ internal interface IStoreService
     Task<Result<Unit, StoreSaveErrorModel>> SaveShooterAsync(ShooterModel shooter, bool isNew);
 
     Task<Result<Unit, StoreSaveErrorModel>> SaveShotAsync(ShotModel shot);
-
-    Task<Result<List<ShotIntegrityError>, StoreReadErrorModel>> VerifyShotIntegrityAsync();
 }

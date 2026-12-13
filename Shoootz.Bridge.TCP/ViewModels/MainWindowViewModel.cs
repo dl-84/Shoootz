@@ -7,11 +7,10 @@ using Shoootz.Bridge.TCP.ViewModels.Info;
 using Shoootz.Bridge.TCP.ViewModels.Settings;
 using Shoootz.Bridge.TCP.Views.Types;
 using Shoootz.Common.ViewModels.Base;
-using Shoootz.Common.ViewModels.Info;
 
 namespace Shoootz.Bridge.TCP.ViewModels;
 
-internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationPageType, SettingsModel>
+internal class MainWindowViewModel : MainWindowViewModelBase<NavigationPageType, SettingsModel>
 {
     private readonly IServiceProvider _serviceProvider;
 
@@ -28,9 +27,9 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
     {
         return pageType switch
         {
-            NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
-            NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
-            NavigationPageType.General => _serviceProvider.GetRequiredService<GeneralViewModel>(),
+            NavigationPageType.About => ActivatorUtilities.CreateInstance<AboutViewModel>(_serviceProvider),
+            NavigationPageType.App => ActivatorUtilities.CreateInstance<AppSettingsViewModel>(_serviceProvider),
+            NavigationPageType.General => ActivatorUtilities.CreateInstance<GeneralViewModel>(_serviceProvider),
             _ => null,
         };
     }

@@ -1,15 +1,28 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Collections;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
 
 namespace Shoootz.ViewModels.Services;
 
 internal abstract partial class ListFilterService<TItem> : ViewModelBase
 {
+    private const int FilterDelayMilliseconds = 250;
+
     private readonly List<TItem> _allItems = [];
+
+    private readonly DispatcherTimer _filterTimer = new()
+    {
+        Interval = TimeSpan.FromMilliseconds(FilterDelayMilliseconds),
+    };
+
+    protected ListFilterService()
+    {
+        _filterTimer.Tick += OnFilterTimerTick;
+    }
 
     public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
 
@@ -22,6 +35,8 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
     protected AvaloniaList<TItem> Items { get; } = [];
 
     protected abstract bool Matches(TItem item, string searchText);
+
+    protected virtual void OnSearchApplied() { }
 
     protected void SetItems(IEnumerable<TItem> items)
     {
@@ -41,8 +56,27 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
         Items.AddRange(filtered);
     }
 
+    private void ApplySearch()
+    {
+        _filterTimer.Stop();
+        ApplyFilter();
+        OnSearchApplied();
+    }
+
+    private void OnFilterTimerTick(object? sender, EventArgs e) => ApplySearch();
+
     partial void OnSearchTextChanged(string? value)
     {
-        ApplyFilter();
+        // Restarted on every key, the list is filtered once typing pauses.
+        _filterTimer.Stop();
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            ApplySearch();
+        }
+        else
+        {
+            _filterTimer.Start();
+        }
     }
 }

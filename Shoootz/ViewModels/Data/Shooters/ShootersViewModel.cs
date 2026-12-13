@@ -15,18 +15,9 @@ using Shoootz.Services.Store;
 
 namespace Shoootz.ViewModels.Data.Shooters;
 
-internal partial class ShootersViewModel : Services.ListFilterService<ShooterRowViewModel>
+internal partial class ShootersViewModel(IStoreService storeService) : Services.ListFilterService<ShooterRowViewModel>
 {
-    private readonly IStoreService _storeService;
-
     private bool _isSelectingAll;
-
-    public ShootersViewModel(IStoreService storeService)
-    {
-        _storeService = storeService;
-
-        PropertyChanged += OnOwnPropertyChanged;
-    }
 
     public event Action<string>? ErrorOccurred;
 
@@ -48,7 +39,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.AssignClubAsync(shooterIds, clubName);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.AssignClubAsync(shooterIds, clubName);
 
         await result.Match(
             async _ => await LoadShootersAsync(),
@@ -62,27 +53,23 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
     public async Task ExecuteDeleteSelectedShootersAsync(bool deleteShots)
     {
-        List<ShooterModel> shooters = Shooters.Where(row => row.IsSelected).Select(row => row.Shooter).ToList();
+        List<string> shooterIds = Shooters.Where(row => row.IsSelected).Select(row => row.Shooter.Id!).ToList();
 
-        if (shooters.Count == 0)
+        if (shooterIds.Count == 0)
         {
             return;
         }
 
-        foreach (ShooterModel shooter in shooters)
-        {
-            Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteShooterAsync(shooter.Id!, deleteShots);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteShootersAsync(shooterIds, deleteShots);
 
-            string? error = result.Match(_ => null!, failure => failure.Value.Message);
-
-            if (error is not null)
+        await result.Match(
+            async _ => await LoadShootersAsync(),
+            error =>
             {
-                ErrorOccurred?.Invoke(error);
-                break;
+                ErrorOccurred?.Invoke(error.Value.Message);
+                return Task.CompletedTask;
             }
-        }
-
-        await LoadShootersAsync();
+        );
     }
 
     public async Task<string?> ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
@@ -92,7 +79,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
             return null;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await _storeService.SaveShooterAsync(shooter, isNew);
+        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveShooterAsync(shooter, isNew);
 
         string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
 
@@ -106,7 +93,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
     public async Task<List<string>> GetClubNamesAsync()
     {
-        Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
+        Result<List<ClubModel>, StoreReadErrorModel> result = await storeService.GetClubsAsync();
 
         return result.Match(
             clubs => clubs.Select(club => club.Name).ToList(),
@@ -125,7 +112,7 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
     public async Task LoadShootersAsync()
     {
-        Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
+        Result<List<ShooterModel>, StoreReadErrorModel> result = await storeService.GetShootersAsync();
 
         result.Match(
             shooters =>
@@ -159,6 +146,8 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 
+    protected override void OnSearchApplied() => ClearSelection();
+
     private void ClearSelection()
     {
         _isSelectingAll = true;
@@ -190,14 +179,6 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
 
         _isSelectingAll = false;
         NotifySelectionChanged();
-    }
-
-    private void OnOwnPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName == nameof(SearchText))
-        {
-            ClearSelection();
-        }
     }
 
     private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)

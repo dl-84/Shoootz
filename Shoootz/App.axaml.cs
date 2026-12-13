@@ -27,12 +27,6 @@ using Shoootz.Store;
 using Shoootz.Store.Extensions;
 using Shoootz.Store.Services;
 using Shoootz.ViewModels;
-using Shoootz.ViewModels.Data.Clubs;
-using Shoootz.ViewModels.Data.Shooters;
-using Shoootz.ViewModels.Data.Shots;
-using Shoootz.ViewModels.Evaluation.ShooterResult;
-using Shoootz.ViewModels.Info;
-using Shoootz.ViewModels.Settings;
 using Shoootz.Views;
 
 namespace Shoootz;
@@ -110,18 +104,6 @@ public class App : AppBase
         services.AddSingleton<MainWindowViewModel>();
     }
 
-    private static void InitTransient(ServiceCollection services)
-    {
-        services.AddTransient<AboutViewModel>();
-        services.AddTransient<AppSettingsViewModel>();
-        services.AddTransient<ClubsViewModel>();
-        services.AddTransient<ShooterResultViewModel>();
-        services.AddTransient<GroupsViewModel>();
-        services.AddTransient<MonitoringViewModel>();
-        services.AddTransient<ShootersViewModel>();
-        services.AddTransient<ShotsViewModel>();
-    }
-
     private static void RegisterSheetFont(string fileName)
     {
         using Stream stream = AssetLoader.Open(new Uri($"avares://Avalonia.Fonts.Inter/Assets/{fileName}"));
@@ -156,8 +138,6 @@ public class App : AppBase
         serviceCollection.AddSingleton<ISettingsStore<SettingsModel>>(_settingsStore);
 
         InitSingletons(serviceCollection);
-        InitTransient(serviceCollection);
-
         InitContext(serviceCollection);
 
         return serviceCollection.BuildServiceProvider();

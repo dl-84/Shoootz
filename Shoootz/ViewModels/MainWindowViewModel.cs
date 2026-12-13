@@ -177,14 +177,16 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
     {
         return pageType switch
         {
-            NavigationPageType.About => _serviceProvider.GetRequiredService<AboutViewModel>(),
-            NavigationPageType.App => _serviceProvider.GetRequiredService<AppSettingsViewModel>(),
-            NavigationPageType.Clubs => _serviceProvider.GetRequiredService<ClubsViewModel>(),
-            NavigationPageType.Groups => _serviceProvider.GetRequiredService<GroupsViewModel>(),
-            NavigationPageType.Monitoring => _serviceProvider.GetRequiredService<MonitoringViewModel>(),
-            NavigationPageType.ShooterResult => _serviceProvider.GetRequiredService<ShooterResultViewModel>(),
-            NavigationPageType.Shooters => _serviceProvider.GetRequiredService<ShootersViewModel>(),
-            NavigationPageType.Shots => _serviceProvider.GetRequiredService<ShotsViewModel>(),
+            NavigationPageType.About => ActivatorUtilities.CreateInstance<AboutViewModel>(_serviceProvider),
+            NavigationPageType.App => ActivatorUtilities.CreateInstance<AppSettingsViewModel>(_serviceProvider),
+            NavigationPageType.Clubs => ActivatorUtilities.CreateInstance<ClubsViewModel>(_serviceProvider),
+            NavigationPageType.Groups => ActivatorUtilities.CreateInstance<GroupsViewModel>(_serviceProvider),
+            NavigationPageType.Monitoring => ActivatorUtilities.CreateInstance<MonitoringViewModel>(_serviceProvider),
+            NavigationPageType.ShooterResult => ActivatorUtilities.CreateInstance<ShooterResultViewModel>(
+                _serviceProvider
+            ),
+            NavigationPageType.Shooters => ActivatorUtilities.CreateInstance<ShootersViewModel>(_serviceProvider),
+            NavigationPageType.Shots => ActivatorUtilities.CreateInstance<ShotsViewModel>(_serviceProvider),
             _ => null,
         };
     }
