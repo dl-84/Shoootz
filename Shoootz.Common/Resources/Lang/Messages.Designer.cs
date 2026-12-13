@@ -148,15 +148,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Assign club.
-        /// </summary>
-        internal static string AssignClub {
-            get {
-                return ResourceManager.GetString("AssignClub", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to {0} shooter selected.
         /// </summary>
         internal static string AssignClubSelectedShooter {

@@ -607,9 +607,6 @@
   <data name="DeleteShootersTitle" xml:space="preserve">
     <value>Delete shooters</value>
   </data>
-  <data name="AssignClub" xml:space="preserve">
-    <value>Assign club</value>
-  </data>
   <data name="AssignClubTitle" xml:space="preserve">
     <value>Assign club</value>
   </data>

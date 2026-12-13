@@ -16,17 +16,17 @@
 
         <sab:SiteActionBarControl Grid.Row="1"
                                   AddRequested="OnAddIconPressed"
-                                  AddTooltip="{common:Localization Add}"
+                                  AddText="{common:Localization Add}"
                                   DeleteRequested="OnDeleteIconPressed"
-                                  DeleteTooltip="{common:Localization Delete}"
+                                  DeleteText="{common:Localization Delete}"
                                   EditRequested="OnEditIconPressed"
-                                  EditTooltip="{common:Localization Edit}"
+                                  EditText="{common:Localization Edit}"
                                   IsActionEnabled="{Binding IsAnyShotSelected}"
                                   IsEditEnabled="{Binding IsExactlyOneShotSelected}"
                                   IsRefreshVisible="True"
                                   Margin="0,0,0,16"
                                   RefreshRequested="OnRefreshIconPressed"
-                                  RefreshTooltip="{common:Localization Refresh}"
+                                  RefreshText="{common:Localization Refresh}"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}" />
 

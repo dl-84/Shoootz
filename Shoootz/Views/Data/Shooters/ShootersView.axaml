@@ -16,11 +16,11 @@
 
         <sab:SiteActionBarControl Grid.Row="1"
                                   AddRequested="OnAddIconPressed"
-                                  AddTooltip="{common:Localization Add}"
+                                  AddText="{common:Localization Add}"
                                   DeleteRequested="OnDeleteIconPressed"
-                                  DeleteTooltip="{common:Localization Delete}"
+                                  DeleteText="{common:Localization Delete}"
                                   EditRequested="OnEditIconPressed"
-                                  EditTooltip="{common:Localization Edit}"
+                                  EditText="{common:Localization Edit}"
                                   IsActionEnabled="{Binding IsAnyShooterSelected}"
                                   IsEditEnabled="{Binding IsExactlyOneShooterSelected}"
                                   IsSecondaryActionEnabled="{Binding IsAnyShooterSelected}"
@@ -30,7 +30,7 @@
                                   SearchText="{Binding SearchText}"
                                   SecondaryActionIcon="{DynamicResource UsersOutlineIcon}"
                                   SecondaryActionRequested="OnAssignClubIconPressed"
-                                  SecondaryActionTooltip="{common:Localization AssignClub}" />
+                                  SecondaryActionText="{common:Localization Club}" />
 
         <controls:ShooterListControl Grid.Row="2"
                                      IsAllSelected="{Binding IsAllSelected, Mode=TwoWay}"
