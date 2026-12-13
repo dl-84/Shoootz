@@ -123,12 +123,7 @@ internal class StoreService(
 
                 if (deleteShots)
                 {
-                    await context
-                        .ShotChecksums.Where(checksum => shots.Any(shot => shot.Id == checksum.ShotId))
-                        .ExecuteDeleteAsync()
-                        .ConfigureAwait(false);
-
-                    await shots.ExecuteDeleteAsync().ConfigureAwait(false);
+                    await RemoveShotsAsync(context, shots).ConfigureAwait(false);
                 }
                 else
                 {
@@ -170,14 +165,7 @@ internal class StoreService(
             )
             {
                 // EF.Parameter sends one parameter, one per id exceeds the SQLite limit.
-                await context
-                    .ShotChecksums.Where(checksum => EF.Parameter(ids).Contains(checksum.ShotId))
-                    .ExecuteDeleteAsync()
-                    .ConfigureAwait(false);
-
-                await context
-                    .Shots.Where(shot => EF.Parameter(ids).Contains(shot.Id))
-                    .ExecuteDeleteAsync()
+                await RemoveShotsAsync(context, context.Shots.Where(shot => EF.Parameter(ids).Contains(shot.Id)))
                     .ConfigureAwait(false);
 
                 await transaction.CommitAsync().ConfigureAwait(false);
@@ -644,6 +632,16 @@ internal class StoreService(
             Shoootz.Store.Types.ShotSourceType.Manual => Models.Shot.ShotSourceType.Manual,
             _ => Models.Shot.ShotSourceType.Receiver,
         };
+    }
+
+    private static async Task RemoveShotsAsync(AppDbContext context, IQueryable<ShotEntity> shots)
+    {
+        await context
+            .ShotChecksums.Where(checksum => shots.Any(shot => shot.Id == checksum.ShotId))
+            .ExecuteDeleteAsync()
+            .ConfigureAwait(false);
+
+        await shots.ExecuteDeleteAsync().ConfigureAwait(false);
     }
 
     private Task<Result<Unit, StoreSaveErrorModel>> AddShotsAsync(
