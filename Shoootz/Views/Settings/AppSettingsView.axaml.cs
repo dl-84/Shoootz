@@ -19,6 +19,17 @@ public partial class AppSettingsView : UserControl
         DataContextChanged += OnDataContextChanged;
     }
 
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+
+        // Not in OnDataContextChanged, the status dialog needs the view to be in the window.
+        if (DataContext is AppSettingsViewModel viewModel)
+        {
+            _ = viewModel.InitializePageAsync();
+        }
+    }
+
     private async Task ConnectReceiverAsync(AppSettingsViewModel viewModel)
     {
         await DialogService.RunWithWaitingDialogAsync(

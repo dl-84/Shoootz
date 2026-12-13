@@ -46,6 +46,7 @@ public partial class ShotsView : UserControl
         {
             viewModel.ErrorOccurred += OnErrorOccurred;
             viewModel.IntegrityIssuesFound += OnIntegrityIssuesFound;
+            _ = viewModel.ExecuteRefreshAsync();
         }
     }
 

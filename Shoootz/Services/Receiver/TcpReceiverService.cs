@@ -50,9 +50,9 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
 
     public override void Disconnect()
     {
+        base.Disconnect();
         _client?.Dispose();
         _client = null;
-        base.Disconnect();
     }
 
     public override Result<Unit, ReceiverConnectionErrorModel> TestConnection()
@@ -78,7 +78,7 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
 
             while (!cancellationToken.IsCancellationRequested)
             {
-                byte[] payload = await stream.ReadBridgeMessageAsync(cancellationToken);
+                byte[] payload = await stream.ReadBridgeMessageAsync(cancellationToken).ConfigureAwait(false);
                 RaiseShotRawDataReceived(payload);
             }
         }

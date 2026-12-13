@@ -19,19 +19,9 @@ using Shoootz.ViewModels.Data.Shooters;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult;
 
-internal partial class ShooterResultViewModel : Services.ListFilterService<ShooterRowViewModel>
+internal partial class ShooterResultViewModel(IResultSheetService resultSheetService, IStoreService storeService)
+    : Services.ListFilterService<ShooterRowViewModel>
 {
-    private readonly IResultSheetService _resultSheetService;
-
-    private readonly IStoreService _storeService;
-
-    public ShooterResultViewModel(IResultSheetService resultSheetService, IStoreService storeService)
-    {
-        _resultSheetService = resultSheetService;
-        _storeService = storeService;
-        _ = LoadShootersAsync();
-    }
-
     public event Action<string>? ErrorOccurred;
 
     [ObservableProperty]
@@ -41,7 +31,7 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
 
     public async Task<List<ShotModel>?> GetShotsForShooterAsync(string shooterId)
     {
-        Result<List<ShotModel>, StoreReadErrorModel> result = await _storeService.GetShotsForShooterAsync(shooterId);
+        Result<List<ShotModel>, StoreReadErrorModel> result = await storeService.GetShotsForShooterAsync(shooterId);
 
         return result.Match<List<ShotModel>?>(
             shots => shots,
@@ -60,7 +50,7 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
     {
         try
         {
-            ResultSheetDocumentModel? file = await _resultSheetService.CreateShooterResultSheetAsync(shooter, shots);
+            ResultSheetDocumentModel? file = await resultSheetService.CreateShooterResultSheetAsync(shooter, shots);
 
             if (file is null)
             {
@@ -77,6 +67,19 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
         }
     }
 
+    public async Task LoadShootersAsync()
+    {
+        Result<List<ShooterModel>, StoreReadErrorModel> result = await storeService.GetShootersAsync();
+
+        result.Match(
+            shooters =>
+                SetItems(
+                    shooters.Where(shooter => shooter.ShotCount > 0).Select(shooter => new ShooterRowViewModel(shooter))
+                ),
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
+    }
+
     protected override bool Matches(ShooterRowViewModel item, string searchText)
     {
         ShooterModel shooter = item.Shooter;
@@ -88,18 +91,5 @@ internal partial class ShooterResultViewModel : Services.ListFilterService<Shoot
                 .Birthyear.ToString(CultureInfo.InvariantCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase)
             || EnumConverter.ToDisplayText(shooter.Gender).Contains(searchText, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private async Task LoadShootersAsync()
-    {
-        Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
-
-        result.Match(
-            shooters =>
-                SetItems(
-                    shooters.Where(shooter => shooter.ShotCount > 0).Select(shooter => new ShooterRowViewModel(shooter))
-                ),
-            error => ErrorOccurred?.Invoke(error.Value.Message)
-        );
     }
 }

@@ -41,9 +41,9 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
 
     public override void Disconnect()
     {
+        base.Disconnect();
         _client?.Dispose();
         _client = null;
-        base.Disconnect();
     }
 
     public override Result<Unit, ReceiverConnectionErrorModel> TestConnection()
@@ -65,7 +65,7 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         {
             try
             {
-                UdpReceiveResult result = await client.ReceiveAsync(cancellationToken);
+                UdpReceiveResult result = await client.ReceiveAsync(cancellationToken).ConfigureAwait(false);
 
                 RaiseShotRawDataReceived(result.Buffer);
             }

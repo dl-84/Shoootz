@@ -8,8 +8,6 @@ using Avalonia.Collections;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Result.Types;
-using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Club;
 using Shoootz.Models.Error;
 using Shoootz.Services.Store;
@@ -28,8 +26,6 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
         _storeService = storeService;
 
         PropertyChanged += OnOwnPropertyChanged;
-
-        _ = LoadClubsAsync();
     }
 
     public event Action<string>? ErrorOccurred;
@@ -79,7 +75,7 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
         {
             Result<Unit, StoreSaveErrorModel> result = await _storeService.DeleteClubAsync(club.Id);
 
-            string? error = result.Match(_ => (string?)null, failure => failure.Value.Message);
+            string? error = result.Match(_ => null!, failure => failure.Value.Message);
 
             if (error is not null)
             {
@@ -127,6 +123,27 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
         return Clubs.SingleOrDefault(row => row.IsSelected)?.Club;
     }
 
+    public async Task LoadClubsAsync()
+    {
+        Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
+
+        result.Match(
+            clubs =>
+            {
+                List<ClubRowViewModel> rows = clubs.Select(club => new ClubRowViewModel(club)).ToList();
+
+                foreach (ClubRowViewModel row in rows)
+                {
+                    row.PropertyChanged += OnRowPropertyChanged;
+                }
+
+                SetItems(rows);
+                IsAllSelected = false;
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
+    }
+
     protected override bool Matches(ClubRowViewModel item, string searchText)
     {
         ClubModel club = item.Club;
@@ -149,27 +166,6 @@ internal partial class ClubsViewModel : ListFilterService<ClubRowViewModel>
         _isSelectingAll = false;
         IsAllSelected = false;
         NotifySelectionChanged();
-    }
-
-    private async Task LoadClubsAsync()
-    {
-        Result<List<ClubModel>, StoreReadErrorModel> result = await _storeService.GetClubsAsync();
-
-        result.Match(
-            clubs =>
-            {
-                List<ClubRowViewModel> rows = clubs.Select(club => new ClubRowViewModel(club)).ToList();
-
-                foreach (ClubRowViewModel row in rows)
-                {
-                    row.PropertyChanged += OnRowPropertyChanged;
-                }
-
-                SetItems(rows);
-                IsAllSelected = false;
-            },
-            error => ErrorOccurred?.Invoke(error.Value.Message)
-        );
     }
 
     private void NotifySelectionChanged()

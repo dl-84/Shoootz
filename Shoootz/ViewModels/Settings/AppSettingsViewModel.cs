@@ -89,8 +89,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
         IsDbConnected = _storeService.IsConnected;
         _storeService.ConnectionChanged += OnStoreConnectionChanged;
-
-        _ = InitializePageAsync();
     }
 
     public event Action<bool, string?>? ConnectionTestCompleted;
@@ -229,6 +227,16 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         return error;
     }
 
+    public async Task InitializePageAsync()
+    {
+        await RefreshDbStatusAsync();
+
+        if (IsInitializeDbEnabled)
+        {
+            DbStatusDialogRequested?.Invoke();
+        }
+    }
+
     private static string GetErrorMessage(DbConnectionError error)
     {
         return error.Type switch
@@ -276,16 +284,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
     [RelayCommand(CanExecute = nameof(IsInitializeDbEnabled))]
     private void InitializeDb() => DbInitializeRequested?.Invoke();
-
-    private async Task InitializePageAsync()
-    {
-        await RefreshDbStatusAsync();
-
-        if (IsInitializeDbEnabled)
-        {
-            DbStatusDialogRequested?.Invoke();
-        }
-    }
 
     private void NotifySaveStateChanged()
     {
@@ -339,6 +337,15 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
     [RelayCommand(CanExecute = nameof(IsSaveEnabled))]
     private void Save()
     {
+        if (
+            SelectedReceiverType != _settingsStore.Current.Receiver.Type
+            || int.Parse(Port) != _settingsStore.Current.Receiver.Port
+            || (SelectedReceiverType == ReceiverType.Tcp && Host != _settingsStore.Current.Receiver.Host)
+        )
+        {
+            CurrentReceiver.Disconnect();
+        }
+
         _settingsStore.Current.DatabaseConnection.ConnectionString = ConnectionString;
         _settingsStore.Current.DatabaseConnection.Provider = SelectedProvider;
         _settingsStore.Current.Receiver.AutoConnect = AutoConnect;
@@ -349,12 +356,6 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         }
 
         _settingsStore.Current.Receiver.Port = int.Parse(Port);
-
-        // A type change would leave the old receiver running without a way to stop it.
-        if (SelectedReceiverType != _settingsStore.Current.Receiver.Type)
-        {
-            CurrentReceiver.Disconnect();
-        }
 
         _settingsStore.Current.Receiver.Type = SelectedReceiverType;
         _settingsStore.Save();

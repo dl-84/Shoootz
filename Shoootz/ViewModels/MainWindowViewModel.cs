@@ -75,7 +75,11 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
 
         _storeService = storeService;
         IsDbConnected = _storeService.IsConnected;
-        _storeService.ConnectionChanged += (_, _) => IsDbConnected = _storeService.IsConnected;
+        _storeService.ConnectionChanged += (_, _) =>
+        {
+            _isDisconnectedByConnectionCheck = false;
+            IsDbConnected = _storeService.IsConnected;
+        };
 
         CurrentPage = CreateView(NavigationPageType.ShooterResult)!;
         CurrentNavigationPageType = NavigationPageType.ShooterResult;
@@ -144,14 +148,16 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
             {
                 if (_isDisconnectedByConnectionCheck)
                 {
-                    _isDisconnectedByConnectionCheck = false;
                     _storeService.Connect();
                 }
             },
             _ =>
             {
-                _isDisconnectedByConnectionCheck = true;
-                _storeService.Disconnect();
+                if (_storeService.IsConnected)
+                {
+                    _storeService.Disconnect();
+                    _isDisconnectedByConnectionCheck = true;
+                }
             }
         );
     }

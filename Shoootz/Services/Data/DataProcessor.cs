@@ -94,8 +94,9 @@ internal class DataProcessor(
         udpListenerService.ShotRawDataReceived += OnPacketReceived;
         tcpListenerService.ShotRawDataReceived += OnPacketReceived;
 
-        _ = ProcessReceiverChannelReaderLoopAsync(_cancellationTokenSource.Token);
-        _ = ProcessShotChannelReaderLoopAsync(_cancellationTokenSource.Token);
+        CancellationToken cancellationToken = _cancellationTokenSource.Token;
+        _ = Task.Run(() => ProcessReceiverChannelReaderLoopAsync(cancellationToken), cancellationToken);
+        _ = Task.Run(() => ProcessShotChannelReaderLoopAsync(cancellationToken), cancellationToken);
         _started = true;
     }
 

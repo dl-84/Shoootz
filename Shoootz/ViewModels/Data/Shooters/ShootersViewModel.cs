@@ -26,8 +26,6 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
         _storeService = storeService;
 
         PropertyChanged += OnOwnPropertyChanged;
-
-        _ = LoadShootersAsync();
     }
 
     public event Action<string>? ErrorOccurred;
@@ -125,6 +123,27 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
         return Shooters.SingleOrDefault(row => row.IsSelected)?.Shooter;
     }
 
+    public async Task LoadShootersAsync()
+    {
+        Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
+
+        result.Match(
+            shooters =>
+            {
+                List<ShooterRowViewModel> rows = shooters.Select(shooter => new ShooterRowViewModel(shooter)).ToList();
+
+                foreach (ShooterRowViewModel row in rows)
+                {
+                    row.PropertyChanged += OnRowPropertyChanged;
+                }
+
+                SetItems(rows);
+                IsAllSelected = false;
+            },
+            error => ErrorOccurred?.Invoke(error.Value.Message)
+        );
+    }
+
     protected override bool Matches(ShooterRowViewModel item, string searchText)
     {
         ShooterModel shooter = item.Shooter;
@@ -152,27 +171,6 @@ internal partial class ShootersViewModel : Services.ListFilterService<ShooterRow
         _isSelectingAll = false;
         IsAllSelected = false;
         NotifySelectionChanged();
-    }
-
-    private async Task LoadShootersAsync()
-    {
-        Result<List<ShooterModel>, StoreReadErrorModel> result = await _storeService.GetShootersAsync();
-
-        result.Match(
-            shooters =>
-            {
-                List<ShooterRowViewModel> rows = shooters.Select(shooter => new ShooterRowViewModel(shooter)).ToList();
-
-                foreach (ShooterRowViewModel row in rows)
-                {
-                    row.PropertyChanged += OnRowPropertyChanged;
-                }
-
-                SetItems(rows);
-                IsAllSelected = false;
-            },
-            error => ErrorOccurred?.Invoke(error.Value.Message)
-        );
     }
 
     private void NotifySelectionChanged()

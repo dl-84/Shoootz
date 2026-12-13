@@ -133,13 +133,17 @@ internal class StoreService(
                 }
                 else
                 {
+                    List<ShotEntity> verifiedShots = await shotChecksumService
+                        .LoadVerifiedShotsAsync(context, id)
+                        .ConfigureAwait(false);
+
                     foreach (ShotEntity shot in shots)
                     {
                         shot.ShooterId = null;
                         shot.Shooter = null;
-
-                        await shotChecksumService.StoreAsync(context, shot).ConfigureAwait(false);
                     }
+
+                    await StoreChecksumsAsync(context, verifiedShots).ConfigureAwait(false);
                 }
 
                 context.Shooters.Remove(entity);
@@ -322,10 +326,13 @@ internal class StoreService(
         {
             SqliteConnection.ClearAllPools();
 
-            await using (AppDbContext context = await contextFactory.CreateDbContextAsync())
+            await Task.Run(async () =>
             {
-                await context.Database.MigrateAsync();
-            }
+                await using (AppDbContext context = await contextFactory.CreateDbContextAsync())
+                {
+                    await context.Database.MigrateAsync();
+                }
+            });
 
             if (await GetDbStatusAsync() is DbStatusType.NotInitialized or DbStatusType.Unreachable)
             {
@@ -436,17 +443,17 @@ internal class StoreService(
 
             bool isNameChanged = entity.Firstname != shooter.Firstname || entity.Lastname != shooter.Lastname;
 
+            List<ShotEntity> verifiedShots = isNameChanged
+                ? await shotChecksumService.LoadVerifiedShotsAsync(context, entity.Id).ConfigureAwait(false)
+                : [];
+
             entity.Birthyear = shooter.Birthyear;
             entity.Club = club;
             entity.Firstname = shooter.Firstname;
             entity.Gender = MapToGenderStore(shooter.Gender);
             entity.Lastname = shooter.Lastname;
 
-            if (isNameChanged)
-            {
-                await RefreshShooterChecksumsAsync(context, entity.Id).ConfigureAwait(false);
-            }
-
+            await StoreChecksumsAsync(context, verifiedShots).ConfigureAwait(false);
             await context.SaveChangesAsync().ConfigureAwait(false);
             return Unit.Value;
         });
@@ -696,72 +703,81 @@ internal class StoreService(
 
         bool isNameChanged = entity.Firstname != shooter.Firstname || entity.Lastname != shooter.Lastname;
 
+        List<ShotEntity> verifiedShots = isNameChanged
+            ? await shotChecksumService.LoadVerifiedShotsAsync(context, entity.Id).ConfigureAwait(false)
+            : [];
+
         entity.Birthyear = shooter.Birthyear;
-        entity.Club = club;
         entity.Firstname = shooter.Firstname;
         entity.Lastname = shooter.Lastname;
-        entity.Startnumber = shooter.Startnumber;
-        entity.Team = shooter.Team;
 
-        if (isNameChanged)
+        if (club is not null)
         {
-            await RefreshShooterChecksumsAsync(context, entity.Id).ConfigureAwait(false);
+            entity.Club = club;
         }
+
+        if (shooter.Startnumber > 0)
+        {
+            entity.Startnumber = shooter.Startnumber;
+        }
+
+        if (!string.IsNullOrWhiteSpace(shooter.Team))
+        {
+            entity.Team = shooter.Team;
+        }
+
+        await StoreChecksumsAsync(context, verifiedShots).ConfigureAwait(false);
 
         return entity;
     }
 
-    private async Task<Result<TValue, StoreReadErrorModel>> ReadAsync<TValue>(
+    private Task<Result<TValue, StoreReadErrorModel>> ReadAsync<TValue>(
         Func<AppDbContext, Task<Result<TValue, StoreReadErrorModel>>> query
-    )
-    {
-        try
+    ) =>
+        Task.Run<Result<TValue, StoreReadErrorModel>>(async () =>
         {
-            await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
+            try
             {
-                return await query(context).ConfigureAwait(false);
+                await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
+                {
+                    return await query(context).ConfigureAwait(false);
+                }
             }
-        }
-        catch (Exception exception)
+            catch (Exception exception)
+            {
+                return new Error<StoreReadErrorModel>(new StoreReadErrorModel(GetFullMessage(exception)));
+            }
+        });
+
+    private Task<Result<Unit, StoreSaveErrorModel>> SaveAsync(
+        Func<AppDbContext, Task<Result<Unit, StoreSaveErrorModel>>> operation
+    ) =>
+        Task.Run<Result<Unit, StoreSaveErrorModel>>(async () =>
         {
-            return new Error<StoreReadErrorModel>(new StoreReadErrorModel(GetFullMessage(exception)));
-        }
-    }
+            await _saveLock.WaitAsync().ConfigureAwait(false);
 
-    private async Task RefreshShooterChecksumsAsync(AppDbContext context, string shooterId)
+            try
+            {
+                await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
+                {
+                    return await operation(context).ConfigureAwait(false);
+                }
+            }
+            catch (Exception exception)
+            {
+                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel(GetFullMessage(exception)));
+            }
+            finally
+            {
+                _saveLock.Release();
+            }
+        });
+
+    private async Task StoreChecksumsAsync(AppDbContext context, IEnumerable<ShotEntity> shots)
     {
-        List<ShotEntity> shots = await context
-            .Shots.Include(shot => shot.Shooter)
-            .Where(shot => shot.ShooterId == shooterId)
-            .ToListAsync()
-            .ConfigureAwait(false);
-
         foreach (ShotEntity shot in shots)
         {
             await shotChecksumService.StoreAsync(context, shot).ConfigureAwait(false);
-        }
-    }
-
-    private async Task<Result<Unit, StoreSaveErrorModel>> SaveAsync(
-        Func<AppDbContext, Task<Result<Unit, StoreSaveErrorModel>>> operation
-    )
-    {
-        await _saveLock.WaitAsync().ConfigureAwait(false);
-
-        try
-        {
-            await using (AppDbContext context = await contextFactory.CreateDbContextAsync().ConfigureAwait(false))
-            {
-                return await operation(context).ConfigureAwait(false);
-            }
-        }
-        catch (Exception exception)
-        {
-            return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel(GetFullMessage(exception)));
-        }
-        finally
-        {
-            _saveLock.Release();
         }
     }
 }

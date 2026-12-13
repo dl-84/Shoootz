@@ -10,6 +10,8 @@ internal interface IShotChecksumService
 {
     void Add(AppDbContext context, ShotEntity shot);
 
+    Task<List<ShotEntity>> LoadVerifiedShotsAsync(AppDbContext context, string shooterId);
+
     Task StoreAsync(AppDbContext context, ShotEntity shot);
 
     Task<List<ShotIntegrityError>> VerifyAsync(AppDbContext context);

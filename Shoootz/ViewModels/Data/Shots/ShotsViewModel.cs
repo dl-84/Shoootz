@@ -27,8 +27,6 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         _storeService = storeService;
 
         PropertyChanged += OnOwnPropertyChanged;
-
-        _ = ExecuteRefreshAsync();
     }
 
     public event Action<string>? ErrorOccurred;
@@ -127,9 +125,9 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         return (shot.Shooter?.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (shot.Shooter?.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (shot.DiscType?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || shot.DecValue.ToString(CultureInfo.InvariantCulture)
+            || shot.DecValue.ToString("0.0", CultureInfo.CurrentCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || shot.ShotDateTime.ToString(CultureInfo.InvariantCulture)
+            || shot.ShotDateTime.ToString("dd.MM.yyyy HH:mm:ss", CultureInfo.CurrentCulture)
                 .Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 

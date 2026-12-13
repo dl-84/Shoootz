@@ -21,6 +21,26 @@ internal class ShotChecksumService : IShotChecksumService
         context.ShotChecksums.Add(new ShotChecksumEntity { Hash = ComputeHash(shot), ShotId = shot.Id });
     }
 
+    public async Task<List<ShotEntity>> LoadVerifiedShotsAsync(AppDbContext context, string shooterId)
+    {
+        List<ShotEntity> shots = await context
+            .Shots.Include(shot => shot.Shooter)
+            .Where(shot => shot.ShooterId == shooterId)
+            .ToListAsync()
+            .ConfigureAwait(false);
+
+        List<int> shotIds = shots.Select(shot => shot.Id).ToList();
+
+        Dictionary<int, string> hashByShotId = await context
+            .ShotChecksums.Where(checksum => shotIds.Contains(checksum.ShotId))
+            .ToDictionaryAsync(checksum => checksum.ShotId, checksum => checksum.Hash)
+            .ConfigureAwait(false);
+
+        return shots
+            .Where(shot => hashByShotId.TryGetValue(shot.Id, out string? hash) && hash == ComputeHash(shot))
+            .ToList();
+    }
+
     public async Task StoreAsync(AppDbContext context, ShotEntity shot)
     {
         ShotChecksumEntity? entity = await context.ShotChecksums.FindAsync(shot.Id).ConfigureAwait(false);

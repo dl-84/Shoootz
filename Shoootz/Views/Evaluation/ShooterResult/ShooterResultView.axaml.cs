@@ -36,6 +36,7 @@ public partial class ShooterResultView : UserControl
         if (DataContext is ShooterResultViewModel viewModel)
         {
             viewModel.ErrorOccurred += OnErrorOccurred;
+            _ = viewModel.LoadShootersAsync();
         }
     }
 
