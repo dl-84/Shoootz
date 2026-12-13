@@ -21,7 +21,7 @@ internal static class ShotDataMapper
             .. shots
                 .Where(shot => shot.IsValid)
                 .OrderBy(shot => shot.ShotDateTime)
-                .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType, shot.Competition?.Competition))
+                .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType, shot.Competition?.DisplayName))
                 .Select(group => BuildSheet(shooter, [.. group])),
         ];
     }
@@ -43,7 +43,7 @@ internal static class ShotDataMapper
         {
             Date = validShots[0].ShotDateTime.Date,
             DiscType = discType,
-            Competition = validShots[0].Competition?.Competition,
+            Competition = validShots[0].Competition?.DisplayName,
             Series = series,
             Shooter = shooter,
             TargetGeometry = geometry,
