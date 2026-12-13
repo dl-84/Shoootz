@@ -3,8 +3,6 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using Controls.ContentDialog;
-using Controls.JsonEditor;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -22,11 +20,6 @@ public partial class DangerZoneCard : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-    }
-
-    private static JsonEditorControl BuildTextEditor(string content)
-    {
-        return new JsonEditorControl { IsReadOnly = true, Text = content };
     }
 
     private async Task DeleteAllAsync(DangerZoneCardViewModelBase viewModel)
@@ -138,22 +131,6 @@ public partial class DangerZoneCard : UserControl
 
     private async Task OpenSettingsContentDialogAsync(string content)
     {
-        const double SettingsDialogHeight = 650;
-        const double SettingsDialogMargin = 64;
-        const double SettingsDialogWidth = 1000;
-
-        await DialogService.ShowAsync(this, window =>
-            new ContentDialog
-            {
-                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
-                CopyText = content,
-                CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
-                DialogContent = BuildTextEditor(content),
-                DialogTitle = LocalizationService.Instance[nameof(Messages.Settings)],
-                Height = Math.Min(SettingsDialogHeight, window.ClientSize.Height - SettingsDialogMargin),
-                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
-                Width = Math.Min(SettingsDialogWidth, window.ClientSize.Width - SettingsDialogMargin),
-            }.ShowDialog(window)
-        );
+        await DialogService.ShowJsonDialogAsync(this, LocalizationService.Instance[nameof(Messages.Settings)], content);
     }
 }

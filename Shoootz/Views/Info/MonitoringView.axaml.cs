@@ -1,9 +1,6 @@
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Controls.ContentDialog;
-using Controls.JsonEditor;
-using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
@@ -17,11 +14,6 @@ public partial class MonitoringView : UserControl
     public MonitoringView()
     {
         InitializeComponent();
-    }
-
-    private static JsonEditorControl BuildTextEditor(string content)
-    {
-        return new JsonEditorControl { IsReadOnly = true, Text = content };
     }
 
     private static string PrettyPrintJson(string raw)
@@ -52,19 +44,10 @@ public partial class MonitoringView : UserControl
     {
         string prettyJson = PrettyPrintJson(entry.RawData);
 
-        await DialogService.ShowAsync(this, window =>
-            new ContentDialog
-            {
-                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
-                CopyText = prettyJson,
-                CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
-                DialogContent = BuildTextEditor(prettyJson),
-                DialogTitle =
-                    $"{LocalizationService.Instance[nameof(Messages.MonitoringRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
-                Height = 650,
-                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
-                Width = DialogSizes.Width,
-            }.ShowDialog(window)
+        await DialogService.ShowJsonDialogAsync(
+            this,
+            $"{LocalizationService.Instance[nameof(Messages.MonitoringRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
+            prettyJson
         );
     }
 }

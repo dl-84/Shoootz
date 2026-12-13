@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
@@ -7,6 +6,7 @@ using Avalonia.Media;
 using Controls.ContentDialog;
 using Controls.InfoDialog;
 using Controls.InfoDialog.Enum;
+using Controls.JsonEditor;
 using Controls.WaitingDialog;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
@@ -203,6 +203,23 @@ public static class DialogService
                 DialogTitle = title,
                 IconType = IconType.Info,
                 Message = message,
+            }.ShowDialog(dialogWindow)
+        );
+    }
+
+    public static async Task ShowJsonDialogAsync(Visual visual, string title, string json)
+    {
+        await ShowAsync(visual, dialogWindow =>
+            new ContentDialog
+            {
+                CopiedToolTip = LocalizationService.Instance[nameof(Messages.Copied)],
+                CopyText = json,
+                CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
+                DialogContent = new JsonEditorControl { IsReadOnly = true, Text = json },
+                DialogTitle = title,
+                Height = Math.Min(DialogSizes.JsonHeight, dialogWindow.ClientSize.Height - DialogSizes.JsonMargin),
+                SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
+                Width = Math.Min(DialogSizes.JsonWidth, dialogWindow.ClientSize.Width - DialogSizes.JsonMargin),
             }.ShowDialog(dialogWindow)
         );
     }
