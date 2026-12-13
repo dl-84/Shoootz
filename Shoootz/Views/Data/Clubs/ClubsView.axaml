@@ -31,75 +31,70 @@
                 Classes="card"
                 ClipToBounds="True"
                 Padding="0">
-            <Grid Grid.IsSharedSizeScope="True"
-                  RowDefinitions="Auto,*">
-                <Border BorderBrush="{DynamicResource BorderTableBrush}"
-                        BorderThickness="0,0,0,1"
-                        Padding="24,4">
-                    <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
-                          Height="32">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="40" />
-                            <ColumnDefinition SharedSizeGroup="ClubNumber"
-                                              Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition SharedSizeGroup="ShooterCount"
-                                              Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <CheckBox Grid.Column="0"
-                                  IsChecked="{Binding IsAllSelected}"
-                                  VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="1"
-                                   Classes="table-header"
-                                   Text="{common:Localization ClubNumber}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="2"
-                                   Classes="table-header"
-                                   Text="{common:Localization Name}"
-                                   VerticalAlignment="Center" />
-                        <TextBlock Grid.Column="3"
-                                   Classes="table-header"
-                                   Text="{common:Localization Shooters}"
-                                   TextAlignment="Right"
-                                   VerticalAlignment="Center" />
-                    </Grid>
-                </Border>
-                <ListBox x:Name="ClubsListBox"
-                         Grid.Row="1"
-                         Classes="table-rows"
-                         ItemsSource="{Binding Clubs}"
-                         Margin="0">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ClubRowViewModel">
-                            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
-                                  Height="40"
-                                  Margin="24,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="40" />
-                                    <ColumnDefinition SharedSizeGroup="ClubNumber"
-                                                      Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition SharedSizeGroup="ShooterCount"
-                                                      Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <CheckBox Grid.Column="0"
-                                          IsChecked="{Binding IsSelected}" />
-                                <TextBlock Grid.Column="1"
+            <DataGrid x:Name="ClubsDataGrid"
+                      HeadersVisibility="Column"
+                      IsReadOnly="True"
+                      ItemsSource="{Binding Clubs}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn CanUserSort="False"
+                                            Width="70">
+                        <DataGridTemplateColumn.Header>
+                            <CheckBox x:DataType="vm:ClubsViewModel"
+                                      IsChecked="{Binding IsAllSelected}"
+                                      Margin="18,0,0,0" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <CheckBox IsChecked="{Binding IsSelected}"
+                                          Margin="24,0,0,0" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization ClubNumber}"
+                                            SortMemberPath="Club.Number"
+                                            Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock FontFeatures="+tnum"
                                            Text="{Binding Club.Number}"
                                            VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="2"
-                                           Text="{Binding Club.Name}"
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization Name}"
+                                            SortMemberPath="Club.Name"
+                                            Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock Text="{Binding Club.Name}"
                                            VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="3"
-                                           FontFeatures="+tnum"
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn SortMemberPath="Club.ShooterCount">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock HorizontalAlignment="Right"
+                                       Text="{common:Localization Shooters}" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock FontFeatures="+tnum"
                                            Text="{Binding Club.ShooterCount}"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
-                            </Grid>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
-            </Grid>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn CanUserSort="False"
+                                            Width="18">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <Panel />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
         </Border>
     </Grid>
 </UserControl>

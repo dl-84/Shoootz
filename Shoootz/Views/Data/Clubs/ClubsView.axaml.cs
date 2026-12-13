@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia;
@@ -27,7 +28,14 @@ public partial class ClubsView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-        ClubsListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        ClubsDataGrid.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+    }
+
+    protected override void OnLoaded(RoutedEventArgs e)
+    {
+        base.OnLoaded(e);
+
+        ClubsDataGrid.Columns.Single(column => column.SortMemberPath == "Club.Name").Sort(ListSortDirection.Ascending);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
@@ -82,7 +90,7 @@ public partial class ClubsView : UserControl
             return;
         }
 
-        if ((e.Source as Visual)?.FindAncestorOfType<ListBoxItem>() is not { DataContext: ClubRowViewModel row })
+        if ((e.Source as Visual)?.FindAncestorOfType<DataGridRow>() is not { DataContext: ClubRowViewModel row })
         {
             return;
         }
