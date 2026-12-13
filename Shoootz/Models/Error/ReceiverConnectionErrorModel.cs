@@ -1,3 +1,6 @@
 namespace Shoootz.Models.Error;
 
-internal record ReceiverConnectionErrorModel(string Message);
+internal class ReceiverConnectionErrorModel
+{
+    public required string Message { get; init; }
+}

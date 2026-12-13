@@ -75,13 +75,17 @@ internal class ShotChecksumService : IShotChecksumService
         {
             if (!hashByShotId.TryGetValue(shot.Id, out string? storedHash))
             {
-                issues.Add(new ShotIntegrityError(shot.Id, ShotIntegrityErrorType.ChecksumMissing));
+                issues.Add(
+                    new ShotIntegrityError { ErrorType = ShotIntegrityErrorType.ChecksumMissing, ShotId = shot.Id }
+                );
                 continue;
             }
 
             if (!string.Equals(ComputeHash(shot), storedHash, StringComparison.Ordinal))
             {
-                issues.Add(new ShotIntegrityError(shot.Id, ShotIntegrityErrorType.ChecksumMismatch));
+                issues.Add(
+                    new ShotIntegrityError { ErrorType = ShotIntegrityErrorType.ChecksumMismatch, ShotId = shot.Id }
+                );
             }
         }
 
@@ -89,7 +93,13 @@ internal class ShotChecksumService : IShotChecksumService
         {
             if (!existingShotIds.Contains(checksum.ShotId))
             {
-                issues.Add(new ShotIntegrityError(checksum.ShotId, ShotIntegrityErrorType.OrphanedChecksum));
+                issues.Add(
+                    new ShotIntegrityError
+                    {
+                        ErrorType = ShotIntegrityErrorType.OrphanedChecksum,
+                        ShotId = checksum.ShotId,
+                    }
+                );
             }
         }
 

@@ -34,7 +34,9 @@ internal class UdpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
             SetIsListening(false);
 
             return Task.FromResult<Result<Unit, ReceiverConnectionErrorModel>>(
-                new Error<ReceiverConnectionErrorModel>(new ReceiverConnectionErrorModel(exception.Message))
+                new Error<ReceiverConnectionErrorModel>(
+                    new ReceiverConnectionErrorModel { Message = exception.Message }
+                )
             );
         }
     }

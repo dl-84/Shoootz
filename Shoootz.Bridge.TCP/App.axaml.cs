@@ -9,7 +9,6 @@ using Shoootz.Bridge.TCP.Services.Bridge;
 using Shoootz.Bridge.TCP.ViewModels;
 using Shoootz.Bridge.TCP.Views;
 using Shoootz.Common;
-using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
@@ -52,7 +51,6 @@ public class App : AppBase
     private static void InitSingletons(ServiceCollection services)
     {
         services.AddSingleton<IBridgeService, BridgeService>();
-        services.AddSingleton<IGraphicsService, GraphicsService>();
         services.AddSingleton<ILanguageService, LanguageService>();
         services.AddSingleton<ILicenseService>(_ => new LicenseService(typeof(App).Assembly));
         services.AddSingleton<ILocalizationService>(_ => new LocalizationService(

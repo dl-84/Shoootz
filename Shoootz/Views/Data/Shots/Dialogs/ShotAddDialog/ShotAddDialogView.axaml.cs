@@ -10,9 +10,9 @@ using Controls.TimeInput;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.DisagOriginUpdMessage;
-using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
+using Shoootz.Services.ManualShots;
 using Shoootz.Views.Extensions;
 
 namespace Shoootz.Views.Data.Shots.Dialogs.ShotAddDialog;
@@ -20,10 +20,6 @@ namespace Shoootz.Views.Data.Shots.Dialogs.ShotAddDialog;
 /// <inheritdoc/>
 public partial class ShotAddDialogView : UserControl
 {
-    private const int MaxShotValue = 10;
-
-    private const int MaxSeriesTotal = SeriesModel.Capacity * MaxShotValue;
-
     private readonly TextBox[] _distanceFields;
 
     private readonly TextBox[] _seriesFields;
@@ -144,7 +140,7 @@ public partial class ShotAddDialogView : UserControl
                     : DecimalFieldInputExtension.Parse(_distanceFields[index].Text);
 
                 shots.Add(
-                    CreateShot(
+                    ManualShotFactory.Create(
                         shooter,
                         discType,
                         shotDateTime,
@@ -164,10 +160,7 @@ public partial class ShotAddDialogView : UserControl
                 continue;
             }
 
-            shots.AddRange(
-                DistributeSeriesTotal(seriesTotal)
-                    .Select(shotValue => CreateShot(shooter, discType, shotDateTime, shotValue, null))
-            );
+            shots.AddRange(ManualShotFactory.CreateSeries(shooter, discType, shotDateTime, seriesTotal));
         }
 
         return shots;
@@ -176,43 +169,6 @@ public partial class ShotAddDialogView : UserControl
     internal void SetShooterOptions(List<ShooterModel> shooters)
     {
         ShooterComboBox.ItemsSource = shooters;
-    }
-
-    private static ShotModel CreateShot(
-        ShooterModel? shooter,
-        string? discType,
-        DateTime shotDateTime,
-        double decValue,
-        double? distance
-    )
-    {
-        return new ShotModel
-        {
-            Count = 1,
-            DecValue = decValue,
-            DiscType = discType,
-            Distance = distance,
-            IsHot = false,
-            IsValid = true,
-            ShotDateTime = shotDateTime,
-            Shooter = shooter,
-        };
-    }
-
-    private static List<int> DistributeSeriesTotal(int total)
-    {
-        int fullShots = Math.Min(total / MaxShotValue, SeriesModel.Capacity);
-        int remainder = total - (fullShots * MaxShotValue);
-        int remainingSlots = SeriesModel.Capacity - fullShots;
-
-        List<int> values = Enumerable.Repeat(MaxShotValue, fullShots).ToList();
-
-        for (int i = 0; i < remainingSlots; i++)
-        {
-            values.Add(i == 0 ? remainder : 0);
-        }
-
-        return values;
     }
 
     private static bool IsShotEntryValid(string? shotText, string? distanceText)
@@ -260,7 +216,7 @@ public partial class ShotAddDialogView : UserControl
                 continue;
             }
 
-            if (!int.TryParse(text, out int total) || total < 0 || total > MaxSeriesTotal)
+            if (!int.TryParse(text, out int total) || total < 0 || total > ManualShotFactory.MaxSeriesTotal)
             {
                 return index;
             }

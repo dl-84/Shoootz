@@ -1,3 +1,6 @@
 namespace Shoootz.Models.Error;
 
-internal record StoreSaveErrorModel(string Message);
+internal class StoreSaveErrorModel
+{
+    public required string Message { get; init; }
+}

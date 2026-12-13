@@ -43,19 +43,6 @@ internal class DataProcessor(
 
     public event EventHandler<UdpRawModel>? RawDataLogged;
 
-    public int ErrorOnSaveShotToDbCounter => _counters.GetValueOrDefault(ShotCategoryType.SavedError);
-
-    public int ErrorParsedShotCounter =>
-        _counters.GetValueOrDefault(ShotCategoryType.Exception)
-        + _counters.GetValueOrDefault(ShotCategoryType.MessageIsNull);
-
-    public int IncorrectNumberOfObjectsCounter =>
-        _counters.GetValueOrDefault(ShotCategoryType.IncorrectNumberOfObjects);
-
-    public int MissingShooterDataCounter => _counters.GetValueOrDefault(ShotCategoryType.HasMissingShooterData);
-
-    public int NotTypeOfShotCounter => _counters.GetValueOrDefault(ShotCategoryType.IsNotTypeOfShot);
-
     public IReadOnlyList<UdpRawModel> RawLogEntries
     {
         get
@@ -67,14 +54,6 @@ internal class DataProcessor(
         }
     }
 
-    public int SuccessParsedShotCounter => _counters.GetValueOrDefault(ShotCategoryType.ParsedSuccess);
-
-    public int SuccessSavedShotToDbCounter => _counters.GetValueOrDefault(ShotCategoryType.SavedSuccess);
-
-    public int UdpRawShotCounter => _counters.GetValueOrDefault(ShotCategoryType.Received);
-
-    public int WarmupShotCounter => _counters.GetValueOrDefault(ShotCategoryType.IsWarmup);
-
     public void Dispose()
     {
         udpListenerService.ShotRawDataReceived -= OnPacketReceived;
@@ -82,6 +61,11 @@ internal class DataProcessor(
 
         _cancellationTokenSource.Cancel();
         _cancellationTokenSource.Dispose();
+    }
+
+    public int GetCount(ShotCategoryType category)
+    {
+        return _counters.GetValueOrDefault(category);
     }
 
     public void Start()
@@ -112,7 +96,7 @@ internal class DataProcessor(
         string rawData = Encoding.UTF8.GetString(data);
         _receiverChannel.Writer.TryWrite(rawData);
 
-        UdpRawModel entry = new(DateTime.Now, rawData);
+        UdpRawModel entry = new() { RawData = rawData, Timestamp = DateTime.Now };
 
         lock (_rawLogLock)
         {

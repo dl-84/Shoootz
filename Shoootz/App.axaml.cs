@@ -10,7 +10,6 @@ using QuestPDF.Infrastructure;
 using SettingsStore;
 using SettingsStore.Types;
 using Shoootz.Common;
-using Shoootz.Common.Services.Graphics;
 using Shoootz.Common.Services.Language;
 using Shoootz.Common.Services.License;
 using Shoootz.Common.Services.Localization;
@@ -79,7 +78,6 @@ public class App : AppBase
     {
         services.AddSingleton<IConnectionTester, ConnectionTester>();
         services.AddSingleton<IDataProcessor, DataProcessor>();
-        services.AddSingleton<IGraphicsService, GraphicsService>();
         services.AddSingleton<ILanguageService, LanguageService>();
         services.AddSingleton<ILicenseService>(serviceProvider => new LicenseService(typeof(App).Assembly, () =>
             [

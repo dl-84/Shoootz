@@ -2,8 +2,8 @@ using System;
 using System.Collections.ObjectModel;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Shoootz.Common.ViewModels;
 using Shoootz.Common.ViewModels.Base;
+using Shoootz.Models.Error;
 using Shoootz.Models.Udp;
 using Shoootz.Services.Data;
 
@@ -86,14 +86,16 @@ internal partial class MonitoringViewModel : ViewModelBase, IDisposable
 
     private void OnTimerTick(object? sender, EventArgs e)
     {
-        IncorrectNumberOfObjects = _dataProcessor.IncorrectNumberOfObjectsCounter;
-        MissingShooterData = _dataProcessor.MissingShooterDataCounter;
-        NotTypeOfShot = _dataProcessor.NotTypeOfShotCounter;
-        ParsedShots = _dataProcessor.SuccessParsedShotCounter;
-        ParsedShotErrors = _dataProcessor.ErrorParsedShotCounter;
-        ReceivedShots = _dataProcessor.UdpRawShotCounter;
-        SavedShots = _dataProcessor.SuccessSavedShotToDbCounter;
-        SavedShotErrors = _dataProcessor.ErrorOnSaveShotToDbCounter;
-        WarmupShots = _dataProcessor.WarmupShotCounter;
+        IncorrectNumberOfObjects = _dataProcessor.GetCount(ShotCategoryType.IncorrectNumberOfObjects);
+        MissingShooterData = _dataProcessor.GetCount(ShotCategoryType.HasMissingShooterData);
+        NotTypeOfShot = _dataProcessor.GetCount(ShotCategoryType.IsNotTypeOfShot);
+        ParsedShots = _dataProcessor.GetCount(ShotCategoryType.ParsedSuccess);
+        ParsedShotErrors =
+            _dataProcessor.GetCount(ShotCategoryType.Exception)
+            + _dataProcessor.GetCount(ShotCategoryType.MessageIsNull);
+        ReceivedShots = _dataProcessor.GetCount(ShotCategoryType.Received);
+        SavedShots = _dataProcessor.GetCount(ShotCategoryType.SavedSuccess);
+        SavedShotErrors = _dataProcessor.GetCount(ShotCategoryType.SavedError);
+        WarmupShots = _dataProcessor.GetCount(ShotCategoryType.IsWarmup);
     }
 }

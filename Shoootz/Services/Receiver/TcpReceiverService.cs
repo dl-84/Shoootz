@@ -44,7 +44,9 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         {
             client.Dispose();
             SetIsListening(false);
-            return new Error<ReceiverConnectionErrorModel>(new ReceiverConnectionErrorModel(exception.Message));
+            return new Error<ReceiverConnectionErrorModel>(
+                new ReceiverConnectionErrorModel { Message = exception.Message }
+            );
         }
     }
 

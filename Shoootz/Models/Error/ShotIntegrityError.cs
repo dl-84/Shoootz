@@ -1,3 +1,8 @@
 namespace Shoootz.Models.Error;
 
-internal record ShotIntegrityError(int ShotId, ShotIntegrityErrorType ErrorType);
+internal class ShotIntegrityError
+{
+    public required ShotIntegrityErrorType ErrorType { get; init; }
+
+    public required int ShotId { get; init; }
+}

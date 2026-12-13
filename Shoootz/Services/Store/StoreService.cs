@@ -98,7 +98,10 @@ internal class StoreService(
             if (!deleted)
             {
                 return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel(LocalizationService.Instance[nameof(Messages.DatabaseNotFound)])
+                    new StoreSaveErrorModel
+                    {
+                        Message = LocalizationService.Instance[nameof(Messages.DatabaseNotFound)],
+                    }
                 );
             }
 
@@ -185,9 +188,10 @@ internal class StoreService(
             if (entity is null)
             {
                 return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel(
-                        string.Format(LocalizationService.Instance[nameof(Messages.ShotNotFound)], shot.Id)
-                    )
+                    new StoreSaveErrorModel
+                    {
+                        Message = string.Format(LocalizationService.Instance[nameof(Messages.ShotNotFound)], shot.Id),
+                    }
                 );
             }
 
@@ -380,9 +384,13 @@ internal class StoreService(
                 if (entity is null)
                 {
                     return new Error<StoreSaveErrorModel>(
-                        new StoreSaveErrorModel(
-                            string.Format(LocalizationService.Instance[nameof(Messages.ClubNotFound)], club.Id)
-                        )
+                        new StoreSaveErrorModel
+                        {
+                            Message = string.Format(
+                                LocalizationService.Instance[nameof(Messages.ClubNotFound)],
+                                club.Id
+                            ),
+                        }
                     );
                 }
 
@@ -416,7 +424,10 @@ internal class StoreService(
             if (isDuplicate)
             {
                 return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel(LocalizationService.Instance[nameof(Messages.ShooterAlreadyExists)])
+                    new StoreSaveErrorModel
+                    {
+                        Message = LocalizationService.Instance[nameof(Messages.ShooterAlreadyExists)],
+                    }
                 );
             }
 
@@ -761,7 +772,7 @@ internal class StoreService(
             }
             catch (Exception exception)
             {
-                return new Error<StoreReadErrorModel>(new StoreReadErrorModel(GetFullMessage(exception)));
+                return new Error<StoreReadErrorModel>(new StoreReadErrorModel { Message = GetFullMessage(exception) });
             }
         });
 
@@ -781,7 +792,7 @@ internal class StoreService(
             }
             catch (Exception exception)
             {
-                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel(GetFullMessage(exception)));
+                return new Error<StoreSaveErrorModel>(new StoreSaveErrorModel { Message = GetFullMessage(exception) });
             }
             finally
             {

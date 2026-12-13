@@ -2,4 +2,9 @@ using System;
 
 namespace Shoootz.Models.Udp;
 
-internal record UdpRawModel(DateTime Timestamp, string RawData);
+internal class UdpRawModel
+{
+    public required string RawData { get; init; }
+
+    public required DateTime Timestamp { get; init; }
+}
