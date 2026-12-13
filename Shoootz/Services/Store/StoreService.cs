@@ -407,40 +407,7 @@ internal class StoreService(
         });
 
     public Task<Result<Unit, StoreSaveErrorModel>> SaveManualShotsAsync(IReadOnlyCollection<ShotModel> shots) =>
-        SaveAsync(async context =>
-        {
-            await using (
-                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
-            )
-            {
-                List<ShotEntity> entities = [];
-
-                foreach (ShotModel shot in shots)
-                {
-                    ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
-                        .ConfigureAwait(false);
-
-                    ShotEntity entity = MapToShotEntity(shot, shooterEntity, competition: null);
-                    entity.Source = Shoootz.Store.Types.ShotSourceType.Manual;
-
-                    context.Shots.Add(entity);
-                    entities.Add(entity);
-                }
-
-                await context.SaveChangesAsync().ConfigureAwait(false);
-
-                foreach (ShotEntity entity in entities)
-                {
-                    shotChecksumService.Add(context, entity);
-                }
-
-                await context.SaveChangesAsync().ConfigureAwait(false);
-
-                await transaction.CommitAsync().ConfigureAwait(false);
-            }
-
-            return Unit.Value;
-        });
+        AddShotsAsync(shots, Shoootz.Store.Types.ShotSourceType.Manual);
 
     public Task<Result<Unit, StoreSaveErrorModel>> SaveShooterAsync(ShooterModel shooter, bool isNew)
     {
@@ -490,31 +457,7 @@ internal class StoreService(
     }
 
     public Task<Result<Unit, StoreSaveErrorModel>> SaveShotAsync(ShotModel shot) =>
-        SaveAsync(async context =>
-        {
-            // Shot and checksum are saved together or not at all.
-            await using (
-                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
-            )
-            {
-                ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
-                    .ConfigureAwait(false);
-
-                CompetitionEntity? competitionEntity = await FindOrCreateCompetitionAsync(context, shot.Competition)
-                    .ConfigureAwait(false);
-
-                ShotEntity entity = MapToShotEntity(shot, shooterEntity, competitionEntity);
-                context.Shots.Add(entity);
-                await context.SaveChangesAsync().ConfigureAwait(false);
-
-                shotChecksumService.Add(context, entity);
-                await context.SaveChangesAsync().ConfigureAwait(false);
-
-                await transaction.CommitAsync().ConfigureAwait(false);
-            }
-
-            return Unit.Value;
-        });
+        AddShotsAsync([shot], Shoootz.Store.Types.ShotSourceType.Receiver);
 
     private static async Task<ClubEntity?> FindOrCreateClubAsync(AppDbContext context, string? clubName)
     {
@@ -631,7 +574,12 @@ internal class StoreService(
         };
     }
 
-    private static ShotEntity MapToShotEntity(ShotModel shot, ShooterEntity? shooter, CompetitionEntity? competition)
+    private static ShotEntity MapToShotEntity(
+        ShotModel shot,
+        ShooterEntity? shooter,
+        CompetitionEntity? competition,
+        Shoootz.Store.Types.ShotSourceType source
+    )
     {
         return new ShotEntity
         {
@@ -645,7 +593,7 @@ internal class StoreService(
             ShotDateTime = shot.ShotDateTime,
             Shooter = shooter,
             ShooterId = shooter?.Id,
-            Source = Shoootz.Store.Types.ShotSourceType.Receiver,
+            Source = source,
             X = shot.X,
             Y = shot.Y,
         };
@@ -697,6 +645,48 @@ internal class StoreService(
             _ => Models.Shot.ShotSourceType.Receiver,
         };
     }
+
+    private Task<Result<Unit, StoreSaveErrorModel>> AddShotsAsync(
+        IReadOnlyCollection<ShotModel> shots,
+        Shoootz.Store.Types.ShotSourceType source
+    ) =>
+        SaveAsync(async context =>
+        {
+            // Shots and checksums are saved together or not at all.
+            await using (
+                IDbContextTransaction transaction = await context.Database.BeginTransactionAsync().ConfigureAwait(false)
+            )
+            {
+                List<ShotEntity> entities = [];
+
+                foreach (ShotModel shot in shots)
+                {
+                    ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
+                        .ConfigureAwait(false);
+
+                    CompetitionEntity? competitionEntity = await FindOrCreateCompetitionAsync(context, shot.Competition)
+                        .ConfigureAwait(false);
+
+                    ShotEntity entity = MapToShotEntity(shot, shooterEntity, competitionEntity, source);
+
+                    context.Shots.Add(entity);
+                    entities.Add(entity);
+                }
+
+                await context.SaveChangesAsync().ConfigureAwait(false);
+
+                foreach (ShotEntity entity in entities)
+                {
+                    shotChecksumService.Add(context, entity);
+                }
+
+                await context.SaveChangesAsync().ConfigureAwait(false);
+
+                await transaction.CommitAsync().ConfigureAwait(false);
+            }
+
+            return Unit.Value;
+        });
 
     private async Task<ShooterEntity?> FindOrCreateShooterAsync(AppDbContext context, ShooterModel? shooter)
     {
