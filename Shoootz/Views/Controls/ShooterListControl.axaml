@@ -82,17 +82,6 @@
                      ItemsSource="{Binding #Root.Items}"
                      Margin="0"
                      SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
-                <ListBox.Styles>
-                    <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Transparent" />
-                    </Style>
-                    <Style Selector="ListBoxItem:selected:pointerover /template/ ContentPresenter">
-                        <Setter Property="Background" Value="Transparent" />
-                    </Style>
-                    <Style Selector="ListBoxItem:selected TextBlock">
-                        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
-                    </Style>
-                </ListBox.Styles>
                 <ListBox.ItemTemplate>
                     <DataTemplate x:DataType="vm:ShooterRowViewModel">
                         <Grid ColumnSpacing="0"
