@@ -49,12 +49,14 @@ public partial class MainWindow : MainWindowBase
             return;
         }
 
-        string waitingTitle = LocalizationService.Instance[isUpdate ? Messages.ApplyDbUpdate : Messages.InitializeDb];
+        string waitingTitle = LocalizationService.Instance[
+            isUpdate ? nameof(Messages.ApplyDbUpdate) : nameof(Messages.InitializeDb)
+        ];
 
         await DialogService.RunWithWaitingDialogAsync(
             this,
             waitingTitle,
-            LocalizationService.Instance[Messages.DbInitializing],
+            LocalizationService.Instance[nameof(Messages.DbInitializing)],
             mainWindowViewModel.ApplyDbUpdateAsync
         );
     }

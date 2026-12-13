@@ -34,8 +34,8 @@ public partial class AppSettingsView : UserControl
     {
         await DialogService.RunWithWaitingDialogAsync(
             this,
-            LocalizationService.Instance[Messages.Connect],
-            LocalizationService.Instance[Messages.Connecting],
+            LocalizationService.Instance[nameof(Messages.Connect)],
+            LocalizationService.Instance[nameof(Messages.Connecting)],
             viewModel.ConnectReceiverAsync
         );
     }
@@ -44,8 +44,8 @@ public partial class AppSettingsView : UserControl
     {
         string? error = await DialogService.RunWithWaitingDialogAsync(
             this,
-            LocalizationService.Instance[Messages.InitializeDb],
-            LocalizationService.Instance[Messages.DbInitializing],
+            LocalizationService.Instance[nameof(Messages.InitializeDb)],
+            LocalizationService.Instance[nameof(Messages.DbInitializing)],
             viewModel.InitializeDatabaseAsync
         );
 
@@ -113,8 +113,8 @@ public partial class AppSettingsView : UserControl
     private async Task OpenDbInitializeDialogAsync() =>
         await DialogService.ShowInfoDialogAsync(
             this,
-            LocalizationService.Instance[Messages.InitializeDb],
-            LocalizationService.Instance[Messages.DbInitializeSuccessful]
+            LocalizationService.Instance[nameof(Messages.InitializeDb)],
+            LocalizationService.Instance[nameof(Messages.DbInitializeSuccessful)]
         );
 
     private async Task OpenDbStatusDialogAsync(AppSettingsViewModel viewModel)

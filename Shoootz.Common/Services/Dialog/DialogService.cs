@@ -114,14 +114,16 @@ public static class DialogService
     public static async Task<bool> ShowDbStatusDialogAsync(Visual visual, bool isUpdate)
     {
         string title = LocalizationService.Instance[
-            isUpdate ? Messages.DbPendingMigrationsTitle : Messages.DbNotInitializedDialogTitle
+            isUpdate ? nameof(Messages.DbPendingMigrationsTitle) : nameof(Messages.DbNotInitializedDialogTitle)
         ];
 
         string message = LocalizationService.Instance[
-            isUpdate ? Messages.DbPendingMigrations : Messages.DbNotInitializedDialogMessage
+            isUpdate ? nameof(Messages.DbPendingMigrations) : nameof(Messages.DbNotInitializedDialogMessage)
         ];
 
-        string submitText = LocalizationService.Instance[isUpdate ? Messages.ApplyDbUpdate : Messages.InitializeDb];
+        string submitText = LocalizationService.Instance[
+            isUpdate ? nameof(Messages.ApplyDbUpdate) : nameof(Messages.InitializeDb)
+        ];
         Geometry? submitIcon =
             Application.Current?.FindResource(isUpdate ? IconKeys.RefreshCw : IconKeys.Database) as Geometry;
 

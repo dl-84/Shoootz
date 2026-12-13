@@ -69,7 +69,11 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
                 return result.Match(
                     _ => null!,
                     error =>
-                        $"{LocalizationService.Instance[Messages.DeleteDatabaseFailedHint]}\n\n{error.Value.Message}"
+                        string.Join(
+                            Environment.NewLine + Environment.NewLine,
+                            LocalizationService.Instance[nameof(Messages.DeleteDatabaseFailedHint)],
+                            error.Value.Message
+                        )
                 );
             }
         );

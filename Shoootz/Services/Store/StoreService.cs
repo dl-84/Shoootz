@@ -348,7 +348,7 @@ internal class StoreService(
 
             if (await GetDbStatusAsync() is DbStatusType.NotInitialized or DbStatusType.Unreachable)
             {
-                return LocalizationService.Instance[Messages.ConnectionFailed];
+                return LocalizationService.Instance[nameof(Messages.ConnectionFailed)];
             }
 
             Connect();
