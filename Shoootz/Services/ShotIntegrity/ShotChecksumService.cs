@@ -24,7 +24,8 @@ internal class ShotChecksumService : IShotChecksumService
     public async Task<List<ShotEntity>> LoadVerifiedShotsAsync(AppDbContext context, string shooterId)
     {
         List<ShotEntity> shots = await context
-            .Shots.Include(shot => shot.Shooter)
+            .Shots.Include(shot => shot.Competition)
+            .Include(shot => shot.Shooter)
             .Where(shot => shot.ShooterId == shooterId)
             .ToListAsync()
             .ConfigureAwait(false);
@@ -110,12 +111,21 @@ internal class ShotChecksumService : IShotChecksumService
     {
         string content = string.Join(
             '|',
-            shot.Shooter?.Lastname,
-            shot.Shooter?.Firstname,
+            shot.Competition?.Competition,
+            shot.Competition?.Discipline,
+            shot.Count.ToString(CultureInfo.InvariantCulture),
             shot.DecValue.ToString(CultureInfo.InvariantCulture),
+            shot.DiscType,
             shot.Distance?.ToString(CultureInfo.InvariantCulture),
+            shot.IsEdited,
+            shot.IsHot,
+            shot.IsValid,
+            shot.Shooter?.Firstname,
+            shot.Shooter?.Lastname,
             shot.ShotDateTime.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture),
-            shot.Source
+            shot.Source,
+            shot.X.ToString(CultureInfo.InvariantCulture),
+            shot.Y.ToString(CultureInfo.InvariantCulture)
         );
 
         byte[] hashBytes = HMACSHA256.HashData(SecretBytes, Encoding.UTF8.GetBytes(content));

@@ -631,9 +631,6 @@
   <data name="DatabaseFileNotFound" xml:space="preserve">
     <value>Datenbankdatei nicht gefunden: {0}</value>
   </data>
-  <data name="DatabaseNotFound" xml:space="preserve">
-    <value>Datenbank wurde nicht gefunden.</value>
-  </data>
   <data name="InvalidBridgeMessageLength" xml:space="preserve">
     <value>Ungültige Länge der Bridge-Nachricht: {0}</value>
   </data>

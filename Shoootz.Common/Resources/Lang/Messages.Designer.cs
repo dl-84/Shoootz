@@ -544,15 +544,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Database not found..
-        /// </summary>
-        internal static string DatabaseNotFound {
-            get {
-                return ResourceManager.GetString("DatabaseNotFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Date.
         /// </summary>
         internal static string Date {

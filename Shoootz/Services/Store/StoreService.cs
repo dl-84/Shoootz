@@ -93,18 +93,7 @@ internal class StoreService(
     public Task<Result<Unit, StoreSaveErrorModel>> DeleteDatabaseAsync() =>
         SaveAsync(async context =>
         {
-            bool deleted = await context.Database.EnsureDeletedAsync().ConfigureAwait(false);
-
-            if (!deleted)
-            {
-                return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel
-                    {
-                        Message = LocalizationService.Instance[nameof(Messages.DatabaseNotFound)],
-                    }
-                );
-            }
-
+            await context.Database.EnsureDeletedAsync().ConfigureAwait(false);
             SqliteConnection.ClearAllPools();
 
             return Unit.Value;
@@ -181,7 +170,8 @@ internal class StoreService(
         SaveAsync(async context =>
         {
             ShotEntity? entity = await context
-                .Shots.Include(shotEntity => shotEntity.Shooter)
+                .Shots.Include(shotEntity => shotEntity.Competition)
+                .Include(shotEntity => shotEntity.Shooter)
                 .FirstOrDefaultAsync(shotEntity => shotEntity.Id == shot.Id)
                 .ConfigureAwait(false);
 
