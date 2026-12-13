@@ -31,7 +31,7 @@ internal class ShotDataParser : IShotDataParser
                 return new Error<ShotCategoryType>(ShotCategoryType.IncorrectNumberOfObjects);
             }
 
-            if (message.Objects[0] is not DisagShotDto disagShot)
+            if (message.Objects[0] is not { } disagShot)
             {
                 return new Error<ShotCategoryType>(ShotCategoryType.IsNotTypeOfShot);
             }

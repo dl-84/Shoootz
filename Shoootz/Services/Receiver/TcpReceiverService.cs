@@ -55,21 +55,6 @@ internal class TcpReceiverService(ISettingsStore<SettingsModel> settings) : Rece
         _client = null;
     }
 
-    public override Result<Unit, ReceiverConnectionErrorModel> TestConnection()
-    {
-        try
-        {
-            using TcpClient client = new();
-            client.Connect(settings.Current.Receiver.Host, settings.Current.Receiver.Port);
-
-            return Unit.Value;
-        }
-        catch (Exception exception)
-        {
-            return new Error<ReceiverConnectionErrorModel>(new ReceiverConnectionErrorModel(exception.Message));
-        }
-    }
-
     private async Task ReceiveLoopAsync(TcpClient client, CancellationToken cancellationToken)
     {
         try

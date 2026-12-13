@@ -135,18 +135,6 @@
   <data name="ConfirmDeleteSettingsFileMessage" xml:space="preserve">
     <value>Die Datei mit allen Einstellungen wirklich löschen?</value>
   </data>
-  <data name="BirthyearInvalidMessage" xml:space="preserve">
-    <value>Bitte ein gültiges Geburtsjahr angeben.</value>
-  </data>
-  <data name="FirstnameRequiredMessage" xml:space="preserve">
-    <value>Vorname ist erforderlich.</value>
-  </data>
-  <data name="ClubRequiredMessage" xml:space="preserve">
-    <value>Bitte einen Verein auswählen.</value>
-  </data>
-  <data name="LastnameRequiredMessage" xml:space="preserve">
-    <value>Nachname ist erforderlich.</value>
-  </data>
   <data name="Firstname" xml:space="preserve">
     <value>Vorname</value>
   </data>
@@ -264,9 +252,6 @@
   <data name="ConnectionString" xml:space="preserve">
     <value>Connection String</value>
   </data>
-  <data name="ConnectionSuccessful" xml:space="preserve">
-    <value>Verbindung erfolgreich</value>
-  </data>
   <data name="Copied" xml:space="preserve">
     <value>Kopiert</value>
   </data>
@@ -314,9 +299,6 @@
   </data>
   <data name="Provider" xml:space="preserve">
     <value>Provider</value>
-  </data>
-  <data name="TestConnection" xml:space="preserve">
-    <value>Verbindung testen</value>
   </data>
   <data name="Udp" xml:space="preserve">
     <value>UDP</value>
@@ -460,9 +442,6 @@
   <data name="RequiredField" xml:space="preserve">
     <value>Pflichtfeld</value>
   </data>
-  <data name="RequiredFieldsHint" xml:space="preserve">
-    <value>* Pflichtfeld</value>
-  </data>
   <data name="UdpPort" xml:space="preserve">
     <value>UDP-Port</value>
   </data>
@@ -480,12 +459,6 @@
   </data>
   <data name="EditShotTitle" xml:space="preserve">
     <value>Schuss bearbeiten</value>
-  </data>
-  <data name="ShooterRequiredMessage" xml:space="preserve">
-    <value>Bitte einen Schützen auswählen.</value>
-  </data>
-  <data name="WeaponTypeRequiredMessage" xml:space="preserve">
-    <value>Bitte einen Waffentyp auswählen.</value>
   </data>
   <data name="ShotValueInvalidMessage" xml:space="preserve">
     <value>Bitte einen gültigen Schusswert eingeben (0-10,9).</value>
@@ -507,18 +480,6 @@
   </data>
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
     <value>{0} Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der Anwendung manipuliert.</value>
-  </data>
-  <data name="DiscTypeLG" xml:space="preserve">
-    <value>LG</value>
-  </data>
-  <data name="DiscTypeLP" xml:space="preserve">
-    <value>LP</value>
-  </data>
-  <data name="DiscTypeLGA" xml:space="preserve">
-    <value>LGA</value>
-  </data>
-  <data name="DiscTypeLPA" xml:space="preserve">
-    <value>LPA</value>
   </data>
   <data name="DiscTypeLongLG" xml:space="preserve">
     <value>Luftgewehr</value>
@@ -555,9 +516,6 @@
   </data>
   <data name="PointInTime" xml:space="preserve">
     <value>Zeitpunkt</value>
-  </data>
-  <data name="SeriesTotalInvalidMessage" xml:space="preserve">
-    <value>Bitte einen gültigen Seriengesamtwert eingeben (0-100).</value>
   </data>
   <data name="ExitAppMessage" xml:space="preserve">
     <value>Soll die Anwendung im Hintergrund weiterlaufen oder beendet werden?</value>
@@ -765,9 +723,6 @@
   </data>
   <data name="Time" xml:space="preserve">
     <value>Zeit</value>
-  </data>
-  <data name="TimeOfDay" xml:space="preserve">
-    <value>Uhrzeit</value>
   </data>
   <data name="ClubNumber" xml:space="preserve">
     <value>Nummer</value>

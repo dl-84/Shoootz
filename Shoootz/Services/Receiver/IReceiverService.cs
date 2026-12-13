@@ -17,6 +17,4 @@ internal interface IReceiverService : IDisposable
     Task<Result<Unit, ReceiverConnectionErrorModel>> ConnectAsync();
 
     void Disconnect();
-
-    Result<Unit, ReceiverConnectionErrorModel> TestConnection();
 }

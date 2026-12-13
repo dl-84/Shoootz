@@ -91,7 +91,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
         _storeService.ConnectionChanged += OnStoreConnectionChanged;
     }
 
-    public event Action<bool, string?>? ConnectionTestCompleted;
+    public event Action<string>? DbConnectionFailed;
 
     public event Action? DbInitializeRequested;
 
@@ -267,7 +267,7 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
             },
             error =>
             {
-                ConnectionTestCompleted?.Invoke(false, GetErrorMessage(error.Value));
+                DbConnectionFailed?.Invoke(GetErrorMessage(error.Value));
                 return Task.CompletedTask;
             }
         );
@@ -362,13 +362,4 @@ internal partial class AppSettingsViewModel : ViewModelBase, IDisposable, IHasUn
 
         NotifySaveStateChanged();
     }
-
-    [RelayCommand]
-    private void TestUdpConnection() =>
-        _udpReceiverService
-            .TestConnection()
-            .Match(
-                _ => ConnectionTestCompleted?.Invoke(true, null),
-                error => ConnectionTestCompleted?.Invoke(false, error.Value.Message)
-            );
 }

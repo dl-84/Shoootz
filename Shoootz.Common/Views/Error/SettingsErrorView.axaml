@@ -22,8 +22,7 @@
                            FontWeight="SemiBold"
                            Text="{extensions:Localization SettingsErrorHint}"
                            TextWrapping="Wrap" />
-                <ItemsControl ItemsSource="{Binding ErrorMessages}"
-                              IsVisible="{Binding ShowOriginalErrors}">
+                <ItemsControl ItemsSource="{Binding ErrorMessages}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBlock Classes="on-dark"
@@ -32,10 +31,6 @@
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-                <TextBlock Classes="on-dark"
-                           Text="{Binding ValidationError}"
-                           TextWrapping="Wrap"
-                           IsVisible="{Binding ShowValidationError}" />
             </StackPanel>
         </Border>
 

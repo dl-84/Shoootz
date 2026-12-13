@@ -62,20 +62,20 @@ public partial class AppSettingsView : UserControl
         await OpenDbInitializeDialogAsync();
     }
 
-    private void OnConnectionTestCompleted(bool success, string? errorMessage)
-    {
-        _ = OpenConnectionTestDialogAsync(success, errorMessage);
-    }
-
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is AppSettingsViewModel viewModel)
         {
-            viewModel.ConnectionTestCompleted += OnConnectionTestCompleted;
+            viewModel.DbConnectionFailed += OnDbConnectionFailed;
             viewModel.DbInitializeRequested += OnDbInitializeRequested;
             viewModel.DbStatusDialogRequested += OnDbStatusDialogRequested;
             viewModel.ReceiverConnectRequested += OnReceiverConnectRequested;
         }
+    }
+
+    private void OnDbConnectionFailed(string errorMessage)
+    {
+        _ = DialogService.ShowErrorDialogAsync(this, errorMessage);
     }
 
     private void OnDbInitializeRequested()
@@ -107,25 +107,6 @@ public partial class AppSettingsView : UserControl
         if (DataContext is AppSettingsViewModel viewModel)
         {
             _ = ConnectReceiverAsync(viewModel);
-        }
-    }
-
-    private async Task OpenConnectionTestDialogAsync(bool success, string? errorMessage)
-    {
-        if (success)
-        {
-            await DialogService.ShowInfoDialogAsync(
-                this,
-                LocalizationService.Instance[Messages.TestConnection],
-                LocalizationService.Instance[Messages.ConnectionSuccessful]
-            );
-        }
-        else
-        {
-            await DialogService.ShowErrorDialogAsync(
-                this,
-                errorMessage ?? LocalizationService.Instance[Messages.ConnectionFailed]
-            );
         }
     }
 

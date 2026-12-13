@@ -25,18 +25,7 @@ public partial class SettingsErrorViewModel<TSettings>(ISettingsStore<TSettings>
     public partial bool IsSaved { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowOriginalErrors))]
-    [NotifyPropertyChangedFor(nameof(ShowValidationError))]
     public partial bool IsValid { get; set; }
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowOriginalErrors))]
-    [NotifyPropertyChangedFor(nameof(ShowValidationError))]
-    public partial string? ValidationError { get; set; }
-
-    public bool ShowOriginalErrors => ValidationError == null;
-
-    public bool ShowValidationError => ValidationError != null;
 
     [RelayCommand]
     private static void Restart()
@@ -49,7 +38,6 @@ public partial class SettingsErrorViewModel<TSettings>(ISettingsStore<TSettings>
     {
         IsValid = false;
         IsSaved = false;
-        ValidationError = null;
     }
 
     [RelayCommand]

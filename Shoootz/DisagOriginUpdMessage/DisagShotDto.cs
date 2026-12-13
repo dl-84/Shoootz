@@ -1,28 +1,12 @@
-using System;
-using System.Text.Json.Serialization;
-
 namespace Shoootz.DisagOriginUpdMessage;
 
-public class DisagShotDto : DisagStructureBaseDto
+public class DisagShotDto
 {
-    [JsonConverter(typeof(DisagDateTimeConverter))]
-    public DateTime ShotDateTime { get; set; }
-
-    public DisagTrafficLightStatus TLStatus { get; set; }
-
-    public int LastTLChange { get; set; }
-
-    public DisagShotSource Source { get; set; }
-
-    public int Range { get; set; }
-
     public DisagShooterDto? Shooter { get; set; }
 
     public DisagCompetitionDto? Competition { get; set; }
 
     public DisagDiscType DiscType { get; set; }
-
-    public string? DiscTypeRaw { get; set; }
 
     public int X { get; set; }
 
@@ -32,11 +16,7 @@ public class DisagShotDto : DisagStructureBaseDto
 
     public int Count { get; set; }
 
-    public int FullValue { get; set; }
-
     public decimal DecValue { get; set; }
-
-    public int Run { get; set; }
 
     public bool IsValid { get; set; }
 
@@ -44,13 +24,5 @@ public class DisagShotDto : DisagStructureBaseDto
 
     public bool IsHot { get; set; }
 
-    public bool IsDummy { get; set; }
-
-    public bool IsInnerten { get; set; }
-
-    public bool IsShootoff { get; set; }
-
     public DisagMenuItemDto? MenuItem { get; set; }
-
-    public string? Remark { get; set; }
 }

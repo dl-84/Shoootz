@@ -229,15 +229,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid birth year..
-        /// </summary>
-        internal static string BirthyearInvalidMessage {
-            get {
-                return ResourceManager.GetString("BirthyearInvalidMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Birth year.
         /// </summary>
         internal static string BirthyearPlaceholder {
@@ -333,15 +324,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ClubNumberLabel {
             get {
                 return ResourceManager.GetString("ClubNumberLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Please select a club..
-        /// </summary>
-        internal static string ClubRequiredMessage {
-            get {
-                return ResourceManager.GetString("ClubRequiredMessage", resourceCulture);
             }
         }
         
@@ -504,15 +486,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ConnectionStringDescription {
             get {
                 return ResourceManager.GetString("ConnectionStringDescription", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Connection successful.
-        /// </summary>
-        internal static string ConnectionSuccessful {
-            get {
-                return ResourceManager.GetString("ConnectionSuccessful", resourceCulture);
             }
         }
         
@@ -805,24 +778,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to LG.
-        /// </summary>
-        internal static string DiscTypeLG {
-            get {
-                return ResourceManager.GetString("DiscTypeLG", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to LGA.
-        /// </summary>
-        internal static string DiscTypeLGA {
-            get {
-                return ResourceManager.GetString("DiscTypeLGA", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Air rifle.
         /// </summary>
         internal static string DiscTypeLongLG {
@@ -855,24 +810,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string DiscTypeLongLPA {
             get {
                 return ResourceManager.GetString("DiscTypeLongLPA", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to LP.
-        /// </summary>
-        internal static string DiscTypeLP {
-            get {
-                return ResourceManager.GetString("DiscTypeLP", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to LPA.
-        /// </summary>
-        internal static string DiscTypeLPA {
-            get {
-                return ResourceManager.GetString("DiscTypeLPA", resourceCulture);
             }
         }
         
@@ -990,15 +927,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Firstname {
             get {
                 return ResourceManager.GetString("Firstname", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to First name is required..
-        /// </summary>
-        internal static string FirstnameRequiredMessage {
-            get {
-                return ResourceManager.GetString("FirstnameRequiredMessage", resourceCulture);
             }
         }
         
@@ -1170,15 +1098,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string LastnameAndFirstname {
             get {
                 return ResourceManager.GetString("LastnameAndFirstname", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Last name is required..
-        /// </summary>
-        internal static string LastnameRequiredMessage {
-            get {
-                return ResourceManager.GetString("LastnameRequiredMessage", resourceCulture);
             }
         }
         
@@ -1404,15 +1323,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string RequiredField {
             get {
                 return ResourceManager.GetString("RequiredField", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to * Required field.
-        /// </summary>
-        internal static string RequiredFieldsHint {
-            get {
-                return ResourceManager.GetString("RequiredFieldsHint", resourceCulture);
             }
         }
         
@@ -1759,15 +1669,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please enter a valid series total (0-100)..
-        /// </summary>
-        internal static string SeriesTotalInvalidMessage {
-            get {
-                return ResourceManager.GetString("SeriesTotalInvalidMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Settings.
         /// </summary>
         internal static string Settings {
@@ -1845,15 +1746,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ShooterAlreadyExists {
             get {
                 return ResourceManager.GetString("ShooterAlreadyExists", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Please select a shooter..
-        /// </summary>
-        internal static string ShooterRequiredMessage {
-            get {
-                return ResourceManager.GetString("ShooterRequiredMessage", resourceCulture);
             }
         }
         
@@ -2254,15 +2146,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Test connection.
-        /// </summary>
-        internal static string TestConnection {
-            get {
-                return ResourceManager.GetString("TestConnection", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Third party.
         /// </summary>
         internal static string ThirdParty {
@@ -2277,15 +2160,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Time {
             get {
                 return ResourceManager.GetString("Time", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Time.
-        /// </summary>
-        internal static string TimeOfDay {
-            get {
-                return ResourceManager.GetString("TimeOfDay", resourceCulture);
             }
         }
         
@@ -2376,15 +2250,6 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string WeaponType {
             get {
                 return ResourceManager.GetString("WeaponType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Please select a weapon type..
-        /// </summary>
-        internal static string WeaponTypeRequiredMessage {
-            get {
-                return ResourceManager.GetString("WeaponTypeRequiredMessage", resourceCulture);
             }
         }
     }
