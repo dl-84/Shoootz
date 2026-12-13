@@ -12,5 +12,7 @@ internal partial class ShotRowViewModel(ShotModel shot) : ObservableObject
 
     public bool IsSourceReceiver => Shot.Source == ShotSourceType.Receiver;
 
+    public string ShooterName => $"{Shot.Shooter?.Lastname} {Shot.Shooter?.Firstname}";
+
     public ShotModel Shot { get; } = shot;
 }
