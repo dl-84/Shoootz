@@ -63,7 +63,7 @@ internal class ShotDataParser : IShotDataParser
 
         return new ShooterModel
         {
-            Birthyear = disagShooter.Birthyear,
+            Birthyear = ShooterModel.IsValidBirthyear(disagShooter.Birthyear) ? disagShooter.Birthyear : 0,
             Club = disagShooter.Club?.Name,
             Firstname = disagShooter.Firstname,
             Gender = GenderType.Male, // Hardcoded because the UDP data don't contain this data field.

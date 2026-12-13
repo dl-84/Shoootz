@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using Shoootz.Models.Shooter;
 
 namespace Shoootz.Models.Shot;
@@ -9,11 +10,17 @@ internal class ShotModel
 
     public const double MaxDistance = 9999.9;
 
+    private const string DateTimeFormat = "dd.MM.yyyy HH:mm:ss";
+
+    private const string DecValueFormat = "0.0";
+
     public CompetitionModel? Competition { get; set; }
 
     public int Count { get; set; }
 
     public double DecValue { get; set; }
+
+    public string DecValueText => DecValue.ToString(DecValueFormat, CultureInfo.CurrentCulture);
 
     public string? DiscType { get; set; }
 
@@ -30,6 +37,8 @@ internal class ShotModel
     public bool IsValid { get; set; }
 
     public DateTime ShotDateTime { get; set; }
+
+    public string ShotDateTimeText => ShotDateTime.ToString(DateTimeFormat, CultureInfo.CurrentCulture);
 
     public ShooterModel? Shooter { get; set; }
 

@@ -32,17 +32,8 @@ public partial class ShooterEditDialogView : UserControl
         && !string.IsNullOrWhiteSpace(FirstnameField.Text)
         && !string.IsNullOrWhiteSpace(LastnameField.Text);
 
-    private bool IsBirthyearValid
-    {
-        get
-        {
-            int currentYear = DateTime.Now.Year;
-
-            return int.TryParse(BirthyearField.Text, out int birthyear)
-                && birthyear >= currentYear - 100
-                && birthyear <= currentYear;
-        }
-    }
+    private bool IsBirthyearValid =>
+        int.TryParse(BirthyearField.Text, out int birthyear) && ShooterModel.IsValidBirthyear(birthyear);
 
     internal ShooterModel BuildShooter()
     {

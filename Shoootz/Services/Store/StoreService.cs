@@ -707,9 +707,13 @@ internal class StoreService(
             ? await shotChecksumService.LoadVerifiedShotsAsync(context, entity.Id).ConfigureAwait(false)
             : [];
 
-        entity.Birthyear = shooter.Birthyear;
         entity.Firstname = shooter.Firstname;
         entity.Lastname = shooter.Lastname;
+
+        if (ShooterModel.IsValidBirthyear(shooter.Birthyear))
+        {
+            entity.Birthyear = shooter.Birthyear;
+        }
 
         if (club is not null)
         {

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Collections;
@@ -125,10 +124,8 @@ internal partial class ShotsViewModel : ListFilterService<ShotRowViewModel>
         return (shot.Shooter?.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (shot.Shooter?.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (shot.DiscType?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || shot.DecValue.ToString("0.0", CultureInfo.CurrentCulture)
-                .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || shot.ShotDateTime.ToString("dd.MM.yyyy HH:mm:ss", CultureInfo.CurrentCulture)
-                .Contains(searchText, StringComparison.OrdinalIgnoreCase);
+            || shot.DecValueText.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+            || shot.ShotDateTimeText.Contains(searchText, StringComparison.OrdinalIgnoreCase);
     }
 
     partial void OnIsAllSelectedChanged(bool value)

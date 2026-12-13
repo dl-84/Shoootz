@@ -148,7 +148,7 @@
                                 </StackPanel>
                                 <TextBlock Grid.Column="2"
                                            FontFeatures="+tnum"
-                                           Text="{Binding Shot.ShotDateTime, StringFormat='dd.MM.yyyy HH:mm:ss'}"
+                                           Text="{Binding Shot.ShotDateTimeText}"
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="3"
                                            VerticalAlignment="Center">
@@ -165,7 +165,7 @@
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="6"
                                            FontFeatures="+tnum"
-                                           Text="{Binding Shot.DecValue, StringFormat='{}{0:0.0}'}"
+                                           Text="{Binding Shot.DecValueText}"
                                            TextAlignment="Right"
                                            VerticalAlignment="Center" />
                                 <TextBlock Grid.Column="8"
