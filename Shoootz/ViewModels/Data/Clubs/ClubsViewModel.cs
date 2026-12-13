@@ -39,18 +39,7 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveClubAsync(
-            new ClubModel { Name = name, Number = number }
-        );
-
-        await result.Match(
-            async _ => await LoadClubsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.SaveClubAsync(new ClubModel { Name = name, Number = number }));
     }
 
     public async Task ExecuteDeleteSelectedClubsAsync()
@@ -62,16 +51,7 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteClubsAsync(clubIds);
-
-        await result.Match(
-            async _ => await LoadClubsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.DeleteClubsAsync(clubIds));
     }
 
     public async Task ExecuteRenameClubAsync(ClubModel club, string newName, string? newNumber)
@@ -86,22 +66,15 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.SaveClubAsync(
-            new ClubModel
-            {
-                Id = club.Id,
-                Name = newName,
-                Number = newNumber,
-            }
-        );
-
-        await result.Match(
-            async _ => await LoadClubsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
+        await ReloadOrReportAsync(
+            await storeService.SaveClubAsync(
+                new ClubModel
+                {
+                    Id = club.Id,
+                    Name = newName,
+                    Number = newNumber,
+                }
+            )
         );
     }
 
@@ -183,5 +156,18 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
         {
             NotifySelectionChanged();
         }
+    }
+
+    private async Task ReloadOrReportAsync(Result<Unit, StoreSaveErrorModel> result)
+    {
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is not null)
+        {
+            ErrorOccurred?.Invoke(errorMessage);
+            return;
+        }
+
+        await LoadClubsAsync();
     }
 }

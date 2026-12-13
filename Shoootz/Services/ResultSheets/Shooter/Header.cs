@@ -3,7 +3,6 @@ using System.Linq;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
 using Shoootz.Common.Resources.Lang;
-using Shoootz.Common.Services.Localization;
 using Shoootz.Models.ResultSheets.Common;
 using Shoootz.Models.ResultSheets.Shooter;
 using Shoootz.Services.ResultSheets.Common;
@@ -71,7 +70,7 @@ internal static class Header
     {
         List<FieldModel> fields =
         [
-            CreateField(nameof(Messages.ResultSheetInnerTenAbbreviation), FormatCount(Statistics.InnerTens(shots))),
+            Formater.Field(nameof(Messages.ResultSheetInnerTenAbbreviation), FormatCount(Statistics.InnerTens(shots))),
             .. Enumerable
                 .Range(0, 11)
                 .Reverse()
@@ -80,7 +79,7 @@ internal static class Header
                     Label = $"{ring}",
                     Value = FormatCount(shots.Count(shot => shot.Rings == ring)),
                 }),
-            CreateField(nameof(Messages.ResultSheetCount), $"{shots.Count}"),
+            Formater.Field(nameof(Messages.ResultSheetCount), $"{shots.Count}"),
         ];
 
         container
@@ -102,15 +101,15 @@ internal static class Header
 
     private static void ComposeFields(IContainer container, SheetModel sheet)
     {
-        List<FieldModel> fields = [CreateField(nameof(Messages.Club), Formater.Value(sheet.Shooter.Club))];
+        List<FieldModel> fields = [Formater.Field(nameof(Messages.Club), Formater.Value(sheet.Shooter.Club))];
 
         if (!string.IsNullOrWhiteSpace(sheet.Shooter.Team))
         {
-            fields.Add(CreateField(nameof(Messages.ResultSheetTeam), sheet.Shooter.Team));
+            fields.Add(Formater.Field(nameof(Messages.ResultSheetTeam), sheet.Shooter.Team));
         }
 
-        fields.Add(CreateField(nameof(Messages.ResultSheetDiscType), Formater.DiscType(sheet.DiscType)));
-        fields.Add(CreateField(nameof(Messages.Date), Formater.Date(sheet.Date)));
+        fields.Add(Formater.Field(nameof(Messages.ResultSheetDiscType), Formater.DiscType(sheet.DiscType)));
+        fields.Add(Formater.Field(nameof(Messages.Date), Formater.Date(sheet.Date)));
 
         container.Row(row =>
         {
@@ -126,11 +125,6 @@ internal static class Header
                     });
             }
         });
-    }
-
-    private static FieldModel CreateField(string messageKey, string value)
-    {
-        return new FieldModel { Label = LocalizationService.Instance[messageKey], Value = value };
     }
 
     private static string FormatCount(int count)

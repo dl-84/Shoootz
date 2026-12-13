@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Shoootz.Common.Services.Localization;
 using Shoootz.Extensions;
 using Shoootz.Models.ResultSheets.Common;
 
@@ -36,14 +37,19 @@ internal static class Formater
         return distance?.ToString("0.0", CultureInfo.CurrentCulture) ?? Dash;
     }
 
-    public static decimal? FindBestDistance(IEnumerable<ShotModel> shots)
-    {
-        return shots.Min(shot => shot.Distance);
-    }
-
     public static string Duration(TimeSpan duration)
     {
         return $"{(int)duration.TotalMinutes}:{duration.Seconds:00}";
+    }
+
+    public static FieldModel Field(string messageKey, string value)
+    {
+        return new FieldModel { Label = LocalizationService.Instance[messageKey], Value = value };
+    }
+
+    public static decimal? FindBestDistance(IEnumerable<ShotModel> shots)
+    {
+        return shots.Min(shot => shot.Distance);
     }
 
     public static string Interval(TimeSpan interval)

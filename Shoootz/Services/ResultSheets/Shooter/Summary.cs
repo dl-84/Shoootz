@@ -20,21 +20,24 @@ internal static class Summary
     public static void Compose(IContainer container, SheetModel sheet)
     {
         IReadOnlyList<ShotModel> shots = sheet.Shots;
+
         List<FieldModel> totals =
         [
-            CreateField(nameof(Messages.ResultSheetTotal), Formater.Rings(shots)),
-            CreateField(nameof(Messages.ResultSheetTotalTenths), Formater.Tenths(shots)),
+            Formater.Field(nameof(Messages.ResultSheetTotal), Formater.Rings(shots)),
+            Formater.Field(nameof(Messages.ResultSheetTotalTenths), Formater.Tenths(shots)),
         ];
+
         List<FieldModel> averages =
         [
-            CreateField(nameof(Messages.ResultSheetAverageRings), Formater.AverageRings(shots)),
-            CreateField(nameof(Messages.ResultSheetAverageTenthRings), Formater.AverageTenths(shots)),
-            CreateField(nameof(Messages.ResultSheetShootingTime), FormatShootingTime(sheet)),
+            Formater.Field(nameof(Messages.ResultSheetAverageRings), Formater.AverageRings(shots)),
+            Formater.Field(nameof(Messages.ResultSheetAverageTenthRings), Formater.AverageTenths(shots)),
+            Formater.Field(nameof(Messages.ResultSheetShootingTime), FormatShootingTime(sheet)),
         ];
+
         List<FieldModel> group =
         [
-            CreateField(nameof(Messages.ResultSheetGroupDiameter), FormatGroupDiameter(shots)),
-            CreateField(nameof(Messages.ResultSheetGroupPosition), FormatGroupPosition(shots)),
+            Formater.Field(nameof(Messages.ResultSheetGroupDiameter), FormatGroupDiameter(shots)),
+            Formater.Field(nameof(Messages.ResultSheetGroupPosition), FormatGroupPosition(shots)),
         ];
 
         container.Column(column =>
@@ -78,11 +81,6 @@ internal static class Summary
         {
             row.RelativeItem().Element(tile => FieldTile.Compose(tile, total, FieldTileStyleModel.Total));
         }
-    }
-
-    private static FieldModel CreateField(string messageKey, string value)
-    {
-        return new FieldModel { Label = LocalizationService.Instance[messageKey], Value = value };
     }
 
     private static string FormatGroupDiameter(IReadOnlyCollection<ShotModel> shots)

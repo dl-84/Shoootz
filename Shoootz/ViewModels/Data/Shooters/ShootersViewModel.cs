@@ -38,16 +38,7 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.AssignClubAsync(shooterIds, clubName);
-
-        await result.Match(
-            async _ => await LoadShootersAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.AssignClubAsync(shooterIds, clubName));
     }
 
     public async Task ExecuteDeleteSelectedShootersAsync(bool deleteShots)
@@ -59,16 +50,7 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteShootersAsync(shooterIds, deleteShots);
-
-        await result.Match(
-            async _ => await LoadShootersAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.DeleteShootersAsync(shooterIds, deleteShots));
     }
 
     public async Task<string?> ExecuteSaveShooterAsync(ShooterModel shooter, bool isNew)
@@ -173,5 +155,18 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
         {
             NotifySelectionChanged();
         }
+    }
+
+    private async Task ReloadOrReportAsync(Result<Unit, StoreSaveErrorModel> result)
+    {
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is not null)
+        {
+            ErrorOccurred?.Invoke(errorMessage);
+            return;
+        }
+
+        await LoadShootersAsync();
     }
 }

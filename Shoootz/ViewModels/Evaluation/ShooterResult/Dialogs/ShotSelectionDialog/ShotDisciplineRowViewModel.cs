@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Extensions;
 using Shoootz.Models.Shot;
+using Shoootz.Services.ResultSheets.Common;
 
 namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialog;
 
@@ -19,7 +19,7 @@ internal partial class ShotDisciplineRowViewModel(
 {
     public DateTime Date => date;
 
-    public string DateText => date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
+    public string DateText => Formater.Date(date);
 
     public string? DiscType => discType;
 

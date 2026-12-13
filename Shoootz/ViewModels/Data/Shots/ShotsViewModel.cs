@@ -41,30 +41,12 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
             return;
         }
 
-        Result<Unit, StoreSaveErrorModel> result = await storeService.DeleteShotsAsync(ids);
-
-        await result.Match(
-            async _ => await LoadShotsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.DeleteShotsAsync(ids));
     }
 
     public async Task ExecuteEditShotAsync(ShotModel shot)
     {
-        Result<Unit, StoreSaveErrorModel> result = await storeService.EditShotAsync(shot);
-
-        await result.Match(
-            async _ => await LoadShotsAsync(),
-            error =>
-            {
-                ErrorOccurred?.Invoke(error.Value.Message);
-                return Task.CompletedTask;
-            }
-        );
+        await ReloadOrReportAsync(await storeService.EditShotAsync(shot));
     }
 
     public async Task ExecuteRefreshAsync()
@@ -177,6 +159,19 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
         {
             NotifySelectionChanged();
         }
+    }
+
+    private async Task ReloadOrReportAsync(Result<Unit, StoreSaveErrorModel> result)
+    {
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is not null)
+        {
+            ErrorOccurred?.Invoke(errorMessage);
+            return;
+        }
+
+        await LoadShotsAsync();
     }
 
     private void ShowShots(List<ShotModel> shots)
