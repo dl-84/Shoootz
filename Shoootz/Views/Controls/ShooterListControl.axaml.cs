@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
- using System.ComponentModel;
+using System.ComponentModel;
 using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
@@ -15,6 +15,8 @@ namespace Shoootz.Views.Controls;
 
 internal partial class ShooterListControl : UserControl
 {
+    public const string DefaultSortPath = nameof(ShooterRowViewModel.Shooter) + "." + nameof(ShooterModel.Lastname);
+
     internal static readonly StyledProperty<bool> IsAllSelectedProperty = AvaloniaProperty.Register<
         ShooterListControl,
         bool
@@ -83,7 +85,7 @@ internal partial class ShooterListControl : UserControl
         base.OnLoaded(e);
 
         ShooterDataGrid
-            .Columns.Single(column => column.SortMemberPath == "Shooter.Lastname")
+            .Columns.Single(column => column.SortMemberPath == DefaultSortPath)
             .Sort(ListSortDirection.Ascending);
     }
 

@@ -26,6 +26,8 @@ namespace Shoootz.Views.Data.Shots;
 /// <inheritdoc/>
 public partial class ShotsView : UserControl
 {
+    public const string DefaultSortPath = nameof(ShotRowViewModel.Shot) + "." + nameof(ShotModel.ShotDateTime);
+
     public ShotsView()
     {
         InitializeComponent();
@@ -38,7 +40,7 @@ public partial class ShotsView : UserControl
         base.OnLoaded(e);
 
         ShotsDataGrid
-            .Columns.Single(column => column.SortMemberPath == "Shot.ShotDateTime")
+            .Columns.Single(column => column.SortMemberPath == DefaultSortPath)
             .Sort(ListSortDirection.Descending);
     }
 

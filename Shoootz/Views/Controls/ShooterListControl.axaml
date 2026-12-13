@@ -40,7 +40,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn Header="{common:Localization Lastname}"
-                                        SortMemberPath="Shooter.Lastname"
+                                        SortMemberPath="{x:Static controls:ShooterListControl.DefaultSortPath}"
                                         Width="*">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">

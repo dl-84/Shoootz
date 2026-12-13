@@ -24,6 +24,8 @@ namespace Shoootz.Views.Data.Clubs;
 /// <inheritdoc/>
 public partial class ClubsView : UserControl
 {
+    public const string DefaultSortPath = nameof(ClubRowViewModel.Club) + "." + nameof(ClubModel.Name);
+
     public ClubsView()
     {
         InitializeComponent();
@@ -35,7 +37,9 @@ public partial class ClubsView : UserControl
     {
         base.OnLoaded(e);
 
-        ClubsDataGrid.Columns.Single(column => column.SortMemberPath == "Club.Name").Sort(ListSortDirection.Ascending);
+        ClubsDataGrid
+            .Columns.Single(column => column.SortMemberPath == DefaultSortPath)
+            .Sort(ListSortDirection.Ascending);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
