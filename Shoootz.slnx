@@ -15,7 +15,6 @@
   </Folder>
   <Folder Name="/Controls/">
     <Project Path="../Library/Avalonia/Controls/ContentDialog/ContentDialog.csproj" />
-    <Project Path="../Library/Avalonia/Controls/FormField/FormField.csproj" />
     <Project Path="../Library/Avalonia/Controls/IconButton/IconButton.csproj" />
     <Project Path="../Library/Avalonia/Controls/Icons/Icons.csproj" />
     <Project Path="../Library/Avalonia/Controls/InfoDialog/InfoDialog.csproj" />
