@@ -131,20 +131,14 @@ public partial class ShootersView : UserControl
             return;
         }
 
-        bool isSingle = shooters.Count == 1;
+        int count = shooters.Count;
+        bool isSingle = count == 1;
 
-        TextBlock confirmationText = isSingle
+        object confirmationContent = isSingle
             ? LocalizationService
                 .Instance[nameof(Messages.ConfirmDeleteShooterMessage)]
                 .Highlight($"{shooters[0].Firstname} {shooters[0].Lastname}".Trim())
-            : new TextBlock
-            {
-                Text = string.Format(
-                    LocalizationService.Instance[nameof(Messages.ConfirmDeleteShootersMessage)],
-                    shooters.Count
-                ),
-                TextWrapping = TextWrapping.Wrap,
-            };
+            : string.Format(LocalizationService.Instance[nameof(Messages.ConfirmDeleteShootersMessage)], count);
 
         ToggleSwitch deleteShotsToggle = new()
         {
@@ -190,7 +184,7 @@ public partial class ShootersView : UserControl
         bool confirmed = await DialogService.ShowDeleteConfirmDialogAsync(
             this,
             title,
-            confirmationText,
+            confirmationContent,
             deleteShotsRow
         );
 

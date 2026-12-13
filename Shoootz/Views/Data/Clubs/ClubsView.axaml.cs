@@ -27,7 +27,7 @@ public partial class ClubsView : UserControl
     {
         InitializeComponent();
         DataContextChanged += OnDataContextChanged;
-        ClubsListBox.AddHandler(InputElement.PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
+        ClubsListBox.AddHandler(PointerPressedEvent, OnRowPointerPressed, RoutingStrategies.Tunnel);
     }
 
     private void OnAddIconPressed(object? sender, EventArgs e)
@@ -148,14 +148,7 @@ public partial class ClubsView : UserControl
 
         object confirmationContent = isSingle
             ? LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubMessage)].Highlight(clubs[0].Name)
-            : new TextBlock
-            {
-                Text = string.Format(
-                    LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubsMessage)],
-                    clubs.Count
-                ),
-                TextWrapping = TextWrapping.Wrap,
-            };
+            : string.Format(LocalizationService.Instance[nameof(Messages.ConfirmDeleteClubsMessage)], clubs.Count);
 
         string title = LocalizationService.Instance[
             isSingle ? nameof(Messages.DeleteClubTitle) : nameof(Messages.DeleteClubsTitle)
