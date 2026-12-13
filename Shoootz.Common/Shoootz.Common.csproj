@@ -28,8 +28,8 @@
     <ProjectReference Include="..\..\Library\Avalonia\Controls\IconButton\IconButton.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\Icons\Icons.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\InfoDialog\InfoDialog.csproj" />
+    <ProjectReference Include="..\..\Library\Avalonia\Controls\JsonEditor\JsonEditor.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\LicenseView\LicenseView.csproj" />
-    <ProjectReference Include="..\..\Library\Avalonia\Controls\TextEditor\TextEditor.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\Viewer\Viewer.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\WaitingDialog\WaitingDialog.csproj" />
     <ProjectReference Include="..\..\Library\C#\Result\Result.csproj" />
