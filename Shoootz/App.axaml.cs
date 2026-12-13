@@ -89,14 +89,13 @@ public class App : AppBase
         services.AddSingleton<ILanguageService, LanguageService>();
         services.AddSingleton<ILicenseService>(serviceProvider => new LicenseService(typeof(App).Assembly, () =>
             [
-                new PackageModel(
-                    serviceProvider.GetRequiredService<ILocalizationService>()["Database"],
-                    serviceProvider.GetRequiredService<IStoreService>().DbVersion,
-                    LicenseService.LicenseType,
-                    null,
-                    null,
-                    LicenseService.Copyright
-                ),
+                new PackageModel
+                {
+                    Copyright = LicenseService.Copyright,
+                    LicenseType = LicenseService.LicenseType,
+                    Name = serviceProvider.GetRequiredService<ILocalizationService>()["Database"],
+                    Version = serviceProvider.GetRequiredService<IStoreService>().DbVersion,
+                },
             ]
         ));
         services.AddSingleton<ILocalizationService>(_ => new LocalizationService(

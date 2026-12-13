@@ -42,15 +42,15 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
     {
         List<PackageModel> packages =
         [
-            new(
-                assembly.GetName().Name!,
-                assembly.GetName().Version?.ToString(3) ?? "n/a",
-                LicenseType,
-                null,
-                _licenseContent.Value,
-                Copyright,
-                "https://github.com/dl-84/Shoootz"
-            ),
+            new()
+            {
+                Copyright = Copyright,
+                LicenseContent = _licenseContent.Value,
+                LicenseType = LicenseType,
+                Name = assembly.GetName().Name!,
+                PackageUrl = "https://github.com/dl-84/Shoootz",
+                Version = assembly.GetName().Version?.ToString(3) ?? "n/a",
+            },
         ];
 
         if (additionalAppPackages is not null)
@@ -71,15 +71,15 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
         // Lucide is no NuGet package, so the generated licenses.json does not contain it.
         List<PackageModel> packages =
         [
-            new(
-                "Lucide",
-                Icons.LucideVersion,
-                Icons.LicenseType,
-                null,
-                Icons.LicenseContent,
-                "Copyright (c) 2026 Lucide Icons and Contributors",
-                "https://lucide.dev"
-            ),
+            new()
+            {
+                Copyright = "Copyright (c) 2026 Lucide Icons and Contributors",
+                LicenseContent = Icons.LicenseContent,
+                LicenseType = Icons.LicenseType,
+                Name = "Lucide",
+                PackageUrl = "https://lucide.dev",
+                Version = Icons.LucideVersion,
+            },
         ];
 
         // The Inter license text is embedded in Shoootz only, so the Bridge must not list it.
@@ -90,15 +90,15 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
                 using (StreamReader reader = new StreamReader(stream))
                 {
                     packages.Add(
-                        new PackageModel(
-                            "Inter",
-                            "3.019",
-                            "SIL Open Font License 1.1",
-                            null,
-                            reader.ReadToEnd(),
-                            "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
-                            "https://rsms.me/inter"
-                        )
+                        new PackageModel
+                        {
+                            Copyright = "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)",
+                            LicenseContent = reader.ReadToEnd(),
+                            LicenseType = "SIL Open Font License 1.1",
+                            Name = "Inter",
+                            PackageUrl = "https://rsms.me/inter",
+                            Version = "3.019",
+                        }
                     );
                 }
             }
@@ -117,13 +117,14 @@ public class LicenseService(Assembly assembly, Func<IEnumerable<PackageModel>>? 
                     generatedPackages
                         ?.Where(package => !_excludedPackages.Contains(package.Name))
                         .Select(package =>
-                            _licenseTypeOverrides.TryGetValue(package.Name, out string? licenseType)
-                                ? package with
-                                {
-                                    LicenseType = licenseType,
-                                }
-                                : package
-                        )
+                        {
+                            if (_licenseTypeOverrides.TryGetValue(package.Name, out string? licenseType))
+                            {
+                                package.LicenseType = licenseType;
+                            }
+
+                            return package;
+                        })
                         ?? []
                 );
             }
