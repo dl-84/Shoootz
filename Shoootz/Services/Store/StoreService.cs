@@ -733,6 +733,11 @@ internal class StoreService(
             entity.Club = club;
         }
 
+        if (shooter.Gender is not null)
+        {
+            entity.Gender = MapToGenderStore(shooter.Gender);
+        }
+
         if (shooter.Startnumber > 0)
         {
             entity.Startnumber = shooter.Startnumber;

@@ -61,7 +61,7 @@ internal class ShotDataParser : IShotDataParser
             Birthyear = ShooterModel.IsValidBirthyear(disagShooter.Birthyear) ? disagShooter.Birthyear : 0,
             Club = disagShooter.Club?.Name,
             Firstname = disagShooter.Firstname,
-            Gender = GenderType.Male, // Hardcoded because the UDP data don't contain this data field.
+            Gender = Enum.TryParse(disagShooter.Gender, true, out GenderType gender) ? gender : null,
             Lastname = disagShooter.Lastname,
             Startnumber = disagShooter.Startnumber,
             Team = disagShooter.Team?.Name,

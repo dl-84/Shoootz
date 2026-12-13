@@ -94,6 +94,17 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization Competition}"
+                                            SortMemberPath="CompetitionName"
+                                            Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ShotRowViewModel">
+                                <TextBlock Text="{Binding CompetitionName}"
+                                           TextTrimming="CharacterEllipsis"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="{common:Localization Shooter}"
                                             SortMemberPath="ShooterName"
                                             Width="*">

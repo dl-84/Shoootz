@@ -5,6 +5,8 @@ namespace Shoootz.ViewModels.Data.Shots;
 
 internal partial class ShotRowViewModel(ShotModel shot) : ObservableObject
 {
+    public string? CompetitionName => Shot.Competition?.DisplayName;
+
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
 
