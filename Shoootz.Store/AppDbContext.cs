@@ -8,13 +8,13 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
 {
     public DbSet<ClubEntity> Clubs { get; set; }
 
+    public DbSet<CompetitionEntity> Competitions { get; set; }
+
     public DbSet<ShooterEntity> Shooters { get; set; }
 
     public DbSet<ShotChecksumEntity> ShotChecksums { get; set; }
 
     public DbSet<ShotEntity> Shots { get; set; }
-
-    public DbSet<ShotInfoEntity> ShotInfos { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -45,13 +45,14 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(shot => shot.ShooterId);
         });
 
-        modelBuilder.Entity<ShotInfoEntity>(entity =>
+        modelBuilder.Entity<CompetitionEntity>(entity =>
         {
-            entity.HasKey(shotInfo => shotInfo.MenuId);
+            entity.HasKey(competition => competition.Id);
+            entity.HasIndex(competition => new { competition.Competition, competition.Discipline }).IsUnique();
             entity
-                .HasMany(shotInfo => shotInfo.Shots)
-                .WithOne(shot => shot.ShotInfo)
-                .HasForeignKey(shot => shot.ShotInfoMenuId);
+                .HasMany(competition => competition.Shots)
+                .WithOne(shot => shot.Competition)
+                .HasForeignKey(shot => shot.CompetitionId);
         });
 
         modelBuilder.Entity<ShotEntity>(entity =>

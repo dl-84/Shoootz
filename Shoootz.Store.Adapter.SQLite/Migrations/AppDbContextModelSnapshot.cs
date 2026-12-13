@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261210152159_AddShooterUniqueName";
+    public override string LastMigrationId => "20261213105940_AddCompetitions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -43,6 +43,29 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("Clubs");
+            });
+
+        modelBuilder.Entity("Shoootz.Store.Entities.CompetitionEntity", b =>
+            {
+                b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER");
+
+                b.Property<string>("Competition")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
+
+                b.Property<string>("Discipline")
+                    .HasMaxLength(100)
+                    .HasColumnType("TEXT");
+
+                b.HasKey("Id");
+
+                b.HasIndex("Competition", "Discipline")
+                    .IsUnique();
+
+                b.ToTable("Competitions");
             });
 
         modelBuilder.Entity("Shoootz.Store.Entities.ShooterEntity", b =>
@@ -106,6 +129,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("INTEGER");
 
+                b.Property<int?>("CompetitionId")
+                    .HasColumnType("INTEGER");
+
                 b.Property<int>("Count")
                     .HasColumnType("INTEGER");
 
@@ -135,10 +161,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("ShotDateTime")
                     .HasColumnType("TEXT");
 
-                b.Property<string>("ShotInfoMenuId")
-                    .HasMaxLength(50)
-                    .HasColumnType("TEXT");
-
                 b.Property<int>("Source")
                     .HasColumnType("INTEGER")
                     .HasDefaultValue(1);
@@ -151,30 +173,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("CompetitionId");
+
                 b.HasIndex("ShooterId");
 
-                b.HasIndex("ShotInfoMenuId");
-
                 b.ToTable("Shots");
-            });
-
-        modelBuilder.Entity("Shoootz.Store.Entities.ShotInfoEntity", b =>
-            {
-                b.Property<string>("MenuId")
-                    .HasMaxLength(50)
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("MenuItemName")
-                    .HasMaxLength(100)
-                    .HasColumnType("TEXT");
-
-                b.Property<string>("MenuPointName")
-                    .HasMaxLength(100)
-                    .HasColumnType("TEXT");
-
-                b.HasKey("MenuId");
-
-                b.ToTable("ShotInfos");
             });
 
         modelBuilder.Entity("Shoootz.Store.Entities.ShooterEntity", b =>
@@ -188,17 +191,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Shoootz.Store.Entities.ShotEntity", b =>
             {
+                b.HasOne("Shoootz.Store.Entities.CompetitionEntity", "Competition")
+                    .WithMany("Shots")
+                    .HasForeignKey("CompetitionId");
+
                 b.HasOne("Shoootz.Store.Entities.ShooterEntity", "Shooter")
                     .WithMany("Shots")
                     .HasForeignKey("ShooterId");
 
-                b.HasOne("Shoootz.Store.Entities.ShotInfoEntity", "ShotInfo")
-                    .WithMany("Shots")
-                    .HasForeignKey("ShotInfoMenuId");
+                b.Navigation("Competition");
 
                 b.Navigation("Shooter");
-
-                b.Navigation("ShotInfo");
             });
 
         modelBuilder.Entity("Shoootz.Store.Entities.ClubEntity", b =>
@@ -206,12 +209,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Shooters");
             });
 
-        modelBuilder.Entity("Shoootz.Store.Entities.ShooterEntity", b =>
+        modelBuilder.Entity("Shoootz.Store.Entities.CompetitionEntity", b =>
             {
                 b.Navigation("Shots");
             });
 
-        modelBuilder.Entity("Shoootz.Store.Entities.ShotInfoEntity", b =>
+        modelBuilder.Entity("Shoootz.Store.Entities.ShooterEntity", b =>
             {
                 b.Navigation("Shots");
             });

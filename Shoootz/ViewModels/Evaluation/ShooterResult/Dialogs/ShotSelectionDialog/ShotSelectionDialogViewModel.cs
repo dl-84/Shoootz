@@ -42,7 +42,7 @@ internal class ShotSelectionDialogViewModel : ObservableObject
     private static List<ShotDisciplineRowViewModel> BuildDisciplines(DateTime date, IEnumerable<ShotModel> dayShots)
     {
         return dayShots
-            .GroupBy(shot => (shot.DiscType, DisciplineName: shot.ShotInfo?.MenuPointName))
+            .GroupBy(shot => (shot.DiscType, DisciplineName: shot.Competition?.Competition))
             .OrderBy(group => group.Key.DiscType, StringComparer.Ordinal)
             .ThenBy(group => group.Key.DisciplineName, StringComparer.Ordinal)
             .Select(

@@ -664,8 +664,8 @@
   <data name="AssignClubSelectedShooters" xml:space="preserve">
     <value>{0} shooters selected</value>
   </data>
-  <data name="Discipline" xml:space="preserve">
-    <value>Discipline</value>
+  <data name="Competition" xml:space="preserve">
+    <value>Competition</value>
   </data>
   <data name="NoDiscipline" xml:space="preserve">
     <value>No discipline</value>

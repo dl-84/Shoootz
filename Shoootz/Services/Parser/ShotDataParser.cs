@@ -73,16 +73,16 @@ internal class ShotDataParser : IShotDataParser
         };
     }
 
-    private static ShotInfoModel? MapToShotInfo(DisagMenuItemDto? disagMenuItem, string discType)
+    private static CompetitionModel? MapToCompetition(DisagShotDto disagShot)
     {
-        return disagMenuItem is null
-            ? null
-            : new ShotInfoModel
-            {
-                MenuId = disagMenuItem.MenuID,
-                MenuItemName = disagMenuItem.MenuItemName,
-                MenuPointName = RemoveDiscType(disagMenuItem.MenuPointName, discType),
-            };
+        string? menuPointName = RemoveDiscType(disagShot.MenuItem?.MenuPointName, disagShot.DiscType.ToString());
+
+        if (!string.IsNullOrWhiteSpace(disagShot.Competition?.Name))
+        {
+            return new CompetitionModel { Competition = disagShot.Competition.Name, Discipline = menuPointName };
+        }
+
+        return string.IsNullOrWhiteSpace(menuPointName) ? null : new CompetitionModel { Competition = menuPointName };
     }
 
     private static string? RemoveDiscType(string? menuPointName, string discType)
@@ -111,6 +111,7 @@ internal class ShotDataParser : IShotDataParser
     {
         return new ShotModel
         {
+            Competition = MapToCompetition(disagShot),
             Count = disagShot.Count,
             DecValue = (double)disagShot.DecValue,
             DiscType = disagShot.DiscType.ToString(),
@@ -118,7 +119,6 @@ internal class ShotDataParser : IShotDataParser
             IsHot = disagShot.IsHot,
             IsValid = disagShot.IsValid,
             ShotDateTime = DateTime.Now,
-            ShotInfo = MapToShotInfo(disagShot.MenuItem, disagShot.DiscType.ToString()),
             Shooter = MapToShooter(disagShot.Shooter),
             X = disagShot.X,
             Y = disagShot.Y,

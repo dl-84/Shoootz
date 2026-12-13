@@ -287,7 +287,7 @@ internal class StoreService(
             List<ShotEntity> entities = await context
                 .Shots.AsNoTracking()
                 .Include(shot => shot.Shooter)
-                .Include(shot => shot.ShotInfo)
+                .Include(shot => shot.Competition)
                 .ToListAsync()
                 .ConfigureAwait(false);
 
@@ -300,7 +300,7 @@ internal class StoreService(
             List<ShotEntity> entities = await context
                 .Shots.AsNoTracking()
                 .Include(shot => shot.Shooter)
-                .Include(shot => shot.ShotInfo)
+                .Include(shot => shot.Competition)
                 .Where(shot => shot.ShooterId == shooterId)
                 .OrderBy(shot => shot.ShotDateTime)
                 .ToListAsync()
@@ -372,7 +372,7 @@ internal class StoreService(
                     ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
                         .ConfigureAwait(false);
 
-                    ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfo: null);
+                    ShotEntity entity = MapToShotEntity(shot, shooterEntity, competition: null);
                     entity.Source = Shoootz.Store.Types.ShotSourceType.Manual;
 
                     context.Shots.Add(entity);
@@ -452,10 +452,10 @@ internal class StoreService(
                 ShooterEntity? shooterEntity = await FindOrCreateShooterAsync(context, shot.Shooter)
                     .ConfigureAwait(false);
 
-                ShotInfoEntity? shotInfoEntity = await FindOrCreateShotInfoAsync(context, shot.ShotInfo)
+                CompetitionEntity? competitionEntity = await FindOrCreateCompetitionAsync(context, shot.Competition)
                     .ConfigureAwait(false);
 
-                ShotEntity entity = MapToShotEntity(shot, shooterEntity, shotInfoEntity);
+                ShotEntity entity = MapToShotEntity(shot, shooterEntity, competitionEntity);
                 context.Shots.Add(entity);
                 await context.SaveChangesAsync().ConfigureAwait(false);
 
@@ -493,30 +493,31 @@ internal class StoreService(
         return entity;
     }
 
-    private static async Task<ShotInfoEntity?> FindOrCreateShotInfoAsync(AppDbContext context, ShotInfoModel? shotInfo)
+    private static async Task<CompetitionEntity?> FindOrCreateCompetitionAsync(
+        AppDbContext context,
+        CompetitionModel? competition
+    )
     {
-        if (shotInfo?.MenuId is null)
+        if (competition is null)
         {
             return null;
         }
 
-        ShotInfoEntity? entity = await context.ShotInfos.FindAsync(shotInfo.MenuId).ConfigureAwait(false);
+        CompetitionEntity? entity = await context
+            .Competitions.FirstOrDefaultAsync(other =>
+                other.Competition == competition.Competition && other.Discipline == competition.Discipline
+            )
+            .ConfigureAwait(false);
 
         if (entity is null)
         {
-            entity = new ShotInfoEntity
+            entity = new CompetitionEntity
             {
-                MenuId = shotInfo.MenuId,
-                MenuItemName = shotInfo.MenuItemName,
-                MenuPointName = shotInfo.MenuPointName,
+                Competition = competition.Competition,
+                Discipline = competition.Discipline,
             };
 
-            context.ShotInfos.Add(entity);
-        }
-        else
-        {
-            entity.MenuItemName = shotInfo.MenuItemName;
-            entity.MenuPointName = shotInfo.MenuPointName;
+            context.Competitions.Add(entity);
         }
 
         return entity;
@@ -587,10 +588,11 @@ internal class StoreService(
         };
     }
 
-    private static ShotEntity MapToShotEntity(ShotModel shot, ShooterEntity? shooter, ShotInfoEntity? shotInfo)
+    private static ShotEntity MapToShotEntity(ShotModel shot, ShooterEntity? shooter, CompetitionEntity? competition)
     {
         return new ShotEntity
         {
+            Competition = competition,
             Count = shot.Count,
             DecValue = shot.DecValue,
             DiscType = shot.DiscType,
@@ -600,7 +602,6 @@ internal class StoreService(
             ShotDateTime = shot.ShotDateTime,
             Shooter = shooter,
             ShooterId = shooter?.Id,
-            ShotInfoMenuId = shotInfo?.MenuId,
             Source = Shoootz.Store.Types.ShotSourceType.Receiver,
             X = shot.X,
             Y = shot.Y,
@@ -611,6 +612,13 @@ internal class StoreService(
     {
         return new ShotModel
         {
+            Competition = entity.Competition is null
+                ? null
+                : new CompetitionModel
+                {
+                    Competition = entity.Competition.Competition,
+                    Discipline = entity.Competition.Discipline,
+                },
             Count = entity.Count,
             DecValue = entity.DecValue,
             DiscType = entity.DiscType,
@@ -631,14 +639,6 @@ internal class StoreService(
                     Lastname = entity.Shooter.Lastname,
                     Startnumber = entity.Shooter.Startnumber,
                     Team = entity.Shooter.Team,
-                },
-            ShotInfo = entity.ShotInfo is null
-                ? null
-                : new ShotInfoModel
-                {
-                    MenuId = entity.ShotInfo.MenuId,
-                    MenuItemName = entity.ShotInfo.MenuItemName,
-                    MenuPointName = entity.ShotInfo.MenuPointName,
                 },
             Source = MapToShotSourceModel(entity.Source),
             X = entity.X,

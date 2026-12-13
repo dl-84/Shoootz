@@ -9,6 +9,8 @@ internal class ShotModel
 
     public const double MaxDistance = 9999.9;
 
+    public CompetitionModel? Competition { get; set; }
+
     public int Count { get; set; }
 
     public double DecValue { get; set; }
@@ -26,8 +28,6 @@ internal class ShotModel
     public bool IsHot { get; set; }
 
     public bool IsValid { get; set; }
-
-    public ShotInfoModel? ShotInfo { get; set; }
 
     public DateTime ShotDateTime { get; set; }
 
