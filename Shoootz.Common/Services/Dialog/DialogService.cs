@@ -15,6 +15,8 @@ namespace Shoootz.Common.Services.Dialog;
 
 public static class DialogService
 {
+    private const int WaitingDialogMinimumDurationMilliseconds = 1000;
+
     public static async Task<string?> RunWithWaitingDialogAsync(
         Visual visual,
         string waitingTitle,
@@ -36,7 +38,9 @@ public static class DialogService
             dialogHost?.IsDialogOpen = true;
             _ = waitingDialog.ShowDialog(window);
 
-            errorMessage = await operation();
+            Task<string?> operationTask = operation();
+            await Task.Delay(WaitingDialogMinimumDurationMilliseconds);
+            errorMessage = await operationTask;
         }
         finally
         {

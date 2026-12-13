@@ -118,7 +118,7 @@ public class App : AppBase
         services.AddTransient<ClubsViewModel>();
         services.AddTransient<ShooterResultViewModel>();
         services.AddTransient<GroupsViewModel>();
-        services.AddTransient<LoggingViewModel>();
+        services.AddTransient<MonitoringViewModel>();
         services.AddTransient<ShootersViewModel>();
         services.AddTransient<ShotsViewModel>();
     }

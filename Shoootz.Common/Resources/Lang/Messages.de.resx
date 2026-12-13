@@ -324,64 +324,64 @@
   <data name="Tcp" xml:space="preserve">
     <value>TCP</value>
   </data>
-  <data name="Logging" xml:space="preserve">
+  <data name="Monitoring" xml:space="preserve">
     <value>Monitoring</value>
   </data>
   <data name="ShotCounterParsed" xml:space="preserve">
-    <value>Analysierte Schüsse</value>
+    <value>Analysiert</value>
   </data>
   <data name="ShotCounterParsedTooltip" xml:space="preserve">
-    <value>Anzahl der Datensätze, die erfolgreich als Schuss erkannt und verarbeitet wurden.</value>
+    <value>Anzahl der Schussdaten, die erfolgreich erkannt und verarbeitet wurden.</value>
   </data>
   <data name="ShotCounterReceived" xml:space="preserve">
-    <value>Empfangene Schüsse</value>
+    <value>Empfangen</value>
   </data>
   <data name="ShotCounterReceivedTooltip" xml:space="preserve">
-    <value>Anzahl der empfangenen Datenpakete.</value>
+    <value>Anzahl der empfangenen Schussdaten.</value>
   </data>
   <data name="ShotCounterParsedError" xml:space="preserve">
     <value>Analysefehler</value>
   </data>
   <data name="ShotCounterParsedErrorTooltip" xml:space="preserve">
-    <value>Datensätze, die wegen eines Fehlers nicht verarbeitet werden konnten.</value>
+    <value>Schussdaten, die wegen eines Fehlers nicht verarbeitet werden konnten.</value>
   </data>
   <data name="ShotCounterSaved" xml:space="preserve">
-    <value>Gespeicherte Schüsse</value>
+    <value>Gespeichert</value>
   </data>
   <data name="ShotCounterSavedTooltip" xml:space="preserve">
-    <value>Anzahl der erfolgreich in der Datenbank gespeicherten Schüsse.</value>
+    <value>Anzahl der Schussdaten, die in der Datenbank gespeichert wurden.</value>
   </data>
   <data name="ShotCounterSavedError" xml:space="preserve">
     <value>Fehler beim Speichern</value>
   </data>
   <data name="ShotCounterSavedErrorTooltip" xml:space="preserve">
-    <value>Schüsse, die nicht in der Datenbank gespeichert werden konnten.</value>
+    <value>Schussdaten, die nicht in der Datenbank gespeichert werden konnten.</value>
   </data>
   <data name="ShotCounterIncorrectNumberOfObjects" xml:space="preserve">
     <value>Anzahl Datensatz falsch</value>
   </data>
   <data name="ShotCounterIncorrectNumberOfObjectsTooltip" xml:space="preserve">
-    <value>Datensätze, die nicht genau ein Objekt enthielten und daher verworfen wurden.</value>
+    <value>Schussdaten, die nicht genau ein Objekt enthielten und daher verworfen wurden.</value>
   </data>
   <data name="ShotCounterMissingShooterData" xml:space="preserve">
     <value>Fehlende Schützendaten</value>
   </data>
   <data name="ShotCounterMissingShooterDataTooltip" xml:space="preserve">
-    <value>Schüsse ohne vollständige Schützendaten (Vor-/Nachname).</value>
+    <value>Schussdaten ohne vollständige Schützendaten (Vor-/Nachname).</value>
   </data>
   <data name="ShotCounterNotTypeOfShot" xml:space="preserve">
     <value>Datensatztyp falsch</value>
   </data>
   <data name="ShotCounterNotTypeOfShotTooltip" xml:space="preserve">
-    <value>Datensätze, deren Objekt kein Schuss war, und daher verworfen wurden.</value>
+    <value>Schussdaten, deren Objekt kein Schuss war und daher verworfen wurden.</value>
   </data>
   <data name="ShotCounterWarmup" xml:space="preserve">
-    <value>Probeschüsse</value>
+    <value>Probe</value>
   </data>
   <data name="ShotCounterWarmupTooltip" xml:space="preserve">
-    <value>Schüsse, die als Probeschuss markiert und daher nicht gespeichert wurden.</value>
+    <value>Anzahl der Schussdaten, die als Probeschuss erkannt und verworfen wurden.</value>
   </data>
-  <data name="LoggingRawTitle" xml:space="preserve">
+  <data name="MonitoringRawTitle" xml:space="preserve">
     <value>Rohdaten</value>
   </data>
   <data name="DiscType" xml:space="preserve">

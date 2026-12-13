@@ -47,7 +47,6 @@
     <ProjectReference Include="..\..\Library\Avalonia\Controls\InfoDialog\InfoDialog.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\WaitingDialog\WaitingDialog.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\LicenseView\LicenseView.csproj" />
-    <ProjectReference Include="..\..\Library\Avalonia\Controls\CounterCard\CounterCard.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\IconButton\IconButton.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\SearchableComboBox\SearchableComboBox.csproj" />
     <ProjectReference Include="..\..\Library\Avalonia\Controls\SiteActionBar\SiteActionBar.csproj" />

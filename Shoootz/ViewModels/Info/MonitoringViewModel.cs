@@ -9,7 +9,7 @@ using Shoootz.Services.Data;
 
 namespace Shoootz.ViewModels.Info;
 
-internal partial class LoggingViewModel : ViewModelBase, IDisposable
+internal partial class MonitoringViewModel : ViewModelBase, IDisposable
 {
     private readonly IDataProcessor _dataProcessor;
 
@@ -42,7 +42,7 @@ internal partial class LoggingViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private int _warmupShots;
 
-    public LoggingViewModel(IDataProcessor dataProcessor)
+    public MonitoringViewModel(IDataProcessor dataProcessor)
     {
         _dataProcessor = dataProcessor;
 

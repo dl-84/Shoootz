@@ -6,7 +6,7 @@ internal enum NavigationPageType
     App,
     Clubs,
     Groups,
-    Logging,
+    Monitoring,
     ShooterResult,
     Shooters,
     Shots,

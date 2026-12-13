@@ -184,7 +184,7 @@
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </ListBoxItem>
-                        <ListBoxItem Tag="{x:Static types:NavigationPageType.Logging}">
+                        <ListBoxItem Tag="{x:Static types:NavigationPageType.Monitoring}">
                             <StackPanel Orientation="Horizontal"
                                         Spacing="12">
                                 <Viewbox Height="18"
@@ -192,7 +192,7 @@
                                          Width="18">
                                     <Path Data="{DynamicResource MonitorActivityOutlineIcon}" />
                                 </Viewbox>
-                                <TextBlock Text="{common:Localization Logging}"
+                                <TextBlock Text="{common:Localization Monitoring}"
                                            VerticalAlignment="Center" />
                             </StackPanel>
                         </ListBoxItem>

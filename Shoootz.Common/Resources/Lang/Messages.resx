@@ -325,63 +325,63 @@
     <value>TCP</value>
   </data>
   <data name="ShotCounterParsed" xml:space="preserve">
-    <value>Parsed Shots</value>
+    <value>Parsed</value>
   </data>
   <data name="ShotCounterParsedTooltip" xml:space="preserve">
-    <value>Number of records successfully recognized and processed as a shot.</value>
+    <value>Number of shot data successfully recognized and processed.</value>
   </data>
   <data name="ShotCounterReceived" xml:space="preserve">
-    <value>Received Shots</value>
+    <value>Received</value>
   </data>
   <data name="ShotCounterReceivedTooltip" xml:space="preserve">
-    <value>Number of packets received.</value>
+    <value>Number of shot data received.</value>
   </data>
   <data name="ShotCounterParsedError" xml:space="preserve">
     <value>Parse Errors</value>
   </data>
   <data name="ShotCounterParsedErrorTooltip" xml:space="preserve">
-    <value>Records that could not be processed due to an error.</value>
+    <value>Shot data that could not be processed due to an error.</value>
   </data>
   <data name="ShotCounterSaved" xml:space="preserve">
-    <value>Saved Shots</value>
+    <value>Saved</value>
   </data>
   <data name="ShotCounterSavedTooltip" xml:space="preserve">
-    <value>Number of shots successfully saved to the database.</value>
+    <value>Number of shot data saved to the database.</value>
   </data>
   <data name="ShotCounterSavedError" xml:space="preserve">
     <value>Save Errors</value>
   </data>
   <data name="ShotCounterSavedErrorTooltip" xml:space="preserve">
-    <value>Shots that could not be saved to the database.</value>
+    <value>Shot data that could not be saved to the database.</value>
   </data>
   <data name="ShotCounterIncorrectNumberOfObjects" xml:space="preserve">
     <value>Wrong Object Count</value>
   </data>
   <data name="ShotCounterIncorrectNumberOfObjectsTooltip" xml:space="preserve">
-    <value>Records discarded because they didn't contain exactly one object.</value>
+    <value>Shot data discarded because it didn't contain exactly one object.</value>
   </data>
   <data name="ShotCounterMissingShooterData" xml:space="preserve">
     <value>Missing Shooter Data</value>
   </data>
   <data name="ShotCounterMissingShooterDataTooltip" xml:space="preserve">
-    <value>Shots with incomplete shooter data (first/last name).</value>
+    <value>Shot data with incomplete shooter data (first/last name).</value>
   </data>
   <data name="ShotCounterNotTypeOfShot" xml:space="preserve">
     <value>Not A Shot</value>
   </data>
   <data name="ShotCounterNotTypeOfShotTooltip" xml:space="preserve">
-    <value>Records discarded because their object wasn't a shot.</value>
+    <value>Shot data discarded because its object wasn't a shot.</value>
   </data>
   <data name="ShotCounterWarmup" xml:space="preserve">
-    <value>Warmup Shots</value>
+    <value>Warmup</value>
   </data>
   <data name="ShotCounterWarmupTooltip" xml:space="preserve">
-    <value>Shots flagged as warmup and therefore not saved.</value>
+    <value>Number of shot data recognized as warmup shots and discarded.</value>
   </data>
-  <data name="Logging" xml:space="preserve">
+  <data name="Monitoring" xml:space="preserve">
     <value>Monitoring</value>
   </data>
-  <data name="LoggingRawTitle" xml:space="preserve">
+  <data name="MonitoringRawTitle" xml:space="preserve">
     <value>Raw data</value>
   </data>
   <data name="DiscType" xml:space="preserve">

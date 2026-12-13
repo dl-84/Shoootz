@@ -11,9 +11,9 @@ using Shoootz.Models.Udp;
 namespace Shoootz.Views.Info;
 
 /// <inheritdoc/>
-public partial class LoggingView : UserControl
+public partial class MonitoringView : UserControl
 {
-    public LoggingView()
+    public MonitoringView()
     {
         InitializeComponent();
     }
@@ -59,7 +59,7 @@ public partial class LoggingView : UserControl
                 CopyToolTip = LocalizationService.Instance[nameof(Messages.CopyToClipboard)],
                 DialogContent = BuildTextEditor(prettyJson),
                 DialogTitle =
-                    $"{LocalizationService.Instance[nameof(Messages.LoggingRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
+                    $"{LocalizationService.Instance[nameof(Messages.MonitoringRawTitle)]} – {entry.Timestamp:HH:mm:ss.fff}",
                 Height = 650,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Close)],
                 Width = 752,

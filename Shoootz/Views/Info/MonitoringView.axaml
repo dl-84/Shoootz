@@ -1,0 +1,235 @@
+﻿<UserControl x:Class="Shoootz.Views.Info.MonitoringView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:loc="using:Shoootz.Extensions"
+             xmlns:vm="using:Shoootz.ViewModels.Info"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vm:MonitoringViewModel">
+
+    <UserControl.Resources>
+        <loc:PositiveNumberConverter x:Key="PositiveNumberConverter" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="TextBlock.alert-value">
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+        </Style>
+        <Style Selector="TextBlock.alert-value.alert">
+            <Setter Property="Foreground" Value="{DynamicResource ErrorBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Classes="page-content"
+          RowDefinitions="Auto,*">
+
+        <TextBlock Grid.Row="0"
+                   Classes="h3"
+                   Margin="0,0,0,16"
+                   Text="{common:Localization Monitoring}" />
+
+        <TabControl Grid.Row="1">
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Classes="tab-header">
+                        <Viewbox>
+                            <Path Data="{DynamicResource InfoOutlineIcon}" />
+                        </Viewbox>
+                        <TextBlock Text="{common:Localization Shots}" />
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <StackPanel>
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterReceived}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterReceivedTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding ReceivedShots}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterParsed}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterParsedTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding ParsedShots}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterSaved}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterSavedTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding SavedShots}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterWarmup}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterWarmupTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding WarmupShots}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Classes="tab-header">
+                        <Viewbox>
+                            <Path Data="{DynamicResource TriangleAlertOutlineIcon}" />
+                        </Viewbox>
+                        <TextBlock Text="{common:Localization Error}" />
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer>
+                    <StackPanel>
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterIncorrectNumberOfObjects}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterIncorrectNumberOfObjectsTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Classes="alert-value"
+                                       Classes.alert="{Binding IncorrectNumberOfObjects, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding IncorrectNumberOfObjects}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterNotTypeOfShot}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterNotTypeOfShotTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Classes="alert-value"
+                                       Classes.alert="{Binding NotTypeOfShot, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding NotTypeOfShot}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterMissingShooterData}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterMissingShooterDataTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Classes="alert-value"
+                                       Classes.alert="{Binding MissingShooterData, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding MissingShooterData}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterParsedError}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterParsedErrorTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Classes="alert-value"
+                                       Classes.alert="{Binding ParsedShotErrors, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding ParsedShotErrors}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                        <Border Classes="settings-row-divider" />
+                        <Grid Classes="settings-row"
+                              ColumnDefinitions="*,Auto">
+                            <StackPanel Grid.Column="0"
+                                        Spacing="{DynamicResource SpacingXSmall}"
+                                        VerticalAlignment="Center">
+                                <TextBlock Classes="settings-row-label"
+                                           Text="{common:Localization ShotCounterSavedError}" />
+                                <TextBlock Classes="settings-row-description"
+                                           Text="{common:Localization ShotCounterSavedErrorTooltip}" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1"
+                                       Classes="alert-value"
+                                       Classes.alert="{Binding SavedShotErrors, Converter={StaticResource PositiveNumberConverter}}"
+                                       Text="{Binding SavedShotErrors}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem>
+                <TabItem.Header>
+                    <StackPanel Classes="tab-header">
+                        <Viewbox>
+                            <Path Data="{DynamicResource FileTextOutlineIcon}" />
+                        </Viewbox>
+                        <TextBlock Text="{common:Localization MonitoringRawTitle}" />
+                    </StackPanel>
+                </TabItem.Header>
+                <ListBox Background="Transparent"
+                         BorderThickness="0"
+                         CornerRadius="{DynamicResource CornerRadiusZero}"
+                         ItemsSource="{Binding Logs}"
+                         Padding="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                         SelectionChanged="OnLogEntrySelected">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal"
+                                        Spacing="{DynamicResource SpacingSmall}">
+                                <TextBlock FontFamily="{DynamicResource FontMono}"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Text="{Binding Timestamp, StringFormat='HH:mm:ss.fff'}" />
+                                <TextBlock FontFamily="{DynamicResource FontMono}"
+                                           Text="{Binding RawData}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+        </TabControl>
+
+    </Grid>
+</UserControl>

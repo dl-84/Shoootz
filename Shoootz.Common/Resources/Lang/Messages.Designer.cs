@@ -1156,29 +1156,29 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to MIT License.
+        /// </summary>
+        internal static string MitLicense {
+            get {
+                return ResourceManager.GetString("MitLicense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Monitoring.
         /// </summary>
-        internal static string Logging {
+        internal static string Monitoring {
             get {
-                return ResourceManager.GetString("Logging", resourceCulture);
+                return ResourceManager.GetString("Monitoring", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Raw data.
         /// </summary>
-        internal static string LoggingRawTitle {
+        internal static string MonitoringRawTitle {
             get {
-                return ResourceManager.GetString("LoggingRawTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to MIT License.
-        /// </summary>
-        internal static string MitLicense {
-            get {
-                return ResourceManager.GetString("MitLicense", resourceCulture);
+                return ResourceManager.GetString("MonitoringRawTitle", resourceCulture);
             }
         }
         
@@ -1858,7 +1858,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Records discarded because they didn&apos;t contain exactly one object..
+        ///   Looks up a localized string similar to Shot data discarded because it didn&apos;t contain exactly one object..
         /// </summary>
         internal static string ShotCounterIncorrectNumberOfObjectsTooltip {
             get {
@@ -1876,7 +1876,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shots with incomplete shooter data (first/last name)..
+        ///   Looks up a localized string similar to Shot data with incomplete shooter data (first/last name)..
         /// </summary>
         internal static string ShotCounterMissingShooterDataTooltip {
             get {
@@ -1894,7 +1894,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Records discarded because their object wasn&apos;t a shot..
+        ///   Looks up a localized string similar to Shot data discarded because its object wasn&apos;t a shot..
         /// </summary>
         internal static string ShotCounterNotTypeOfShotTooltip {
             get {
@@ -1903,7 +1903,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Parsed Shots.
+        ///   Looks up a localized string similar to Parsed.
         /// </summary>
         internal static string ShotCounterParsed {
             get {
@@ -1921,7 +1921,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Records that could not be processed due to an error..
+        ///   Looks up a localized string similar to Shot data that could not be processed due to an error..
         /// </summary>
         internal static string ShotCounterParsedErrorTooltip {
             get {
@@ -1930,7 +1930,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of records successfully recognized and processed as a shot..
+        ///   Looks up a localized string similar to Number of shot data successfully recognized and processed..
         /// </summary>
         internal static string ShotCounterParsedTooltip {
             get {
@@ -1939,7 +1939,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Received Shots.
+        ///   Looks up a localized string similar to Received.
         /// </summary>
         internal static string ShotCounterReceived {
             get {
@@ -1948,7 +1948,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of packets received..
+        ///   Looks up a localized string similar to Number of shot data received..
         /// </summary>
         internal static string ShotCounterReceivedTooltip {
             get {
@@ -1957,7 +1957,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Saved Shots.
+        ///   Looks up a localized string similar to Saved.
         /// </summary>
         internal static string ShotCounterSaved {
             get {
@@ -1975,7 +1975,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shots that could not be saved to the database..
+        ///   Looks up a localized string similar to Shot data that could not be saved to the database..
         /// </summary>
         internal static string ShotCounterSavedErrorTooltip {
             get {
@@ -1984,7 +1984,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Number of shots successfully saved to the database..
+        ///   Looks up a localized string similar to Number of shot data saved to the database..
         /// </summary>
         internal static string ShotCounterSavedTooltip {
             get {
@@ -1993,7 +1993,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Warmup Shots.
+        ///   Looks up a localized string similar to Warmup.
         /// </summary>
         internal static string ShotCounterWarmup {
             get {
@@ -2002,7 +2002,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Shots flagged as warmup and therefore not saved..
+        ///   Looks up a localized string similar to Number of shot data recognized as warmup shots and discarded..
         /// </summary>
         internal static string ShotCounterWarmupTooltip {
             get {
