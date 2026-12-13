@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Collections;
@@ -8,7 +7,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Result;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Localization;
-using Shoootz.Extensions;
 using Shoootz.Models.Error;
 using Shoootz.Models.ResultSheets;
 using Shoootz.Models.Shooter;
@@ -80,16 +78,5 @@ internal partial class ShooterResultViewModel(IResultSheetService resultSheetSer
         );
     }
 
-    protected override bool Matches(ShooterRowViewModel item, string searchText)
-    {
-        ShooterModel shooter = item.Shooter;
-
-        return (shooter.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (shooter.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (shooter.Club?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || shooter
-                .Birthyear.ToString(CultureInfo.InvariantCulture)
-                .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || EnumConverter.ToDisplayText(shooter.Gender).Contains(searchText, StringComparison.OrdinalIgnoreCase);
-    }
+    protected override bool Matches(ShooterRowViewModel item, string searchText) => item.Matches(searchText);
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Collections;
@@ -131,20 +130,7 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
         );
     }
 
-    protected override bool Matches(ShooterRowViewModel item, string searchText)
-    {
-        ShooterModel shooter = item.Shooter;
-
-        return (shooter.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (shooter.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (shooter.Club?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || shooter
-                .Birthyear.ToString(CultureInfo.InvariantCulture)
-                .Contains(searchText, StringComparison.OrdinalIgnoreCase)
-            || Extensions
-                .EnumConverter.ToDisplayText(shooter.Gender)
-                .Contains(searchText, StringComparison.OrdinalIgnoreCase);
-    }
+    protected override bool Matches(ShooterRowViewModel item, string searchText) => item.Matches(searchText);
 
     protected override void OnSearchApplied() => ClearSelection();
 
