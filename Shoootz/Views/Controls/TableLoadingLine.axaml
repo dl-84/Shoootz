@@ -1,0 +1,34 @@
+<UserControl x:Class="Shoootz.Views.Controls.TableLoadingLine"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:controls="using:Shoootz.Views.Controls"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             IsHitTestVisible="False"
+             Margin="1,40,1,0"
+             VerticalAlignment="Top">
+
+    <UserControl.Styles>
+        <Style Selector="controls|TableLoadingLine ProgressBar">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="controls|TableLoadingLine[IsVisible=True] ProgressBar">
+            <Style.Animations>
+                <Animation Delay="0:0:0.1"
+                           Duration="0:0:0.001"
+                           FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </UserControl.Styles>
+
+    <ProgressBar CornerRadius="0"
+                 Height="2"
+                 IsIndeterminate="True"
+                 MinHeight="2"
+                 MinWidth="0" />
+</UserControl>
