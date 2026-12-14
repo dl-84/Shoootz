@@ -604,19 +604,13 @@
   <data name="ConfirmDeleteShootersMessage" xml:space="preserve">
     <value>Wollen Sie die {0} markierten Schützen wirklich löschen?</value>
   </data>
+  <data name="EditShootersTitle" xml:space="preserve">
+    <value>Schützen ändern</value>
+  </data>
   <data name="DeleteShootersTitle" xml:space="preserve">
     <value>Schützen löschen</value>
   </data>
-  <data name="AssignClubTitle" xml:space="preserve">
-    <value>Verein zuweisen</value>
-  </data>
-  <data name="Assign" xml:space="preserve">
-    <value>Zuordnen</value>
-  </data>
-  <data name="AssignClubSelectedShooter" xml:space="preserve">
-    <value>{0} Schütze ausgewählt</value>
-  </data>
-  <data name="AssignClubSelectedShooters" xml:space="preserve">
+  <data name="SelectedShootersCount" xml:space="preserve">
     <value>{0} Schützen ausgewählt</value>
   </data>
   <data name="ClubNotFound" xml:space="preserve">

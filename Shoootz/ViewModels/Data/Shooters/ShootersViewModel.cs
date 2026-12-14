@@ -25,8 +25,6 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
 
     public bool IsAnyShooterSelected => Shooters.Any(row => row.IsSelected);
 
-    public bool IsExactlyOneShooterSelected => Shooters.Count(row => row.IsSelected) == 1;
-
     public AvaloniaList<ShooterRowViewModel> Shooters => Items;
 
     public async Task ExecuteAssignClubAsync(string clubName)
@@ -88,7 +86,9 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
 
     public ShooterModel? GetSelectedShooter()
     {
-        return Shooters.SingleOrDefault(row => row.IsSelected)?.Shooter;
+        List<ShooterRowViewModel> selected = Shooters.Where(row => row.IsSelected).ToList();
+
+        return selected.Count == 1 ? selected[0].Shooter : null;
     }
 
     public async Task LoadShootersAsync()
@@ -134,7 +134,6 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
     private void NotifySelectionChanged()
     {
         OnPropertyChanged(nameof(IsAnyShooterSelected));
-        OnPropertyChanged(nameof(IsExactlyOneShooterSelected));
     }
 
     partial void OnIsAllSelectedChanged(bool value)

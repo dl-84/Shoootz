@@ -14,7 +14,6 @@ using Shoootz.Common.Services.Dialog;
 using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Shooter;
 using Shoootz.ViewModels.Data.Shooters;
-using Shoootz.Views.Data.Shooters.Dialogs.ClubAssignDialog;
 using Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
 using Shoootz.Views.Extensions;
 
@@ -37,14 +36,6 @@ public partial class ShootersView : UserControl
         }
     }
 
-    private void OnAssignClubIconPressed(object? sender, EventArgs e)
-    {
-        if (DataContext is ShootersViewModel viewModel)
-        {
-            _ = OpenAssignClubDialogAsync(viewModel);
-        }
-    }
-
     private void OnDataContextChanged(object? sender, EventArgs e)
     {
         if (DataContext is ShootersViewModel viewModel)
@@ -64,9 +55,16 @@ public partial class ShootersView : UserControl
 
     private void OnEditIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ShootersViewModel viewModel && viewModel.GetSelectedShooter() is { } shooter)
+        if (DataContext is ShootersViewModel viewModel)
         {
-            _ = OpenShooterDialogAsync(shooter, viewModel);
+            if (viewModel.GetSelectedShooter() is { } shooter)
+            {
+                _ = OpenShooterDialogAsync(shooter, viewModel);
+            }
+            else
+            {
+                _ = OpenClubOnlyDialogAsync(viewModel);
+            }
         }
     }
 
@@ -91,7 +89,7 @@ public partial class ShootersView : UserControl
         }
     }
 
-    private async Task OpenAssignClubDialogAsync(ShootersViewModel viewModel)
+    private async Task OpenClubOnlyDialogAsync(ShootersViewModel viewModel)
     {
         int selectedCount = viewModel.Shooters.Count(row => row.IsSelected);
 
@@ -102,27 +100,27 @@ public partial class ShootersView : UserControl
 
         List<string> clubNames = await viewModel.GetClubNamesAsync();
 
-        ClubAssignDialogView assignView = new();
-        assignView.SetClubOptions(clubNames);
-        assignView.SetSelectedShooterCount(selectedCount);
+        ShooterEditDialogView editView = new();
+        editView.SetClubOptions(clubNames);
+        editView.ShowClubOnly(selectedCount);
 
         await DialogService.ShowAsync(this, window =>
         {
             ContentDialog dialog = new()
             {
-                DialogContent = assignView,
-                DialogTitle = LocalizationService.Instance[nameof(Messages.AssignClubTitle)],
-                IsSubmitEnabled = assignView.IsValid,
+                DialogContent = editView,
+                DialogTitle = LocalizationService.Instance[nameof(Messages.EditShootersTitle)],
+                IsSubmitEnabled = editView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
                 SubmitAction = async () =>
                 {
-                    await viewModel.ExecuteAssignClubAsync(assignView.SelectedClub!);
+                    await viewModel.ExecuteAssignClubAsync(editView.SelectedClub!);
                     return null;
                 },
                 SubmitIcon = Application.Current?.FindResource(IconKeys.Save) as Geometry,
-                SubmitText = LocalizationService.Instance[nameof(Messages.Assign)],
+                SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
             };
-            assignView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = assignView.IsValid;
+            editView.ValidityChanged += (_, _) => dialog.IsSubmitEnabled = editView.IsValid;
 
             return dialog.ShowDialog<bool?>(window);
         });

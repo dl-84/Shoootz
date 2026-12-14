@@ -139,42 +139,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Assign.
-        /// </summary>
-        internal static string Assign {
-            get {
-                return ResourceManager.GetString("Assign", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} shooter selected.
-        /// </summary>
-        internal static string AssignClubSelectedShooter {
-            get {
-                return ResourceManager.GetString("AssignClubSelectedShooter", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} shooters selected.
-        /// </summary>
-        internal static string AssignClubSelectedShooters {
-            get {
-                return ResourceManager.GetString("AssignClubSelectedShooters", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Assign club.
-        /// </summary>
-        internal static string AssignClubTitle {
-            get {
-                return ResourceManager.GetString("AssignClubTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Assigned club.
         /// </summary>
         internal static string AssignedClub {
@@ -855,6 +819,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string EditClubTitle {
             get {
                 return ResourceManager.GetString("EditClubTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit shooters.
+        /// </summary>
+        internal static string EditShootersTitle {
+            get {
+                return ResourceManager.GetString("EditShootersTitle", resourceCulture);
             }
         }
         
@@ -1674,6 +1647,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Search {
             get {
                 return ResourceManager.GetString("Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} shooters selected.
+        /// </summary>
+        internal static string SelectedShootersCount {
+            get {
+                return ResourceManager.GetString("SelectedShootersCount", resourceCulture);
             }
         }
         

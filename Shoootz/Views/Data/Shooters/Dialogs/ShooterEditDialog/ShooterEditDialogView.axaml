@@ -11,65 +11,67 @@
 
     <StackPanel Width="720">
 
-        <Grid Classes="settings-row"
-              ColumnDefinitions="*,Auto">
-            <StackPanel Grid.Column="0"
-                        Spacing="{DynamicResource SpacingXSmall}"
-                        VerticalAlignment="Center">
-                <TextBlock Classes="settings-row-label"
-                           Text="{common:Localization Name}" />
-                <TextBlock Classes="settings-row-description"
-                           Text="{common:Localization LastnameAndFirstname}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1"
-                        Orientation="Horizontal"
-                        Spacing="{DynamicResource SpacingMedium}"
-                        VerticalAlignment="Center">
-                <TextBox x:Name="LastnameField"
-                         MaxLength="100"
-                         PlaceholderText="{common:Localization Lastname}"
-                         Width="170"
-                         common:InputFieldClearExtension.IsEnabled="True" />
-                <TextBox x:Name="FirstnameField"
-                         MaxLength="100"
-                         PlaceholderText="{common:Localization Firstname}"
-                         Width="170"
-                         common:InputFieldClearExtension.IsEnabled="True" />
-            </StackPanel>
-        </Grid>
-        <Border Classes="settings-row-divider" />
+        <StackPanel x:Name="PersonRows">
+            <Grid Classes="settings-row"
+                  ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0"
+                            Spacing="{DynamicResource SpacingXSmall}"
+                            VerticalAlignment="Center">
+                    <TextBlock Classes="settings-row-label"
+                               Text="{common:Localization Name}" />
+                    <TextBlock Classes="settings-row-description"
+                               Text="{common:Localization LastnameAndFirstname}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="{DynamicResource SpacingMedium}"
+                            VerticalAlignment="Center">
+                    <TextBox x:Name="LastnameField"
+                             MaxLength="100"
+                             PlaceholderText="{common:Localization Lastname}"
+                             Width="170"
+                             common:InputFieldClearExtension.IsEnabled="True" />
+                    <TextBox x:Name="FirstnameField"
+                             MaxLength="100"
+                             PlaceholderText="{common:Localization Firstname}"
+                             Width="170"
+                             common:InputFieldClearExtension.IsEnabled="True" />
+                </StackPanel>
+            </Grid>
+            <Border Classes="settings-row-divider" />
 
-        <Grid Classes="settings-row"
-              ColumnDefinitions="*,Auto">
-            <StackPanel Grid.Column="0"
-                        Spacing="{DynamicResource SpacingXSmall}"
-                        VerticalAlignment="Center">
-                <TextBlock Classes="settings-row-label"
-                           Text="{common:Localization AdditionalDetails}" />
-                <TextBlock Classes="settings-row-description"
-                           Text="{common:Localization GenderAndBirthyear}" />
-            </StackPanel>
-            <StackPanel Grid.Column="1"
-                        Orientation="Horizontal"
-                        Spacing="{DynamicResource SpacingMedium}"
-                        VerticalAlignment="Center">
-                <ComboBox x:Name="GenderComboBox"
-                          Width="170">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource GenderConverter}}" />
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-                <TextBox x:Name="BirthyearField"
-                         MaxLength="4"
-                         PlaceholderText="{common:Localization BirthyearPlaceholder}"
-                         Width="170"
-                         common:InputFieldClearExtension.IsEnabled="True"
-                         common:InputFieldFilterExtension.AllowedPattern="[0-9]" />
-            </StackPanel>
-        </Grid>
-        <Border Classes="settings-row-divider" />
+            <Grid Classes="settings-row"
+                  ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0"
+                            Spacing="{DynamicResource SpacingXSmall}"
+                            VerticalAlignment="Center">
+                    <TextBlock Classes="settings-row-label"
+                               Text="{common:Localization AdditionalDetails}" />
+                    <TextBlock Classes="settings-row-description"
+                               Text="{common:Localization GenderAndBirthyear}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="{DynamicResource SpacingMedium}"
+                            VerticalAlignment="Center">
+                    <ComboBox x:Name="GenderComboBox"
+                              Width="170">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource GenderConverter}}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBox x:Name="BirthyearField"
+                             MaxLength="4"
+                             PlaceholderText="{common:Localization BirthyearPlaceholder}"
+                             Width="170"
+                             common:InputFieldClearExtension.IsEnabled="True"
+                             common:InputFieldFilterExtension.AllowedPattern="[0-9]" />
+                </StackPanel>
+            </Grid>
+            <Border Classes="settings-row-divider" />
+        </StackPanel>
 
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
@@ -78,7 +80,8 @@
                         VerticalAlignment="Center">
                 <TextBlock Classes="settings-row-label"
                            Text="{common:Localization Club}" />
-                <TextBlock Classes="settings-row-description"
+                <TextBlock x:Name="ClubDescriptionText"
+                           Classes="settings-row-description"
                            Text="{common:Localization AssignedClub}" />
             </StackPanel>
             <sc:SearchableComboBox x:Name="ClubComboBox"

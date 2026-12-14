@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
+using Shoootz.Common.Resources.Lang;
+using Shoootz.Common.Services.Localization;
 using Shoootz.Models.Shooter;
 
 namespace Shoootz.Views.Data.Shooters.Dialogs.ShooterEditDialog;
@@ -27,10 +30,17 @@ public partial class ShooterEditDialogView : UserControl
     internal event EventHandler? ValidityChanged;
 
     internal bool IsValid =>
-        IsBirthyearValid
-        && ClubComboBox.SelectedItem is string
-        && !string.IsNullOrWhiteSpace(FirstnameField.Text)
-        && !string.IsNullOrWhiteSpace(LastnameField.Text);
+        ClubComboBox.SelectedItem is string
+        && (
+            !PersonRows.IsEnabled
+            || (
+                IsBirthyearValid
+                && !string.IsNullOrWhiteSpace(FirstnameField.Text)
+                && !string.IsNullOrWhiteSpace(LastnameField.Text)
+            )
+        );
+
+    internal string? SelectedClub => ClubComboBox.SelectedItem as string;
 
     private bool IsBirthyearValid =>
         int.TryParse(BirthyearField.Text, out int birthyear) && ShooterModel.IsValidBirthyear(birthyear);
@@ -65,6 +75,16 @@ public partial class ShooterEditDialogView : UserControl
         ClubComboBox.ItemsSource = clubNames;
     }
 
+    internal void ShowClubOnly(int shooterCount)
+    {
+        PersonRows.IsEnabled = false;
+        GenderComboBox.SelectedItem = null;
+        ClubDescriptionText.Text = string.Format(
+            LocalizationService.Instance[nameof(Messages.SelectedShootersCount)],
+            shooterCount
+        );
+    }
+
     private void OnClubSelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         ValidityChanged?.Invoke(this, EventArgs.Empty);
@@ -77,6 +97,12 @@ public partial class ShooterEditDialogView : UserControl
 
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
+        if (!PersonRows.IsEnabled)
+        {
+            ClubComboBox.Focus(NavigationMethod.Tab);
+            return;
+        }
+
         LastnameField.Focus();
         LastnameField.CaretIndex = LastnameField.Text?.Length ?? 0;
     }

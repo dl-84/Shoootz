@@ -22,17 +22,11 @@
                                   EditRequested="OnEditIconPressed"
                                   EditText="{common:Localization Edit}"
                                   IsActionEnabled="{Binding IsAnyShooterSelected}"
-                                  IsEditEnabled="{Binding IsExactlyOneShooterSelected}"
-                                  IsSecondaryActionEnabled="{Binding IsAnyShooterSelected}"
-                                  IsSecondaryActionVisible="True"
                                   Margin="0,0,0,16"
                                   RefreshRequested="OnRefreshIconPressed"
                                   RefreshTooltip="{common:Localization Refresh}"
                                   SearchPlaceholder="{common:Localization Search}"
-                                  SearchText="{Binding SearchText}"
-                                  SecondaryActionIcon="{DynamicResource UsersOutlineIcon}"
-                                  SecondaryActionRequested="OnAssignClubIconPressed"
-                                  SecondaryActionText="{common:Localization Club}" />
+                                  SearchText="{Binding SearchText}" />
 
         <controls:ShooterListControl Grid.Row="2"
                                      IsAllSelected="{Binding IsAllSelected, Mode=TwoWay}"
