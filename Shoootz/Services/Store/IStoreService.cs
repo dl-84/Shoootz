@@ -37,6 +37,8 @@ internal interface IStoreService
 
     Task<Result<List<ClubModel>, StoreReadErrorModel>> GetClubsAsync();
 
+    Task<Result<List<CompetitionModel>, StoreReadErrorModel>> GetCompetitionsAsync();
+
     Task<DbStatusType> GetDbStatusAsync();
 
     Task<Result<List<ShooterModel>, StoreReadErrorModel>> GetShootersAsync();

@@ -83,6 +83,20 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
         return errorMessage;
     }
 
+    public async Task<List<CompetitionModel>> GetCompetitionsAsync()
+    {
+        Result<List<CompetitionModel>, StoreReadErrorModel> result = await storeService.GetCompetitionsAsync();
+
+        return result.Match(
+            competitions => competitions,
+            error =>
+            {
+                ErrorOccurred?.Invoke(error.Value.Message);
+                return [];
+            }
+        );
+    }
+
     public ShotModel? GetSelectedShot()
     {
         return Shots.SingleOrDefault(row => row.IsSelected)?.Shot;

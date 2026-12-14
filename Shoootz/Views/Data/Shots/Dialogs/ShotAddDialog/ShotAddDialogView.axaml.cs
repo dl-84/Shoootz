@@ -74,6 +74,9 @@ public partial class ShotAddDialogView : UserControl
         ShooterComboBox.SearchTextSelector = item =>
             item is ShooterModel shooter ? $"{shooter.Lastname} {shooter.Firstname}" : string.Empty;
         ShooterComboBox.SelectionChanged += OnComboBoxSelectionChanged;
+        CompetitionComboBox.SearchTextSelector = item =>
+            item is CompetitionModel competition ? competition.DisplayName : string.Empty;
+        CompetitionComboBox.SelectionChanged += OnComboBoxSelectionChanged;
         ShotDatePicker.SelectedDateChanged += OnDateChanged;
         TimeField.PropertyChanged += OnTimeFieldPropertyChanged;
     }
@@ -82,6 +85,7 @@ public partial class ShotAddDialogView : UserControl
 
     internal bool IsValid =>
         ShooterComboBox.SelectedItem is ShooterModel
+        && CompetitionComboBox.SelectedItem is CompetitionModel
         && DiscTypeComboBox.SelectedItem is DisagDiscType
         && IsDateTimeValid
         && (
@@ -120,6 +124,8 @@ public partial class ShotAddDialogView : UserControl
 
     internal List<ShotModel> BuildShots()
     {
+        CompetitionModel? competition = CompetitionComboBox.SelectedItem as CompetitionModel;
+
         ShooterModel? shooter = ShooterComboBox.SelectedItem as ShooterModel;
         string? discType = (DiscTypeComboBox.SelectedItem as DisagDiscType?)?.ToString();
         TryGetShotDateTime(out DateTime shotDateTime);
@@ -150,6 +156,8 @@ public partial class ShotAddDialogView : UserControl
                 );
             }
 
+            shots.ForEach(shot => shot.Competition = competition);
+
             return shots;
         }
 
@@ -163,7 +171,14 @@ public partial class ShotAddDialogView : UserControl
             shots.AddRange(ManualShotFactory.CreateSeries(shooter, discType, shotDateTime, seriesTotal));
         }
 
+        shots.ForEach(shot => shot.Competition = competition);
+
         return shots;
+    }
+
+    internal void SetCompetitionOptions(List<CompetitionModel> competitions)
+    {
+        CompetitionComboBox.ItemsSource = competitions;
     }
 
     internal void SetShooterOptions(List<ShooterModel> shooters)

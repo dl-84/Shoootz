@@ -4,6 +4,7 @@
              xmlns:loc="using:Shoootz.Extensions"
              xmlns:sc="using:Controls.SearchableComboBox"
              xmlns:shooter="using:Shoootz.Models.Shooter"
+             xmlns:shot="using:Shoootz.Models.Shot"
              xmlns:ti="using:Controls.TimeInput"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -15,17 +16,13 @@
 
         <Grid Classes="settings-row"
               ColumnDefinitions="*,Auto">
-            <StackPanel Grid.Column="0"
-                        Spacing="{DynamicResource SpacingXSmall}"
-                        VerticalAlignment="Center">
-                <TextBlock Classes="settings-row-label"
-                           Text="{common:Localization Shooter}" />
-                <TextBlock Classes="settings-row-description"
-                           Text="{common:Localization RequiredField}" />
-            </StackPanel>
+            <TextBlock Grid.Column="0"
+                       Classes="settings-row-label"
+                       Text="{common:Localization Shooter}" />
             <sc:SearchableComboBox x:Name="ShooterComboBox"
                                    Grid.Column="1"
-                                   Width="356">
+                                   Width="356"
+                                   common:ComboBoxClearExtension.IsEnabled="True">
                 <sc:SearchableComboBox.ItemTemplate>
                     <DataTemplate x:DataType="shooter:ShooterModel">
                         <TextBlock>
@@ -36,6 +33,26 @@
                                 </MultiBinding>
                             </TextBlock.Text>
                         </TextBlock>
+                    </DataTemplate>
+                </sc:SearchableComboBox.ItemTemplate>
+            </sc:SearchableComboBox>
+        </Grid>
+        <Border Classes="settings-row-divider" />
+
+        <Grid Classes="settings-row"
+              ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0"
+                       Classes="settings-row-label"
+                       Text="{common:Localization Competition}" />
+            <sc:SearchableComboBox x:Name="CompetitionComboBox"
+                                   Grid.Column="1"
+                                   Width="356"
+                                   common:ComboBoxClearExtension.IsEnabled="True">
+                <sc:SearchableComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="shot:CompetitionModel">
+                        <TextBlock Text="{Binding DisplayName}"
+                                   TextTrimming="CharacterEllipsis"
+                                   TextWrapping="NoWrap" />
                     </DataTemplate>
                 </sc:SearchableComboBox.ItemTemplate>
             </sc:SearchableComboBox>

@@ -103,7 +103,7 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add shots manually.
+        ///   Looks up a localized string similar to Add shots.
         /// </summary>
         internal static string AddShotTitle {
             get {

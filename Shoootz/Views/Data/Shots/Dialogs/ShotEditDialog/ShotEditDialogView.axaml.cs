@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -31,14 +32,25 @@ public partial class ShotEditDialogView : UserControl
 
     internal void ApplyTo(ShotModel shot)
     {
+        shot.Competition = CompetitionComboBox.SelectedItem as CompetitionModel;
         shot.DecValue = DecimalFieldInputExtension.Parse(DecValueField.Text);
         shot.Distance = string.IsNullOrWhiteSpace(DistanceField.Text)
             ? null
             : DecimalFieldInputExtension.Parse(DistanceField.Text);
     }
 
-    internal void LoadShot(ShotModel shot)
+    internal void LoadShot(ShotModel shot, List<CompetitionModel> competitions)
     {
+        CompetitionComboBox.SearchTextSelector = item =>
+            item is CompetitionModel competition ? competition.DisplayName : string.Empty;
+
+        CompetitionComboBox.ItemsSource = competitions;
+
+        CompetitionComboBox.SelectedItem = competitions.Find(competition =>
+            competition.Competition == shot.Competition?.Competition
+            && competition.Discipline == shot.Competition?.Discipline
+        );
+
         _isEmptyDistanceAllowed = shot.Source == ShotSourceType.Manual;
         DecValueField.Text = DecimalFieldInputExtension.Format(shot.DecValue);
         DistanceField.Text = shot.Distance is { } distance ? DecimalFieldInputExtension.Format(distance) : null;

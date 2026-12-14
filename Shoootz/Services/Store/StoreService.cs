@@ -188,6 +188,7 @@ internal class StoreService(
             entity.DecValue = shot.DecValue;
             entity.Distance = shot.Distance;
             entity.IsEdited = true;
+            entity.Competition = await FindOrCreateCompetitionAsync(context, shot.Competition).ConfigureAwait(false);
 
             await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
             await context.SaveChangesAsync().ConfigureAwait(false);
@@ -212,6 +213,23 @@ internal class StoreService(
                 .ConfigureAwait(false);
 
             return clubs;
+        });
+
+    public Task<Result<List<CompetitionModel>, StoreReadErrorModel>> GetCompetitionsAsync() =>
+        ReadAsync<List<CompetitionModel>>(async context =>
+        {
+            List<CompetitionModel> competitions = await context
+                .Competitions.OrderBy(competition => competition.Competition)
+                .ThenBy(competition => competition.Discipline)
+                .Select(competition => new CompetitionModel
+                {
+                    Competition = competition.Competition,
+                    Discipline = competition.Discipline,
+                })
+                .ToListAsync()
+                .ConfigureAwait(false);
+
+            return competitions;
         });
 
     public async Task<DbStatusType> GetDbStatusAsync()

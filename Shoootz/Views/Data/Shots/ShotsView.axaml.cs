@@ -165,6 +165,7 @@ public partial class ShotsView : UserControl
         List<ShooterModel> shooters = await viewModel.GetShootersAsync();
 
         ShotAddDialogView entryView = new();
+        entryView.SetCompetitionOptions(await viewModel.GetCompetitionsAsync());
         entryView.SetShooterOptions(shooters);
 
         await DialogService.ShowAsync(this, window =>
@@ -192,7 +193,7 @@ public partial class ShotsView : UserControl
     private async Task OpenShotEditDialogAsync(ShotsViewModel viewModel, ShotModel shot)
     {
         ShotEditDialogView editView = new();
-        editView.LoadShot(shot);
+        editView.LoadShot(shot, await viewModel.GetCompetitionsAsync());
 
         bool? result = await DialogService.ShowAsync(this, window =>
         {

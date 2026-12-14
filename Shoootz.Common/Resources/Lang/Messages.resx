@@ -458,7 +458,7 @@
     <value>Stop</value>
   </data>
   <data name="AddShotTitle" xml:space="preserve">
-    <value>Add shots manually</value>
+    <value>Add shots</value>
   </data>
   <data name="EditShotTitle" xml:space="preserve">
     <value>Edit shot</value>
