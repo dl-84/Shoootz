@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261213105942_AddCompetitions";
+    public override string LastMigrationId => "20261214140219_RenameShotWeaponType";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -149,10 +149,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<double>("DecValue")
                     .HasColumnType("double precision");
 
-                b.Property<string>("DiscType")
-                    .HasMaxLength(10)
-                    .HasColumnType("character varying(10)");
-
                 b.Property<double?>("Distance")
                     .HasColumnType("double precision");
 
@@ -175,6 +171,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("Source")
                     .HasColumnType("integer")
                     .HasDefaultValue(1);
+
+                b.Property<string>("WeaponType")
+                    .HasMaxLength(10)
+                    .HasColumnType("character varying(10)");
 
                 b.Property<int>("X")
                     .HasColumnType("integer");

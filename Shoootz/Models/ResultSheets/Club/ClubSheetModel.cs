@@ -11,7 +11,7 @@ internal class ClubSheetModel
 
     public required DateTime Date { get; init; }
 
-    public required IReadOnlyList<DiscTypeGroupModel> Groups { get; init; }
+    public required IReadOnlyList<WeaponTypeGroupModel> Groups { get; init; }
 
     public required int ShooterCount { get; init; }
 }

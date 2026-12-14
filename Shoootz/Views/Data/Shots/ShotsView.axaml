@@ -127,7 +127,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
-                    <DataGridTemplateColumn SortMemberPath="Shot.DiscType"
+                    <DataGridTemplateColumn SortMemberPath="Shot.WeaponType"
                                             Width="80">
                         <DataGridTemplateColumn.Header>
                             <TextBlock HorizontalAlignment="Center"
@@ -135,7 +135,7 @@
                         </DataGridTemplateColumn.Header>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
-                                <TextBlock Text="{Binding Shot.DiscType}"
+                                <TextBlock Text="{Binding Shot.WeaponType}"
                                            TextAlignment="Center"
                                            VerticalAlignment="Center" />
                             </DataTemplate>

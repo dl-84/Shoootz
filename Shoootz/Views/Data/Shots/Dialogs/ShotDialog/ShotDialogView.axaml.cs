@@ -67,18 +67,18 @@ public partial class ShotDialogView : UserControl
             entryField.AddHandler(TextBox.PastingFromClipboardEvent, OnPastingFromClipboard);
         }
 
-        DiscTypeComboBox.ItemsSource = new[]
+        WeaponTypeComboBox.ItemsSource = new[]
         {
             DisagDiscType.LG,
             DisagDiscType.LP,
             DisagDiscType.LGA,
             DisagDiscType.LPA,
         };
-        DiscTypeComboBox.SelectedItem = DisagDiscType.LG;
+        WeaponTypeComboBox.SelectedItem = DisagDiscType.LG;
         TimeField.Time = TimeOnly.FromDateTime(DateTime.Now);
 
         Loaded += OnLoaded;
-        DiscTypeComboBox.SelectionChanged += OnComboBoxSelectionChanged;
+        WeaponTypeComboBox.SelectionChanged += OnComboBoxSelectionChanged;
         ShooterComboBox.SearchTextSelector = item =>
             item is ShooterModel shooter ? $"{shooter.Lastname} {shooter.Firstname}" : string.Empty;
         ShooterComboBox.SelectionChanged += OnComboBoxSelectionChanged;
@@ -145,7 +145,7 @@ public partial class ShotDialogView : UserControl
     private bool IsAddValid =>
         ShooterComboBox.SelectedItem is ShooterModel
         && CompetitionComboBox.SelectedItem is CompetitionModel
-        && DiscTypeComboBox.SelectedItem is DisagDiscType
+        && WeaponTypeComboBox.SelectedItem is DisagDiscType
         && IsDateTimeValid
         && (
             SingleShotRadioButton.IsChecked == true
@@ -194,21 +194,21 @@ public partial class ShotDialogView : UserControl
             {
                 Competition = CompetitionComboBox.SelectedItem as CompetitionModel ?? shot.Competition,
                 DecValue = IsSingleEdit ? ReadValue(EditShotField.Text, shot.DecValue) ?? shot.DecValue : shot.DecValue,
-                DiscType = (DiscTypeComboBox.SelectedItem as DisagDiscType?)?.ToString() ?? shot.DiscType,
                 Distance = IsSingleEdit ? ReadValue(EditDistanceField.Text, shot.Distance) : shot.Distance,
                 Id = shot.Id,
                 ShotDateTime = BuildDateTime(shot),
                 Shooter = ShooterComboBox.SelectedItem as ShooterModel ?? shot.Shooter,
+                WeaponType = (WeaponTypeComboBox.SelectedItem as DisagDiscType?)?.ToString() ?? shot.WeaponType,
             };
 
             if (
                 changed.Competition?.Competition != shot.Competition?.Competition
                 || changed.Competition?.Discipline != shot.Competition?.Discipline
                 || !changed.DecValue.Equals(shot.DecValue)
-                || changed.DiscType != shot.DiscType
                 || !Nullable.Equals(changed.Distance, shot.Distance)
                 || changed.ShotDateTime != shot.ShotDateTime
                 || changed.Shooter?.Id != shot.Shooter?.Id
+                || changed.WeaponType != shot.WeaponType
             )
             {
                 changedShots.Add(changed);
@@ -223,7 +223,7 @@ public partial class ShotDialogView : UserControl
         CompetitionModel? competition = CompetitionComboBox.SelectedItem as CompetitionModel;
 
         ShooterModel? shooter = ShooterComboBox.SelectedItem as ShooterModel;
-        string? discType = (DiscTypeComboBox.SelectedItem as DisagDiscType?)?.ToString();
+        string? weaponType = (WeaponTypeComboBox.SelectedItem as DisagDiscType?)?.ToString();
         TryGetShotDateTime(out DateTime shotDateTime);
 
         List<ShotModel> shots = [];
@@ -244,7 +244,7 @@ public partial class ShotDialogView : UserControl
                 shots.Add(
                     ManualShotFactory.Create(
                         shooter,
-                        discType,
+                        weaponType,
                         shotDateTime,
                         DecimalFieldInputExtension.Parse(_shotFields[index].Text),
                         distance
@@ -264,7 +264,7 @@ public partial class ShotDialogView : UserControl
                 continue;
             }
 
-            shots.AddRange(ManualShotFactory.CreateSeries(shooter, discType, shotDateTime, seriesTotal));
+            shots.AddRange(ManualShotFactory.CreateSeries(shooter, weaponType, shotDateTime, seriesTotal));
         }
 
         shots.ForEach(shot => shot.Competition = competition);
@@ -290,10 +290,10 @@ public partial class ShotDialogView : UserControl
                     && competition.Discipline == first.Competition?.Discipline
                 )
             : null;
-        DiscTypeComboBox.SelectedItem =
-            shots.All(shot => shot.DiscType == first.DiscType)
-            && Enum.TryParse(first.DiscType, out DisagDiscType discType)
-                ? discType
+        WeaponTypeComboBox.SelectedItem =
+            shots.All(shot => shot.WeaponType == first.WeaponType)
+            && Enum.TryParse(first.WeaponType, out DisagDiscType weaponType)
+                ? weaponType
                 : null;
         ShotDatePicker.SelectedDate = shots.All(shot => shot.ShotDateTime.Date == first.ShotDateTime.Date)
             ? first.ShotDateTime.Date

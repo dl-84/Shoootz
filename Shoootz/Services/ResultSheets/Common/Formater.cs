@@ -27,11 +27,6 @@ internal static class Formater
         return date.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture);
     }
 
-    public static string DiscType(string? discType)
-    {
-        return EnumConverter.ToDiscTypeDisplayText(discType);
-    }
-
     public static string Distance(decimal? distance)
     {
         return distance?.ToString("0.0", CultureInfo.CurrentCulture) ?? Dash;
@@ -85,5 +80,10 @@ internal static class Formater
     public static string Value(string? value)
     {
         return string.IsNullOrWhiteSpace(value) ? Dash : value;
+    }
+
+    public static string WeaponType(string? weaponType)
+    {
+        return EnumConverter.ToWeaponTypeDisplayText(weaponType);
     }
 }

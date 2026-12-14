@@ -193,13 +193,13 @@ internal class StoreService(
                 entity.Competition = await FindOrCreateCompetitionAsync(context, shot.Competition)
                     .ConfigureAwait(false);
                 entity.DecValue = shot.DecValue;
-                entity.DiscType = shot.DiscType;
                 entity.Distance = shot.Distance;
                 entity.IsEdited = true;
                 entity.ShotDateTime = shot.ShotDateTime;
                 entity.Shooter = shot.Shooter is null
                     ? null
                     : await context.Shooters.FindAsync(shot.Shooter.Id).ConfigureAwait(false);
+                entity.WeaponType = shot.WeaponType;
 
                 await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
             }
@@ -622,7 +622,6 @@ internal class StoreService(
             Competition = competition,
             Count = shot.Count,
             DecValue = shot.DecValue,
-            DiscType = shot.DiscType,
             Distance = shot.Distance,
             IsHot = shot.IsHot,
             IsValid = shot.IsValid,
@@ -630,6 +629,7 @@ internal class StoreService(
             Shooter = shooter,
             ShooterId = shooter?.Id,
             Source = source,
+            WeaponType = shot.WeaponType,
             X = shot.X,
             Y = shot.Y,
         };
@@ -648,7 +648,6 @@ internal class StoreService(
                 },
             Count = entity.Count,
             DecValue = entity.DecValue,
-            DiscType = entity.DiscType,
             Distance = entity.Distance,
             Id = entity.Id,
             IsEdited = entity.IsEdited,
@@ -668,6 +667,7 @@ internal class StoreService(
                     Team = entity.Shooter.Team,
                 },
             Source = MapToShotSourceModel(entity.Source),
+            WeaponType = entity.WeaponType,
             X = entity.X,
             Y = entity.Y,
         };

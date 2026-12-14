@@ -13,9 +13,6 @@ public class ShotEntity
 
     public double DecValue { get; set; }
 
-    [MaxLength(10)]
-    public string? DiscType { get; set; }
-
     public double? Distance { get; set; }
 
     public int Id { get; set; }
@@ -34,6 +31,9 @@ public class ShotEntity
     public ShooterEntity? Shooter { get; set; }
 
     public ShotSourceType Source { get; set; }
+
+    [MaxLength(10)]
+    public string? WeaponType { get; set; }
 
     public int X { get; set; }
 

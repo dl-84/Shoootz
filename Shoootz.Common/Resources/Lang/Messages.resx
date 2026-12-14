@@ -360,9 +360,6 @@
   <data name="MonitoringRawTitle" xml:space="preserve">
     <value>Raw data</value>
   </data>
-  <data name="DiscType" xml:space="preserve">
-    <value>Disc type</value>
-  </data>
   <data name="Distance" xml:space="preserve">
     <value>Distance</value>
   </data>
@@ -484,16 +481,16 @@
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
     <value>{0} shots failed the integrity check. The values may have been tampered with outside the application.</value>
   </data>
-  <data name="DiscTypeLongLG" xml:space="preserve">
+  <data name="WeaponTypeLongLG" xml:space="preserve">
     <value>Air rifle</value>
   </data>
-  <data name="DiscTypeLongLGA" xml:space="preserve">
+  <data name="WeaponTypeLongLGA" xml:space="preserve">
     <value>Air rifle (rest)</value>
   </data>
-  <data name="DiscTypeLongLP" xml:space="preserve">
+  <data name="WeaponTypeLongLP" xml:space="preserve">
     <value>Air pistol</value>
   </data>
-  <data name="DiscTypeLongLPA" xml:space="preserve">
+  <data name="WeaponTypeLongLPA" xml:space="preserve">
     <value>Air pistol (rest)</value>
   </data>
   <data name="Series" xml:space="preserve">
@@ -652,7 +649,7 @@
   <data name="ResultSheetCount" xml:space="preserve">
     <value>Count</value>
   </data>
-  <data name="ResultSheetDiscType" xml:space="preserve">
+  <data name="ResultSheetWeaponType" xml:space="preserve">
     <value>Weapon type</value>
   </data>
   <data name="ResultSheetGroupDiameter" xml:space="preserve">

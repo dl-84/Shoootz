@@ -21,7 +21,7 @@ internal static class ShotDataMapper
             .. shots
                 .Where(shot => shot.IsValid)
                 .OrderBy(shot => shot.ShotDateTime)
-                .GroupBy(shot => (shot.ShotDateTime.Date, shot.DiscType, shot.Competition?.DisplayName))
+                .GroupBy(shot => (shot.ShotDateTime.Date, shot.WeaponType, shot.Competition?.DisplayName))
                 .Select(group => BuildSheet(shooter, [.. group])),
         ];
     }
@@ -62,8 +62,8 @@ internal static class ShotDataMapper
 
     private static SheetModel BuildSheet(ShooterModel shooter, List<Models.Shot.ShotModel> validShots)
     {
-        string discType = validShots[0].DiscType ?? string.Empty;
-        TargetGeometryModel? geometry = TargetGeometryProvider.Get(discType);
+        string weaponType = validShots[0].WeaponType ?? string.Empty;
+        TargetGeometryModel? geometry = TargetGeometryProvider.Get(weaponType);
 
         List<SeriesModel> series =
         [
@@ -76,11 +76,11 @@ internal static class ShotDataMapper
         return new SheetModel
         {
             Date = validShots[0].ShotDateTime.Date,
-            DiscType = discType,
             Competition = validShots[0].Competition?.DisplayName,
             Series = series,
             Shooter = shooter,
             TargetGeometry = geometry,
+            WeaponType = weaponType,
         };
     }
 

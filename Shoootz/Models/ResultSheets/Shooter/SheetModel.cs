@@ -10,8 +10,6 @@ internal class SheetModel
 {
     public required DateTime Date { get; init; }
 
-    public required string DiscType { get; init; }
-
     public string? Competition { get; init; }
 
     public required IReadOnlyList<SeriesModel> Series { get; init; }
@@ -21,4 +19,6 @@ internal class SheetModel
     public IReadOnlyList<ShotModel> Shots => Series.SelectMany(series => series.Shots).ToList();
 
     public TargetGeometryModel? TargetGeometry { get; init; }
+
+    public required string WeaponType { get; init; }
 }

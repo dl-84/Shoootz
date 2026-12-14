@@ -115,7 +115,7 @@ internal class ShotChecksumService : IShotChecksumService
             shot.Competition?.Discipline,
             shot.Count.ToString(CultureInfo.InvariantCulture),
             shot.DecValue.ToString(CultureInfo.InvariantCulture),
-            shot.DiscType,
+            shot.WeaponType,
             shot.Distance?.ToString(CultureInfo.InvariantCulture),
             shot.IsEdited,
             shot.IsHot,

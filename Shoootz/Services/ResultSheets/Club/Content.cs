@@ -30,7 +30,7 @@ internal static class Content
         {
             column.Spacing(BlockSpacing);
 
-            foreach (DiscTypeGroupModel group in sheet.Groups)
+            foreach (WeaponTypeGroupModel group in sheet.Groups)
             {
                 column.Item().Element(block => ComposeGroup(block, group));
             }
@@ -53,7 +53,7 @@ internal static class Content
         container.Text(LocalizationService.Instance[messageKey]).FontSize(FontSize.Small).FontColor(Colors.Muted);
     }
 
-    private static void ComposeGroup(IContainer container, DiscTypeGroupModel group)
+    private static void ComposeGroup(IContainer container, WeaponTypeGroupModel group)
     {
         container.Table(table =>
         {
@@ -75,7 +75,7 @@ internal static class Content
                     .Cell()
                     .ColumnSpan(5)
                     .PaddingBottom(8)
-                    .Text(Formater.DiscType(group.DiscType))
+                    .Text(Formater.WeaponType(group.WeaponType))
                     .FontSize(FontSize.Medium)
                     .SemiBold();
 

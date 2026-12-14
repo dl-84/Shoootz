@@ -13,6 +13,8 @@ namespace Shoootz.Services.Parser;
 
 internal class ShotDataParser : IShotDataParser
 {
+    private const string SupportedKeyword = "Auflage";
+
     private static readonly JsonSerializerOptions _options = new() { PropertyNameCaseInsensitive = true };
 
     public Result<ShotModel, ShotCategoryType> Run(string rawData)
@@ -49,6 +51,41 @@ internal class ShotDataParser : IShotDataParser
         }
     }
 
+    private static bool ContainsKeyword(string text, string keyword)
+    {
+        return text.Contains(keyword, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string DetectWeaponType(DisagDiscType discType, DisagMenuItemDto? menuItem)
+    {
+        string menuText = $"{menuItem?.MenuPointName} {menuItem?.MenuItemName}";
+
+        if (ContainsKeyword(menuText, nameof(DisagDiscType.LGA)))
+        {
+            return nameof(DisagDiscType.LGA);
+        }
+
+        if (ContainsKeyword(menuText, nameof(DisagDiscType.LPA)))
+        {
+            return nameof(DisagDiscType.LPA);
+        }
+
+        if (ContainsKeyword(menuText, SupportedKeyword))
+        {
+            if (discType == DisagDiscType.LG)
+            {
+                return nameof(DisagDiscType.LGA);
+            }
+
+            if (discType == DisagDiscType.LP)
+            {
+                return nameof(DisagDiscType.LPA);
+            }
+        }
+
+        return discType.ToString();
+    }
+
     private static ShooterModel? MapToShooter(DisagShooterDto? disagShooter)
     {
         if (disagShooter is null)
@@ -70,7 +107,7 @@ internal class ShotDataParser : IShotDataParser
 
     private static CompetitionModel? MapToCompetition(DisagShotDto disagShot)
     {
-        string? menuPointName = RemoveDiscType(disagShot.MenuItem?.MenuPointName, disagShot.DiscType.ToString());
+        string? menuPointName = RemoveWeaponTypes(disagShot.MenuItem?.MenuPointName, disagShot.DiscType.ToString());
 
         if (!string.IsNullOrWhiteSpace(disagShot.Competition?.Name))
         {
@@ -80,21 +117,31 @@ internal class ShotDataParser : IShotDataParser
         return string.IsNullOrWhiteSpace(menuPointName) ? null : new CompetitionModel { Competition = menuPointName };
     }
 
-    private static string? RemoveDiscType(string? menuPointName, string discType)
+    private static string? RemoveWeaponTypes(string? menuPointName, string discType)
     {
         if (menuPointName is null)
         {
             return null;
         }
 
+        HashSet<string> weaponTypes =
+        [
+            with(StringComparer.OrdinalIgnoreCase),
+            discType,
+            nameof(DisagDiscType.LG),
+            nameof(DisagDiscType.LGA),
+            nameof(DisagDiscType.LP),
+            nameof(DisagDiscType.LPA),
+        ];
+
         List<string> words = menuPointName.Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
 
-        while (words.Count > 1 && string.Equals(words[0], discType, StringComparison.OrdinalIgnoreCase))
+        while (words.Count > 1 && weaponTypes.Contains(words[0]))
         {
             words.RemoveAt(0);
         }
 
-        while (words.Count > 1 && string.Equals(words[^1], discType, StringComparison.OrdinalIgnoreCase))
+        while (words.Count > 1 && weaponTypes.Contains(words[^1]))
         {
             words.RemoveAt(words.Count - 1);
         }
@@ -109,12 +156,12 @@ internal class ShotDataParser : IShotDataParser
             Competition = MapToCompetition(disagShot),
             Count = disagShot.Count,
             DecValue = (double)disagShot.DecValue,
-            DiscType = disagShot.DiscType.ToString(),
             Distance = (double)disagShot.Distance,
             IsHot = disagShot.IsHot,
             IsValid = disagShot.IsValid,
             ShotDateTime = DateTime.Now,
             Shooter = MapToShooter(disagShot.Shooter),
+            WeaponType = DetectWeaponType(disagShot.DiscType, disagShot.MenuItem),
             X = disagShot.X,
             Y = disagShot.Y,
         };

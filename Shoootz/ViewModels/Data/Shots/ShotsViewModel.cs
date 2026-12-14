@@ -134,7 +134,7 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
 
         return (shot.Shooter?.Firstname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (shot.Shooter?.Lastname?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
-            || (shot.DiscType?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
+            || (shot.WeaponType?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || (item.CompetitionName?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false)
             || shot.DecValueText.Contains(searchText, StringComparison.OrdinalIgnoreCase)
             || shot.ShotDateTimeText.Contains(searchText, StringComparison.OrdinalIgnoreCase);

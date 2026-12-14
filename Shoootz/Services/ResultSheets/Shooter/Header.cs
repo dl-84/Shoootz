@@ -108,7 +108,7 @@ internal static class Header
             fields.Add(Formater.Field(nameof(Messages.ResultSheetTeam), sheet.Shooter.Team));
         }
 
-        fields.Add(Formater.Field(nameof(Messages.ResultSheetDiscType), Formater.DiscType(sheet.DiscType)));
+        fields.Add(Formater.Field(nameof(Messages.ResultSheetWeaponType), Formater.WeaponType(sheet.WeaponType)));
         fields.Add(Formater.Field(nameof(Messages.Date), Formater.Date(sheet.Date)));
 
         container.Row(row =>

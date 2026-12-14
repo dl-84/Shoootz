@@ -12,7 +12,7 @@ namespace Shoootz.ViewModels.Evaluation.ShooterResult.Dialogs.ShotSelectionDialo
 
 internal partial class ShotDisciplineRowViewModel(
     DateTime date,
-    string? discType,
+    string? weaponType,
     string? disciplineName,
     IReadOnlyList<ShotModel> shots
 ) : ObservableObject
@@ -20,10 +20,6 @@ internal partial class ShotDisciplineRowViewModel(
     public DateTime Date => date;
 
     public string DateText => Formater.Date(date);
-
-    public string? DiscType => discType;
-
-    public string DiscTypeText => EnumConverter.ToDiscTypeDisplayText(discType);
 
     public string DisciplineText =>
         disciplineName
@@ -39,4 +35,8 @@ internal partial class ShotDisciplineRowViewModel(
     public int ShotCount => Shots.Count;
 
     public IReadOnlyList<ShotModel> Shots { get; } = shots;
+
+    public string? WeaponType => weaponType;
+
+    public string WeaponTypeText => EnumConverter.ToWeaponTypeDisplayText(weaponType);
 }

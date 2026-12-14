@@ -42,12 +42,12 @@ internal class ShotSelectionDialogViewModel : ObservableObject
     private static List<ShotDisciplineRowViewModel> BuildDisciplines(DateTime date, IEnumerable<ShotModel> dayShots)
     {
         return dayShots
-            .GroupBy(shot => (shot.DiscType, DisciplineName: shot.Competition?.DisplayName))
-            .OrderBy(group => group.Key.DiscType, StringComparer.Ordinal)
+            .GroupBy(shot => (shot.WeaponType, DisciplineName: shot.Competition?.DisplayName))
+            .OrderBy(group => group.Key.WeaponType, StringComparer.Ordinal)
             .ThenBy(group => group.Key.DisciplineName, StringComparer.Ordinal)
             .Select(
                 (group, index) =>
-                    new ShotDisciplineRowViewModel(date, group.Key.DiscType, group.Key.DisciplineName, group.ToList())
+                    new ShotDisciplineRowViewModel(date, group.Key.WeaponType, group.Key.DisciplineName, group.ToList())
                     {
                         IsFirstOfDay = index == 0,
                     }
@@ -59,7 +59,8 @@ internal class ShotSelectionDialogViewModel : ObservableObject
     {
         foreach (
             ShotDisciplineRowViewModel discipline in Disciplines.Where(discipline =>
-                discipline.IsSelected && (discipline.Date != selected.Date || discipline.DiscType != selected.DiscType)
+                discipline.IsSelected
+                && (discipline.Date != selected.Date || discipline.WeaponType != selected.WeaponType)
             )
         )
         {

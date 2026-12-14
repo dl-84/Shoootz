@@ -22,11 +22,10 @@ internal static class ShotDataMapper
         ];
     }
 
-    private static DiscTypeGroupModel BuildGroup(string discType, IEnumerable<Models.Shot.ShotModel> shots)
+    private static WeaponTypeGroupModel BuildGroup(string weaponType, IEnumerable<Models.Shot.ShotModel> shots)
     {
-        return new DiscTypeGroupModel
+        return new WeaponTypeGroupModel
         {
-            DiscType = discType,
             Shooters =
             [
                 .. shots
@@ -37,6 +36,7 @@ internal static class ShotDataMapper
                     .ThenBy(shooter => shooter.BestDistance ?? decimal.MaxValue)
                     .ThenBy(shooter => shooter.Name, StringComparer.CurrentCulture),
             ],
+            WeaponType = weaponType,
         };
     }
 
@@ -55,7 +55,7 @@ internal static class ShotDataMapper
             Groups =
             [
                 .. shots
-                    .GroupBy(shot => shot.DiscType ?? string.Empty)
+                    .GroupBy(shot => shot.WeaponType ?? string.Empty)
                     .OrderBy(group => group.Key, StringComparer.Ordinal)
                     .Select(group => BuildGroup(group.Key, group)),
             ],

@@ -2,9 +2,9 @@ using System.Collections.Generic;
 
 namespace Shoootz.Models.ResultSheets.Club;
 
-internal class DiscTypeGroupModel
+internal class WeaponTypeGroupModel
 {
-    public required string DiscType { get; init; }
-
     public required IReadOnlyList<RankedShooterModel> Shooters { get; init; }
+
+    public required string WeaponType { get; init; }
 }

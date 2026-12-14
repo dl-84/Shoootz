@@ -102,7 +102,7 @@
                                                        VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="3"
                                                        Foreground="{DynamicResource TextSecondaryBrush}"
-                                                       Text="{Binding DiscTypeText}"
+                                                       Text="{Binding WeaponTypeText}"
                                                        VerticalAlignment="Center" />
                                             <TextBlock Grid.Column="4"
                                                        FontFeatures="+tnum"

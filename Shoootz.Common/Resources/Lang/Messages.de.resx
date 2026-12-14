@@ -360,9 +360,6 @@
   <data name="MonitoringRawTitle" xml:space="preserve">
     <value>Rohdaten</value>
   </data>
-  <data name="DiscType" xml:space="preserve">
-    <value>Scheibentyp</value>
-  </data>
   <data name="Distance" xml:space="preserve">
     <value>Teiler</value>
   </data>
@@ -484,16 +481,16 @@
   <data name="ShotIntegrityIssuesMessage" xml:space="preserve">
     <value>{0} Schüsse haben die Integritätsprüfung nicht bestanden. Die Werte wurden möglicherweise außerhalb der Anwendung manipuliert.</value>
   </data>
-  <data name="DiscTypeLongLG" xml:space="preserve">
+  <data name="WeaponTypeLongLG" xml:space="preserve">
     <value>Luftgewehr</value>
   </data>
-  <data name="DiscTypeLongLGA" xml:space="preserve">
+  <data name="WeaponTypeLongLGA" xml:space="preserve">
     <value>Luftgewehr Auflage</value>
   </data>
-  <data name="DiscTypeLongLP" xml:space="preserve">
+  <data name="WeaponTypeLongLP" xml:space="preserve">
     <value>Luftpistole</value>
   </data>
-  <data name="DiscTypeLongLPA" xml:space="preserve">
+  <data name="WeaponTypeLongLPA" xml:space="preserve">
     <value>Luftpistole Auflage</value>
   </data>
   <data name="Series" xml:space="preserve">
@@ -652,7 +649,7 @@
   <data name="ResultSheetCount" xml:space="preserve">
     <value>Anzahl</value>
   </data>
-  <data name="ResultSheetDiscType" xml:space="preserve">
+  <data name="ResultSheetWeaponType" xml:space="preserve">
     <value>Waffenart</value>
   </data>
   <data name="ResultSheetGroupDiameter" xml:space="preserve">

@@ -24,8 +24,6 @@ internal class ShotModel
 
     public string DecValueText => DecValue.ToString(DecValueFormat, CultureInfo.CurrentCulture);
 
-    public string? DiscType { get; set; }
-
     public double? Distance { get; set; }
 
     public string DistanceText => Distance is { } distance ? $"{distance:0.0}" : "–";
@@ -51,6 +49,8 @@ internal class ShotModel
     public string ShotTimeText => ShotDateTime.ToString(TimeFormat, CultureInfo.CurrentCulture);
 
     public ShotSourceType Source { get; set; }
+
+    public string? WeaponType { get; set; }
 
     public int X { get; set; }
 

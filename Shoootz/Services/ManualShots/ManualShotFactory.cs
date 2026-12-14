@@ -15,7 +15,7 @@ internal static class ManualShotFactory
 
     public static ShotModel Create(
         ShooterModel? shooter,
-        string? discType,
+        string? weaponType,
         DateTime shotDateTime,
         double decValue,
         double? distance
@@ -25,24 +25,24 @@ internal static class ManualShotFactory
         {
             Count = 1,
             DecValue = decValue,
-            DiscType = discType,
             Distance = distance,
             IsHot = false,
             IsValid = true,
             ShotDateTime = shotDateTime,
             Shooter = shooter,
+            WeaponType = weaponType,
         };
     }
 
     public static IEnumerable<ShotModel> CreateSeries(
         ShooterModel? shooter,
-        string? discType,
+        string? weaponType,
         DateTime shotDateTime,
         int seriesTotal
     )
     {
         return DistributeSeriesTotal(seriesTotal)
-            .Select(shotValue => Create(shooter, discType, shotDateTime, shotValue, null));
+            .Select(shotValue => Create(shooter, weaponType, shotDateTime, shotValue, null));
     }
 
     private static List<int> DistributeSeriesTotal(int total)

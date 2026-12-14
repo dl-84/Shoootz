@@ -11,24 +11,14 @@ namespace Shoootz.Extensions;
 
 internal class EnumConverter : IValueConverter
 {
-    public static string ToDiscTypeDisplayText(string? discType)
-    {
-        if (Enum.TryParse(discType, true, out DisagDiscType parsed))
-        {
-            return ToDisplayText(parsed);
-        }
-
-        return string.IsNullOrWhiteSpace(discType) ? "–" : discType;
-    }
-
     public static string ToDisplayText(DisagDiscType? discType)
     {
         return discType switch
         {
-            DisagDiscType.LG => LocalizationService.Instance[nameof(Messages.DiscTypeLongLG)],
-            DisagDiscType.LP => LocalizationService.Instance[nameof(Messages.DiscTypeLongLP)],
-            DisagDiscType.LGA => LocalizationService.Instance[nameof(Messages.DiscTypeLongLGA)],
-            DisagDiscType.LPA => LocalizationService.Instance[nameof(Messages.DiscTypeLongLPA)],
+            DisagDiscType.LG => LocalizationService.Instance[nameof(Messages.WeaponTypeLongLG)],
+            DisagDiscType.LP => LocalizationService.Instance[nameof(Messages.WeaponTypeLongLP)],
+            DisagDiscType.LGA => LocalizationService.Instance[nameof(Messages.WeaponTypeLongLGA)],
+            DisagDiscType.LPA => LocalizationService.Instance[nameof(Messages.WeaponTypeLongLPA)],
             _ => discType?.ToString() ?? string.Empty,
         };
     }
@@ -50,6 +40,16 @@ internal class EnumConverter : IValueConverter
             ReceiverType.Tcp => LocalizationService.Instance[nameof(Messages.Tcp)],
             _ => LocalizationService.Instance[nameof(Messages.Udp)],
         };
+    }
+
+    public static string ToWeaponTypeDisplayText(string? weaponType)
+    {
+        if (Enum.TryParse(weaponType, true, out DisagDiscType parsed))
+        {
+            return ToDisplayText(parsed);
+        }
+
+        return string.IsNullOrWhiteSpace(weaponType) ? "–" : weaponType;
     }
 
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)

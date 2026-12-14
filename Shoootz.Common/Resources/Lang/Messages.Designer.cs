@@ -742,51 +742,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disc type.
-        /// </summary>
-        internal static string DiscType {
-            get {
-                return ResourceManager.GetString("DiscType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Air rifle.
-        /// </summary>
-        internal static string DiscTypeLongLG {
-            get {
-                return ResourceManager.GetString("DiscTypeLongLG", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Air rifle (rest).
-        /// </summary>
-        internal static string DiscTypeLongLGA {
-            get {
-                return ResourceManager.GetString("DiscTypeLongLGA", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Air pistol.
-        /// </summary>
-        internal static string DiscTypeLongLP {
-            get {
-                return ResourceManager.GetString("DiscTypeLongLP", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Air pistol (rest).
-        /// </summary>
-        internal static string DiscTypeLongLPA {
-            get {
-                return ResourceManager.GetString("DiscTypeLongLPA", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Distance.
         /// </summary>
         internal static string Distance {
@@ -1381,15 +1336,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Weapon type.
-        /// </summary>
-        internal static string ResultSheetDiscType {
-            get {
-                return ResourceManager.GetString("ResultSheetDiscType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Group size.
         /// </summary>
         internal static string ResultSheetGroupDiameter {
@@ -1566,6 +1512,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ResultSheetTotalTenths {
             get {
                 return ResourceManager.GetString("ResultSheetTotalTenths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weapon type.
+        /// </summary>
+        internal static string ResultSheetWeaponType {
+            get {
+                return ResourceManager.GetString("ResultSheetWeaponType", resourceCulture);
             }
         }
         
@@ -2268,6 +2223,42 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string WeaponType {
             get {
                 return ResourceManager.GetString("WeaponType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air rifle.
+        /// </summary>
+        internal static string WeaponTypeLongLG {
+            get {
+                return ResourceManager.GetString("WeaponTypeLongLG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air rifle (rest).
+        /// </summary>
+        internal static string WeaponTypeLongLGA {
+            get {
+                return ResourceManager.GetString("WeaponTypeLongLGA", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air pistol.
+        /// </summary>
+        internal static string WeaponTypeLongLP {
+            get {
+                return ResourceManager.GetString("WeaponTypeLongLP", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Air pistol (rest).
+        /// </summary>
+        internal static string WeaponTypeLongLPA {
+            get {
+                return ResourceManager.GetString("WeaponTypeLongLPA", resourceCulture);
             }
         }
     }
