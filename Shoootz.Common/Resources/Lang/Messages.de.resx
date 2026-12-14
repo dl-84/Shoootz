@@ -369,6 +369,9 @@
   <data name="DateTime" xml:space="preserve">
     <value>Zeitpunkt</value>
   </data>
+  <data name="Weapon" xml:space="preserve">
+    <value>Waffe</value>
+  </data>
   <data name="WeaponType" xml:space="preserve">
     <value>Waffenart</value>
   </data>
@@ -471,9 +474,6 @@
   </data>
   <data name="ShotSourceManualTooltip" xml:space="preserve">
     <value>Manuell eingetragen</value>
-  </data>
-  <data name="ShotEditedTooltip" xml:space="preserve">
-    <value>Nachträglich bearbeitet</value>
   </data>
   <data name="ShotIntegrityIssueMessage" xml:space="preserve">
     <value>Ein Schuss hat die Integritätsprüfung nicht bestanden. Der Wert wurde möglicherweise außerhalb der Anwendung manipuliert.</value>

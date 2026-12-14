@@ -85,7 +85,7 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
 
     public async Task LoadClubsAsync()
     {
-        Result<List<ClubModel>, StoreReadErrorModel> result = await storeService.GetClubsAsync();
+        Result<List<ClubModel>, StoreReadErrorModel> result = await TrackLoadingAsync(storeService.GetClubsAsync());
 
         result.Match(
             clubs =>

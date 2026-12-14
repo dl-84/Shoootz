@@ -28,9 +28,7 @@ internal partial class ShotDisciplineRowViewModel(
     public string DisciplineText =>
         disciplineName
         ?? LocalizationService.Instance[
-            Shots.All(shot => shot.Source == ShotSourceType.Manual)
-                ? nameof(Messages.ShotSourceManualTooltip)
-                : nameof(Messages.NoDiscipline)
+            Shots.All(shot => shot.IsManual) ? nameof(Messages.ShotSourceManualTooltip) : nameof(Messages.NoDiscipline)
         ];
 
     public bool IsFirstOfDay { get; init; }

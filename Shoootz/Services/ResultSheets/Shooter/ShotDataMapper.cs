@@ -28,15 +28,17 @@ internal static class ShotDataMapper
 
     internal static ShotModel BuildShot(Models.Shot.ShotModel shot, int number, TargetGeometryModel? geometry)
     {
-        bool isManual = shot.Source == ShotSourceType.Manual;
-        decimal? distance = !isManual && shot.Distance is { } measured ? Math.Round((decimal)measured, 1) : null;
+        decimal? distance =
+            shot.Source == ShotSourceType.Receiver && shot.Distance is { } measured
+                ? Math.Round((decimal)measured, 1)
+                : null;
         decimal tenths = Math.Round((decimal)shot.DecValue, 1);
 
         return new ShotModel
         {
             Distance = distance,
             IsInnerTen = IsInnerTen(tenths, distance, geometry),
-            IsManual = isManual,
+            IsManual = shot.IsManual,
             Number = number,
             Position = BuildPosition(shot),
             Tenths = tenths,

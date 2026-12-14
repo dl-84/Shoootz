@@ -51,7 +51,9 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
 
     public async Task ExecuteRefreshAsync()
     {
-        Result<VerifiedShotsModel, StoreReadErrorModel> result = await storeService.GetVerifiedShotsAsync();
+        Result<VerifiedShotsModel, StoreReadErrorModel> result = await TrackLoadingAsync(
+            storeService.GetVerifiedShotsAsync()
+        );
 
         result.Match(
             verifiedShots =>
@@ -129,7 +131,7 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
 
     private async Task LoadShotsAsync()
     {
-        Result<List<ShotModel>, StoreReadErrorModel> result = await storeService.GetShotsAsync();
+        Result<List<ShotModel>, StoreReadErrorModel> result = await TrackLoadingAsync(storeService.GetShotsAsync());
 
         result.Match(ShowShots, error => ErrorOccurred?.Invoke(error.Value.Message));
     }

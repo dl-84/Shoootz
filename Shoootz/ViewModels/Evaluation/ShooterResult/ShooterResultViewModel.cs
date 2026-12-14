@@ -67,7 +67,9 @@ internal partial class ShooterResultViewModel(IResultSheetService resultSheetSer
 
     public async Task LoadShootersAsync()
     {
-        Result<List<ShooterModel>, StoreReadErrorModel> result = await storeService.GetShootersAsync();
+        Result<List<ShooterModel>, StoreReadErrorModel> result = await TrackLoadingAsync(
+            storeService.GetShootersAsync()
+        );
 
         result.Match(
             shooters =>

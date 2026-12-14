@@ -1,7 +1,9 @@
 ﻿<UserControl x:Class="Shoootz.Views.Data.Clubs.ClubsView"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:controls="using:Shoootz.Views.Controls"
              xmlns:sab="using:Controls.SiteActionBar"
+             xmlns:services="using:Shoootz.Views.Services"
              xmlns:views="using:Shoootz.Views.Data.Clubs"
              xmlns:vm="using:Shoootz.ViewModels.Data.Clubs"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -40,16 +42,16 @@
                       ItemsSource="{Binding Clubs}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn CanUserSort="False"
-                                            Width="70">
+                                            Width="48">
                         <DataGridTemplateColumn.Header>
                             <CheckBox x:DataType="vm:ClubsViewModel"
                                       IsChecked="{Binding IsAllSelected}"
-                                      Margin="18,0,0,0" />
+                                      Margin="14,0,0,0" />
                         </DataGridTemplateColumn.Header>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ClubRowViewModel">
                                 <CheckBox IsChecked="{Binding IsSelected}"
-                                          Margin="24,0,0,0" />
+                                          Margin="22,0,0,0" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -70,7 +72,10 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ClubRowViewModel">
                                 <TextBlock Text="{Binding Club.Name}"
-                                           VerticalAlignment="Center" />
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip.Tip="{Binding Club.Name}"
+                                           VerticalAlignment="Center"
+                                           services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -89,7 +94,8 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn CanUserSort="False"
-                                            Width="18">
+                                            MinWidth="16"
+                                            Width="16">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ClubRowViewModel">
                                 <Panel />
@@ -99,5 +105,8 @@
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
+
+        <controls:TableLoadingLine Grid.Row="2"
+                                   IsVisible="{Binding IsLoading}" />
     </Grid>
 </UserControl>

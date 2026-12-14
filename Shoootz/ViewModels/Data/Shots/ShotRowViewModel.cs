@@ -10,9 +10,9 @@ internal partial class ShotRowViewModel(ShotModel shot) : ObservableObject
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
 
-    public bool IsSourceManual => Shot.Source == ShotSourceType.Manual;
+    public bool IsSourceManual => Shot.IsManual;
 
-    public bool IsSourceReceiver => Shot.Source == ShotSourceType.Receiver;
+    public bool IsSourceReceiver => !Shot.IsManual;
 
     public string ShooterName => $"{Shot.Shooter?.Lastname} {Shot.Shooter?.Firstname}";
 

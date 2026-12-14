@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Collections;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -19,12 +20,17 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
         Interval = TimeSpan.FromMilliseconds(FilterDelayMilliseconds),
     };
 
+    private int _runningLoads;
+
     protected ListFilterService()
     {
         _filterTimer.Tick += OnFilterTimerTick;
     }
 
     public bool HasSearchText => !string.IsNullOrEmpty(SearchText);
+
+    [ObservableProperty]
+    public partial bool IsLoading { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSearchText))]
@@ -43,6 +49,20 @@ internal abstract partial class ListFilterService<TItem> : ViewModelBase
         _allItems.Clear();
         _allItems.AddRange(items);
         ApplyFilter();
+    }
+
+    protected async Task<TResult> TrackLoadingAsync<TResult>(Task<TResult> load)
+    {
+        IsLoading = ++_runningLoads > 0;
+
+        try
+        {
+            return await load;
+        }
+        finally
+        {
+            IsLoading = --_runningLoads > 0;
+        }
     }
 
     private void ApplyFilter()

@@ -36,5 +36,7 @@
                                      RowDoubleTapped="OnShooterRowDoubleTapped"
                                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}" />
 
+        <controls:TableLoadingLine Grid.Row="2"
+                                   IsVisible="{Binding IsLoading}" />
     </Grid>
 </UserControl>

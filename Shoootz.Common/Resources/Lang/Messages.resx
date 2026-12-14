@@ -369,6 +369,9 @@
   <data name="DateTime" xml:space="preserve">
     <value>Timestamp</value>
   </data>
+  <data name="Weapon" xml:space="preserve">
+    <value>Weapon</value>
+  </data>
   <data name="WeaponType" xml:space="preserve">
     <value>Weapon type</value>
   </data>
@@ -471,9 +474,6 @@
   </data>
   <data name="ShotSourceManualTooltip" xml:space="preserve">
     <value>Entered manually</value>
-  </data>
-  <data name="ShotEditedTooltip" xml:space="preserve">
-    <value>Edited after it was recorded</value>
   </data>
   <data name="ShotIntegrityIssueMessage" xml:space="preserve">
     <value>One shot failed the integrity check. The value may have been tampered with outside the application.</value>

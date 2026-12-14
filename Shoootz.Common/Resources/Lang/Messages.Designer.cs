@@ -1948,15 +1948,6 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edited after it was recorded.
-        /// </summary>
-        internal static string ShotEditedTooltip {
-            get {
-                return ResourceManager.GetString("ShotEditedTooltip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to One shot failed the integrity check. The value may have been tampered with outside the application..
         /// </summary>
         internal static string ShotIntegrityIssueMessage {
@@ -2250,6 +2241,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string Validate {
             get {
                 return ResourceManager.GetString("Validate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weapon.
+        /// </summary>
+        internal static string Weapon {
+            get {
+                return ResourceManager.GetString("Weapon", resourceCulture);
             }
         }
         

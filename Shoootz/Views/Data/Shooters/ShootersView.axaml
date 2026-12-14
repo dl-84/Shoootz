@@ -34,5 +34,7 @@
                                      Items="{Binding Shooters}"
                                      RowDoubleTapped="OnShooterRowDoubleTapped" />
 
+        <controls:TableLoadingLine Grid.Row="2"
+                                   IsVisible="{Binding IsLoading}" />
     </Grid>
 </UserControl>

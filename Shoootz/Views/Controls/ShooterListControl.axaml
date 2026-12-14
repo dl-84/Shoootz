@@ -4,6 +4,7 @@
              xmlns:common="using:Shoootz.Common.Extensions"
              xmlns:controls="using:Shoootz.Views.Controls"
              xmlns:loc="using:Shoootz.Extensions"
+             xmlns:services="using:Shoootz.Views.Services"
              xmlns:vm="using:Shoootz.ViewModels.Data.Shooters"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
@@ -21,15 +22,15 @@
                   SelectedItem="{Binding #Root.SelectedItem, Mode=TwoWay}">
             <DataGrid.Columns>
                 <DataGridTemplateColumn CanUserSort="False"
-                                        Width="62">
+                                        Width="48">
                     <DataGridTemplateColumn.Header>
                         <CheckBox IsChecked="{Binding #Root.IsAllSelected, Mode=TwoWay}"
-                                  Margin="18,0,0,0"
+                                  Margin="14,0,0,0"
                                   IsVisible="{Binding #Root.IsMultiSelectVisible}" />
                     </DataGridTemplateColumn.Header>
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">
-                            <Panel Margin="24,0,0,0">
+                            <Panel Margin="22,0,0,0">
                                 <RadioButton IsChecked="{Binding $parent[DataGridRow].IsSelected, Mode=OneWay}"
                                              IsHitTestVisible="False"
                                              IsVisible="{Binding $parent[controls:ShooterListControl].IsSingleSelectVisible}" />
@@ -45,7 +46,10 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">
                             <TextBlock Text="{Binding Shooter.Lastname}"
-                                       VerticalAlignment="Center" />
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip.Tip="{Binding Shooter.Lastname}"
+                                       VerticalAlignment="Center"
+                                       services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -55,7 +59,10 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">
                             <TextBlock Text="{Binding Shooter.Firstname}"
-                                       VerticalAlignment="Center" />
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip.Tip="{Binding Shooter.Firstname}"
+                                       VerticalAlignment="Center"
+                                       services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -65,7 +72,10 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">
                             <TextBlock Text="{Binding Shooter.Club}"
-                                       VerticalAlignment="Center" />
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip.Tip="{Binding Shooter.Club}"
+                                       VerticalAlignment="Center"
+                                       services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
@@ -84,7 +94,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn SortMemberPath="Shooter.Gender"
-                                        Width="130">
+                                        Width="128">
                     <DataGridTemplateColumn.Header>
                         <TextBlock HorizontalAlignment="Center"
                                    Text="{common:Localization Gender}" />
@@ -98,7 +108,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn SortMemberPath="Shooter.ShotCount"
-                                        Width="90">
+                                        Width="80">
                     <DataGridTemplateColumn.Header>
                         <TextBlock HorizontalAlignment="Right"
                                    Text="{common:Localization Shots}" />
@@ -113,7 +123,8 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTemplateColumn CanUserSort="False"
-                                        Width="18">
+                                        MinWidth="16"
+                                        Width="16">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="vm:ShooterRowViewModel">
                             <Panel />

@@ -64,7 +64,7 @@ internal partial class ClubResultViewModel(IResultSheetService resultSheetServic
 
     public async Task LoadClubsAsync()
     {
-        Result<List<ClubModel>, StoreReadErrorModel> result = await storeService.GetClubsAsync();
+        Result<List<ClubModel>, StoreReadErrorModel> result = await TrackLoadingAsync(storeService.GetClubsAsync());
 
         result.Match(
             clubs => SetItems(clubs.Where(club => club.ShotCount > 0).Select(club => new ClubRowViewModel(club))),

@@ -1,7 +1,9 @@
 ﻿<UserControl x:Class="Shoootz.Views.Data.Shots.ShotsView"
              xmlns="https://github.com/avaloniaui"
              xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:controls="using:Shoootz.Views.Controls"
              xmlns:sab="using:Controls.SiteActionBar"
+             xmlns:services="using:Shoootz.Views.Services"
              xmlns:views="using:Shoootz.Views.Data.Shots"
              xmlns:vm="using:Shoootz.ViewModels.Data.Shots"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -39,27 +41,25 @@
                       ItemsSource="{Binding Shots}">
                 <DataGrid.Columns>
                     <DataGridTemplateColumn CanUserSort="False"
-                                            Width="70">
+                                            Width="48">
                         <DataGridTemplateColumn.Header>
                             <CheckBox x:DataType="vm:ShotsViewModel"
                                       IsChecked="{Binding IsAllSelected}"
-                                      Margin="18,0,0,0" />
+                                      Margin="14,0,0,0" />
                         </DataGridTemplateColumn.Header>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
                                 <CheckBox IsChecked="{Binding IsSelected}"
-                                          Margin="24,0,0,0" />
+                                          Margin="22,0,0,0" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn CanUserSort="False"
-                                            Width="64">
+                                            Width="32">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
-                                <StackPanel Margin="6,0"
-                                            Orientation="Horizontal"
-                                            Spacing="{DynamicResource SpacingXSmall}"
-                                            VerticalAlignment="Center">
+                                <Panel Margin="8,0"
+                                       VerticalAlignment="Center">
                                     <Viewbox Height="16"
                                              ToolTip.Tip="{common:Localization ShotSourceReceiverTooltip}"
                                              Width="16"
@@ -72,24 +72,45 @@
                                              IsVisible="{Binding IsSourceManual}">
                                         <Path Classes="shot-source-manual" />
                                     </Viewbox>
-                                    <Viewbox Height="16"
-                                             ToolTip.Tip="{common:Localization ShotEditedTooltip}"
-                                             Width="16"
-                                             IsVisible="{Binding Shot.IsEdited}">
-                                        <Path Classes="shot-edited" />
-                                    </Viewbox>
-                                </StackPanel>
+                                </Panel>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn Header="{common:Localization DateTime}"
                                             SortMemberPath="{x:Static views:ShotsView.DefaultSortPath}"
-                                            Width="200">
+                                            Width="Auto">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
-                                <TextBlock FontFeatures="+tnum"
-                                           Text="{Binding Shot.ShotDateTimeText}"
-                                           VerticalAlignment="Center" />
+                                <StackPanel HorizontalAlignment="Center"
+                                            Margin="8,0"
+                                            Orientation="Horizontal"
+                                            VerticalAlignment="Center">
+                                    <TextBlock FontFeatures="+tnum"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               Margin="0"
+                                               Text="{Binding Shot.ShotDateText}" />
+                                    <TextBlock FontWeight="Bold"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               Margin="6,0,5,0"
+                                               Text="·" />
+                                    <TextBlock FontFeatures="+tnum"
+                                               Foreground="{DynamicResource TextMutedBrush}"
+                                               Margin="0"
+                                               Text="{Binding Shot.ShotTimeText}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization Shooter}"
+                                            SortMemberPath="ShooterName"
+                                            Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ShotRowViewModel">
+                                <TextBlock Text="{Binding ShooterName}"
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip.Tip="{Binding ShooterName}"
+                                           VerticalAlignment="Center"
+                                           services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
@@ -100,25 +121,17 @@
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
                                 <TextBlock Text="{Binding CompetitionName}"
                                            TextTrimming="CharacterEllipsis"
-                                           VerticalAlignment="Center" />
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                    </DataGridTemplateColumn>
-                    <DataGridTemplateColumn Header="{common:Localization Shooter}"
-                                            SortMemberPath="ShooterName"
-                                            Width="*">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate x:DataType="vm:ShotRowViewModel">
-                                <TextBlock Text="{Binding ShooterName}"
-                                           VerticalAlignment="Center" />
+                                           ToolTip.Tip="{Binding CompetitionName}"
+                                           VerticalAlignment="Center"
+                                           services:TrimmedToolTipService.OnlyWhenTrimmed="True" />
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn SortMemberPath="Shot.DiscType"
-                                            Width="120">
+                                            Width="80">
                         <DataGridTemplateColumn.Header>
                             <TextBlock HorizontalAlignment="Center"
-                                       Text="{common:Localization WeaponType}" />
+                                       Text="{common:Localization Weapon}" />
                         </DataGridTemplateColumn.Header>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
@@ -129,7 +142,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn SortMemberPath="Shot.DecValue"
-                                            Width="100">
+                                            Width="80">
                         <DataGridTemplateColumn.Header>
                             <TextBlock HorizontalAlignment="Right"
                                        Text="{common:Localization Shot}" />
@@ -144,7 +157,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn SortMemberPath="Shot.Distance"
-                                            Width="100">
+                                            Width="80">
                         <DataGridTemplateColumn.Header>
                             <TextBlock HorizontalAlignment="Right"
                                        Text="{common:Localization Distance}" />
@@ -159,7 +172,8 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </DataGridTemplateColumn>
                     <DataGridTemplateColumn CanUserSort="False"
-                                            Width="18">
+                                            MinWidth="16"
+                                            Width="16">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate x:DataType="vm:ShotRowViewModel">
                                 <Panel />
@@ -169,5 +183,8 @@
                 </DataGrid.Columns>
             </DataGrid>
         </Border>
+
+        <controls:TableLoadingLine Grid.Row="2"
+                                   IsVisible="{Binding IsLoading}" />
     </Grid>
 </UserControl>
