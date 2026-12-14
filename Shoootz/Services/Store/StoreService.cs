@@ -206,6 +206,7 @@ internal class StoreService(
                     Name = club.Name,
                     Number = club.Number,
                     ShooterCount = club.Shooters.Count,
+                    ShotCount = club.Shooters.Sum(shooter => shooter.Shots.Count),
                 })
                 .ToListAsync()
                 .ConfigureAwait(false);
@@ -294,6 +295,21 @@ internal class StoreService(
                 .Shots.AsNoTracking()
                 .Include(shot => shot.Shooter)
                 .Include(shot => shot.Competition)
+                .ToListAsync()
+                .ConfigureAwait(false);
+
+            return entities.Select(MapToShotModel).ToList();
+        });
+
+    public Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsForClubAsync(int clubId) =>
+        ReadAsync<List<ShotModel>>(async context =>
+        {
+            List<ShotEntity> entities = await context
+                .Shots.AsNoTracking()
+                .Include(shot => shot.Shooter)
+                .Include(shot => shot.Competition)
+                .Where(shot => shot.Shooter!.ClubId == clubId)
+                .OrderBy(shot => shot.ShotDateTime)
                 .ToListAsync()
                 .ConfigureAwait(false);
 

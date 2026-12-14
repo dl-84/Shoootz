@@ -8,5 +8,7 @@ namespace Shoootz.Services.ResultSheets;
 
 internal interface IResultSheetService
 {
+    Task<ResultSheetDocumentModel?> CreateClubResultSheetAsync(string clubName, IEnumerable<ShotModel> shots);
+
     Task<ResultSheetDocumentModel?> CreateShooterResultSheetAsync(ShooterModel shooter, IEnumerable<ShotModel> shots);
 }

@@ -9,4 +9,6 @@ internal class ClubModel
     public string? Number { get; set; }
 
     public int ShooterCount { get; set; }
+
+    public int ShotCount { get; set; }
 }

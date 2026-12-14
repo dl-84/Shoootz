@@ -712,6 +712,21 @@
   <data name="ResultSheetTotalTenths" xml:space="preserve">
     <value>Total (tenths)</value>
   </data>
+  <data name="ClubResult" xml:space="preserve">
+    <value>Club</value>
+  </data>
+  <data name="NoCompetition" xml:space="preserve">
+    <value>No competition</value>
+  </data>
+  <data name="ResultSheetBestDistance" xml:space="preserve">
+    <value>Best distance</value>
+  </data>
+  <data name="ResultSheetPlace" xml:space="preserve">
+    <value>Place</value>
+  </data>
+  <data name="ResultSheetSeries" xml:space="preserve">
+    <value>Series</value>
+  </data>
   <data name="SelectShots" xml:space="preserve">
     <value>Select shots</value>
   </data>

@@ -319,6 +319,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Club.
+        /// </summary>
+        internal static string ClubResult {
+            get {
+                return ResourceManager.GetString("ClubResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clubs.
         /// </summary>
         internal static string Clubs {
@@ -1147,6 +1156,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No competition.
+        /// </summary>
+        internal static string NoCompetition {
+            get {
+                return ResourceManager.GetString("NoCompetition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No discipline.
         /// </summary>
         internal static string NoDiscipline {
@@ -1354,6 +1372,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Best distance.
+        /// </summary>
+        internal static string ResultSheetBestDistance {
+            get {
+                return ResourceManager.GetString("ResultSheetBestDistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Best shot.
         /// </summary>
         internal static string ResultSheetBestShot {
@@ -1489,6 +1516,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Place.
+        /// </summary>
+        internal static string ResultSheetPlace {
+            get {
+                return ResourceManager.GetString("ResultSheetPlace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to right.
         /// </summary>
         internal static string ResultSheetRight {
@@ -1503,6 +1539,15 @@ namespace Shoootz.Common.Resources.Lang {
         internal static string ResultSheetRings {
             get {
                 return ResourceManager.GetString("ResultSheetRings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Series.
+        /// </summary>
+        internal static string ResultSheetSeries {
+            get {
+                return ResourceManager.GetString("ResultSheetSeries", resourceCulture);
             }
         }
         

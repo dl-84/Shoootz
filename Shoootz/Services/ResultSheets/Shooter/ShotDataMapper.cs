@@ -26,6 +26,24 @@ internal static class ShotDataMapper
         ];
     }
 
+    internal static ShotModel BuildShot(Models.Shot.ShotModel shot, int number, TargetGeometryModel? geometry)
+    {
+        bool isManual = shot.Source == ShotSourceType.Manual;
+        decimal? distance = !isManual && shot.Distance is { } measured ? Math.Round((decimal)measured, 1) : null;
+        decimal tenths = Math.Round((decimal)shot.DecValue, 1);
+
+        return new ShotModel
+        {
+            Distance = distance,
+            IsInnerTen = IsInnerTen(tenths, distance, geometry),
+            IsManual = isManual,
+            Number = number,
+            Position = BuildPosition(shot),
+            Tenths = tenths,
+            Time = shot.ShotDateTime,
+        };
+    }
+
     private static ShotPositionModel? BuildPosition(Models.Shot.ShotModel shot)
     {
         if (shot.Source != ShotSourceType.Receiver || shot.Distance is not { } distance)
@@ -61,24 +79,6 @@ internal static class ShotDataMapper
             Series = series,
             Shooter = shooter,
             TargetGeometry = geometry,
-        };
-    }
-
-    private static ShotModel BuildShot(Models.Shot.ShotModel shot, int number, TargetGeometryModel? geometry)
-    {
-        bool isManual = shot.Source == ShotSourceType.Manual;
-        decimal? distance = !isManual && shot.Distance is { } measured ? Math.Round((decimal)measured, 1) : null;
-        decimal tenths = Math.Round((decimal)shot.DecValue, 1);
-
-        return new ShotModel
-        {
-            Distance = distance,
-            IsInnerTen = IsInnerTen(tenths, distance, geometry),
-            IsManual = isManual,
-            Number = number,
-            Position = BuildPosition(shot),
-            Tenths = tenths,
-            Time = shot.ShotDateTime,
         };
     }
 

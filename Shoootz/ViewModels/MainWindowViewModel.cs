@@ -18,6 +18,7 @@ using Shoootz.Store.Services;
 using Shoootz.ViewModels.Data.Clubs;
 using Shoootz.ViewModels.Data.Shooters;
 using Shoootz.ViewModels.Data.Shots;
+using Shoootz.ViewModels.Evaluation.ClubResult;
 using Shoootz.ViewModels.Evaluation.ShooterResult;
 using Shoootz.ViewModels.Info;
 using Shoootz.ViewModels.Settings;
@@ -179,6 +180,7 @@ internal partial class MainWindowViewModel : MainWindowViewModelBase<NavigationP
         {
             NavigationPageType.About => ActivatorUtilities.CreateInstance<AboutViewModel>(_serviceProvider),
             NavigationPageType.App => ActivatorUtilities.CreateInstance<AppSettingsViewModel>(_serviceProvider),
+            NavigationPageType.ClubResult => ActivatorUtilities.CreateInstance<ClubResultViewModel>(_serviceProvider),
             NavigationPageType.Clubs => ActivatorUtilities.CreateInstance<ClubsViewModel>(_serviceProvider),
             NavigationPageType.Groups => ActivatorUtilities.CreateInstance<GroupsViewModel>(_serviceProvider),
             NavigationPageType.Monitoring => ActivatorUtilities.CreateInstance<MonitoringViewModel>(_serviceProvider),

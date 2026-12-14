@@ -43,6 +43,8 @@ internal interface IStoreService
 
     Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsAsync();
 
+    Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsForClubAsync(int clubId);
+
     Task<Result<List<ShotModel>, StoreReadErrorModel>> GetShotsForShooterAsync(string shooterId);
 
     Task<Result<VerifiedShotsModel, StoreReadErrorModel>> GetVerifiedShotsAsync();

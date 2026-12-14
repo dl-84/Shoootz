@@ -4,6 +4,7 @@ internal enum NavigationPageType
 {
     About,
     App,
+    ClubResult,
     Clubs,
     Groups,
     Monitoring,

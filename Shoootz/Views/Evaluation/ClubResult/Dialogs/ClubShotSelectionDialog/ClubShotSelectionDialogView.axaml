@@ -1,0 +1,95 @@
+<UserControl x:Class="Shoootz.Views.Evaluation.ClubResult.Dialogs.ClubShotSelectionDialog.ClubShotSelectionDialogView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:vm="using:Shoootz.ViewModels.Evaluation.ClubResult.Dialogs.ClubShotSelectionDialog"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vm:ClubShotSelectionDialogViewModel">
+
+    <UserControl.Styles>
+        <Style Selector="Border.competition-row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Height" Value="32" />
+        </Style>
+        <Style Selector="Border.competition-row:pointerover Border.competition-hover">
+            <Setter Property="Background" Value="{DynamicResource AppBackgroundTintBrush}" />
+        </Style>
+        <Style Selector="CheckBox.competition-check">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Grid.IsSharedSizeScope="True"
+          RowDefinitions="Auto,*">
+        <Border BorderBrush="{DynamicResource BorderTableBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="8,4">
+            <Grid ColumnSpacing="{DynamicResource SpacingMedium}"
+                  Height="32">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition SharedSizeGroup="Date"
+                                      Width="Auto" />
+                    <ColumnDefinition SharedSizeGroup="Check"
+                                      Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Classes="table-header"
+                           Text="{common:Localization Date}"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2"
+                           Classes="table-header"
+                           Text="{common:Localization Competition}"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+        <ScrollViewer x:Name="DaysScrollViewer"
+                      Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding Days}"
+                          Margin="8,8,8,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CompetitionDayGroupViewModel">
+                        <ItemsControl ItemsSource="{Binding Competitions}"
+                                      Margin="0,0,0,16">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CompetitionRowViewModel">
+                                    <Border Classes="competition-row">
+                                        <Grid ColumnSpacing="{DynamicResource SpacingMedium}">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition SharedSizeGroup="Date"
+                                                                  Width="Auto" />
+                                                <ColumnDefinition SharedSizeGroup="Check"
+                                                                  Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="1"
+                                                    Grid.ColumnSpan="2"
+                                                    Classes="competition-hover"
+                                                    CornerRadius="4"
+                                                    IsHitTestVisible="False"
+                                                    Margin="-8,0" />
+                                            <TextBlock FontFeatures="+tnum"
+                                                       Text="{Binding DateText}"
+                                                       VerticalAlignment="Center"
+                                                       IsVisible="{Binding IsFirstOfDay}" />
+                                            <CheckBox Grid.Column="1"
+                                                      Classes="competition-check"
+                                                      IsChecked="{Binding IsSelected, Mode=OneWay}"
+                                                      IsHitTestVisible="False"
+                                                      IsTabStop="False"
+                                                      VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding CompetitionText}"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

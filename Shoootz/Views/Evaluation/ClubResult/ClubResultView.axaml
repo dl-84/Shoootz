@@ -1,0 +1,115 @@
+<UserControl x:Class="Shoootz.Views.Evaluation.ClubResult.ClubResultView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:common="using:Shoootz.Common.Extensions"
+             xmlns:conv="using:Avalonia.Data.Converters"
+             xmlns:sab="using:Controls.SiteActionBar"
+             xmlns:views="using:Shoootz.Views.Evaluation.ClubResult"
+             xmlns:vm="using:Shoootz.ViewModels.Data.Clubs"
+             xmlns:vmResult="using:Shoootz.ViewModels.Evaluation.ClubResult"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:DataType="vmResult:ClubResultViewModel">
+
+    <Grid Classes="page-content"
+          RowDefinitions="Auto,Auto,*">
+
+        <TextBlock Classes="h3"
+                   Margin="0,0,0,16"
+                   Text="{common:Localization ClubResult}" />
+
+        <sab:SiteActionBarControl Grid.Row="1"
+                                  IsAddVisible="False"
+                                  IsDeleteVisible="False"
+                                  IsEditVisible="False"
+                                  IsSecondaryActionEnabled="{Binding SelectedRow, Converter={x:Static conv:ObjectConverters.IsNotNull}}"
+                                  IsSecondaryActionVisible="True"
+                                  Margin="0,0,0,16"
+                                  SearchPlaceholder="{common:Localization Search}"
+                                  SearchText="{Binding SearchText}"
+                                  SecondaryActionIcon="{DynamicResource ChartLineOutlineIcon}"
+                                  SecondaryActionRequested="OnPrintResultIconPressed"
+                                  SecondaryActionText="{common:Localization Evaluate}" />
+
+        <Border Grid.Row="2"
+                Classes="card"
+                ClipToBounds="True"
+                Padding="0">
+            <DataGrid x:Name="ClubsDataGrid"
+                      HeadersVisibility="Column"
+                      IsReadOnly="True"
+                      ItemsSource="{Binding Clubs}"
+                      SelectedItem="{Binding SelectedRow, Mode=TwoWay}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn CanUserSort="False"
+                                            Width="62">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <RadioButton IsChecked="{Binding $parent[DataGridRow].IsSelected, Mode=OneWay}"
+                                             IsHitTestVisible="False"
+                                             Margin="24,0,0,0" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization ClubNumber}"
+                                            SortMemberPath="Club.Number"
+                                            Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock FontFeatures="+tnum"
+                                           Text="{Binding Club.Number}"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="{common:Localization Name}"
+                                            SortMemberPath="{x:Static views:ClubResultView.DefaultSortPath}"
+                                            Width="*">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock Text="{Binding Club.Name}"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn SortMemberPath="Club.ShooterCount"
+                                            Width="110">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock HorizontalAlignment="Right"
+                                       Text="{common:Localization Shooters}" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock FontFeatures="+tnum"
+                                           Text="{Binding Club.ShooterCount}"
+                                           TextAlignment="Right"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn SortMemberPath="Club.ShotCount"
+                                            Width="90">
+                        <DataGridTemplateColumn.Header>
+                            <TextBlock HorizontalAlignment="Right"
+                                       Text="{common:Localization Shots}" />
+                        </DataGridTemplateColumn.Header>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <TextBlock FontFeatures="+tnum"
+                                           Text="{Binding Club.ShotCount}"
+                                           TextAlignment="Right"
+                                           VerticalAlignment="Center" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn CanUserSort="False"
+                                            Width="18">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate x:DataType="vm:ClubRowViewModel">
+                                <Panel />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>
