@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Controls.ContentDialog;
+using Controls.SiteActionBar;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -72,6 +73,14 @@ public partial class ShootersView : UserControl
     private void OnErrorOccurred(string message)
     {
         _ = DialogService.ShowErrorDialogAsync(this, message);
+    }
+
+    private void OnRefreshIconPressed(object? sender, RefreshStartedEventArgs e)
+    {
+        if (DataContext is ShootersViewModel viewModel)
+        {
+            e.Loading = viewModel.LoadShootersAsync();
+        }
     }
 
     private void OnShooterRowDoubleTapped(object? sender, ShooterModel shooter)

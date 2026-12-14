@@ -26,6 +26,8 @@
                                   IsSecondaryActionEnabled="{Binding IsAnyShooterSelected}"
                                   IsSecondaryActionVisible="True"
                                   Margin="0,0,0,16"
+                                  RefreshRequested="OnRefreshIconPressed"
+                                  RefreshTooltip="{common:Localization Refresh}"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}"
                                   SecondaryActionIcon="{DynamicResource UsersOutlineIcon}"

@@ -6,6 +6,7 @@ using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
 using Controls.ContentDialog;
+using Controls.SiteActionBar;
 using Controls.Viewer;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
@@ -50,6 +51,14 @@ public partial class ShooterResultView : UserControl
         if (DataContext is ShooterResultViewModel { SelectedRow: { } row } viewModel)
         {
             _ = OpenShooterResultDialogAsync(viewModel, row);
+        }
+    }
+
+    private void OnRefreshIconPressed(object? sender, RefreshStartedEventArgs e)
+    {
+        if (DataContext is ShooterResultViewModel viewModel)
+        {
+            e.Loading = viewModel.LoadShootersAsync();
         }
     }
 

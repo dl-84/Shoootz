@@ -99,6 +99,7 @@ internal partial class ClubsViewModel(IStoreService storeService) : ListFilterSe
 
                 SetItems(rows);
                 IsAllSelected = false;
+                NotifySelectionChanged();
             },
             error => ErrorOccurred?.Invoke(error.Value.Message)
         );

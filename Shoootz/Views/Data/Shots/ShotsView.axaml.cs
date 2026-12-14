@@ -10,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
+using Controls.SiteActionBar;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -97,11 +98,11 @@ public partial class ShotsView : UserControl
         _ = DialogService.ShowErrorDialogAsync(this, message);
     }
 
-    private void OnRefreshIconPressed(object? sender, EventArgs e)
+    private void OnRefreshIconPressed(object? sender, RefreshStartedEventArgs e)
     {
         if (DataContext is ShotsViewModel viewModel)
         {
-            _ = viewModel.ExecuteRefreshAsync();
+            e.Loading = viewModel.ExecuteRefreshAsync();
         }
     }
 

@@ -10,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
+using Controls.SiteActionBar;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
 using Shoootz.Common.Services.Dialog;
@@ -85,6 +86,14 @@ public partial class ClubsView : UserControl
     private void OnErrorOccurred(string message)
     {
         _ = DialogService.ShowErrorDialogAsync(this, message);
+    }
+
+    private void OnRefreshIconPressed(object? sender, RefreshStartedEventArgs e)
+    {
+        if (DataContext is ClubsViewModel viewModel)
+        {
+            e.Loading = viewModel.LoadClubsAsync();
+        }
     }
 
     private void OnRowPointerPressed(object? sender, PointerPressedEventArgs e)

@@ -23,10 +23,9 @@
                                   EditText="{common:Localization Edit}"
                                   IsActionEnabled="{Binding IsAnyShotSelected}"
                                   IsEditEnabled="{Binding IsExactlyOneShotSelected}"
-                                  IsRefreshVisible="True"
                                   Margin="0,0,0,16"
                                   RefreshRequested="OnRefreshIconPressed"
-                                  RefreshText="{common:Localization Refresh}"
+                                  RefreshTooltip="{common:Localization Refresh}"
                                   SearchPlaceholder="{common:Localization Search}"
                                   SearchText="{Binding SearchText}" />
 

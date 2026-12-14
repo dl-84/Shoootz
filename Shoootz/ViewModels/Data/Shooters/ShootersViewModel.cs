@@ -107,6 +107,7 @@ internal partial class ShootersViewModel(IStoreService storeService) : Services.
 
                 SetItems(rows);
                 IsAllSelected = false;
+                NotifySelectionChanged();
             },
             error => ErrorOccurred?.Invoke(error.Value.Message)
         );

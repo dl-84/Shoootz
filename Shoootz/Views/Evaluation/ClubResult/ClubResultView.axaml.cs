@@ -10,6 +10,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.VisualTree;
 using Controls.ContentDialog;
+using Controls.SiteActionBar;
 using Controls.Viewer;
 using Shoootz.Common.Constants;
 using Shoootz.Common.Resources.Lang;
@@ -66,6 +67,14 @@ public partial class ClubResultView : UserControl
         if (DataContext is ClubResultViewModel { SelectedRow: { } row } viewModel)
         {
             _ = OpenClubResultDialogAsync(viewModel, row.Club);
+        }
+    }
+
+    private void OnRefreshIconPressed(object? sender, RefreshStartedEventArgs e)
+    {
+        if (DataContext is ClubResultViewModel viewModel)
+        {
+            e.Loading = viewModel.LoadClubsAsync();
         }
     }
 

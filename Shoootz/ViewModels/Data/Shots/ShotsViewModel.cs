@@ -186,5 +186,6 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
 
         SetItems(rows);
         IsAllSelected = false;
+        NotifySelectionChanged();
     }
 }
