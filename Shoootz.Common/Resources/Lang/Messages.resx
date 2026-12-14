@@ -463,6 +463,9 @@
   <data name="EditShotTitle" xml:space="preserve">
     <value>Edit shot</value>
   </data>
+  <data name="EditShotsTitle" xml:space="preserve">
+    <value>Edit shots</value>
+  </data>
   <data name="ShotValueInvalidMessage" xml:space="preserve">
     <value>Please enter a valid shot value (0-10.9).</value>
   </data>

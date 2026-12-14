@@ -33,7 +33,7 @@ internal interface IStoreService
 
     Task<Result<Unit, StoreSaveErrorModel>> DeleteShotsAsync(IReadOnlyCollection<int> ids);
 
-    Task<Result<Unit, StoreSaveErrorModel>> EditShotAsync(ShotModel shot);
+    Task<Result<Unit, StoreSaveErrorModel>> EditShotsAsync(IReadOnlyCollection<ShotModel> shots);
 
     Task<Result<List<ClubModel>, StoreReadErrorModel>> GetClubsAsync();
 

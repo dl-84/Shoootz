@@ -841,6 +841,15 @@ namespace Shoootz.Common.Resources.Lang {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit shots.
+        /// </summary>
+        internal static string EditShotsTitle {
+            get {
+                return ResourceManager.GetString("EditShotsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit shot.
         /// </summary>
         internal static string EditShotTitle {

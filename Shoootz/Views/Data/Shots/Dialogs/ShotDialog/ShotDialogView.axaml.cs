@@ -15,10 +15,10 @@ using Shoootz.Models.Shot;
 using Shoootz.Services.ManualShots;
 using Shoootz.Views.Extensions;
 
-namespace Shoootz.Views.Data.Shots.Dialogs.ShotAddDialog;
+namespace Shoootz.Views.Data.Shots.Dialogs.ShotDialog;
 
 /// <inheritdoc/>
-public partial class ShotAddDialogView : UserControl
+public partial class ShotDialogView : UserControl
 {
     private readonly TextBox[] _distanceFields;
 
@@ -26,7 +26,9 @@ public partial class ShotAddDialogView : UserControl
 
     private readonly TextBox[] _shotFields;
 
-    public ShotAddDialogView()
+    private List<ShotModel> _editedShots = [];
+
+    public ShotDialogView()
     {
         InitializeComponent();
 
@@ -52,7 +54,14 @@ public partial class ShotAddDialogView : UserControl
             _shotFields[index].TextChanged += OnFieldTextChanged;
         }
 
-        foreach (TextBox entryField in _distanceFields.Concat(_seriesFields).Concat(_shotFields))
+        EditDistanceField.AddHandler(TextInputEvent, OnDistanceTextInput, RoutingStrategies.Tunnel);
+        EditShotField.AddHandler(TextInputEvent, OnShotTextInput, RoutingStrategies.Tunnel);
+        EditDistanceField.TextChanged += OnFieldTextChanged;
+        EditShotField.TextChanged += OnFieldTextChanged;
+
+        TextBox[] editFields = [EditDistanceField, EditShotField];
+
+        foreach (TextBox entryField in _distanceFields.Concat(editFields).Concat(_seriesFields).Concat(_shotFields))
         {
             entryField.ContextFlyout = null;
             entryField.AddHandler(TextBox.PastingFromClipboardEvent, OnPastingFromClipboard);
@@ -66,7 +75,6 @@ public partial class ShotAddDialogView : UserControl
             DisagDiscType.LPA,
         };
         DiscTypeComboBox.SelectedItem = DisagDiscType.LG;
-        ShotDatePicker.SelectedDate = DateTime.Today;
         TimeField.Time = TimeOnly.FromDateTime(DateTime.Now);
 
         Loaded += OnLoaded;
@@ -83,21 +91,17 @@ public partial class ShotAddDialogView : UserControl
 
     internal event EventHandler? ValidityChanged;
 
-    internal bool IsValid =>
-        ShooterComboBox.SelectedItem is ShooterModel
-        && CompetitionComboBox.SelectedItem is CompetitionModel
-        && DiscTypeComboBox.SelectedItem is DisagDiscType
-        && IsDateTimeValid
-        && (
-            SingleShotRadioButton.IsChecked == true
-                ? HasShots && GetInvalidShotIndex() < 0
-                : HasSeries && GetInvalidSeriesIndex() < 0
-        );
+    internal bool IsValid => _editedShots.Count > 0 ? IsEditValid : IsAddValid;
 
     internal string? ValidationMessage
     {
         get
         {
+            if (_editedShots.Count > 0)
+            {
+                return EditValidationMessage;
+            }
+
             bool isSingleShot = SingleShotRadioButton.IsChecked == true;
             int invalidIndex = isSingleShot ? GetInvalidShotIndex() : GetInvalidSeriesIndex();
 
@@ -116,11 +120,103 @@ public partial class ShotAddDialogView : UserControl
         }
     }
 
+    private string? EditValidationMessage
+    {
+        get
+        {
+            if (!IsSingleEdit)
+            {
+                return null;
+            }
+
+            if (!DecimalFieldInputExtension.IsValid(EditShotField.Text, ShotModel.MaxDecValue))
+            {
+                return LocalizationService.Instance[nameof(Messages.ShotValueInvalidMessage)];
+            }
+
+            return IsEditedDistanceValid ? null : LocalizationService.Instance[nameof(Messages.DistanceInvalidMessage)];
+        }
+    }
+
     private bool HasSeries => _seriesFields.Any(seriesField => !string.IsNullOrWhiteSpace(seriesField.Text));
 
     private bool HasShots => _shotFields.Any(shotField => !string.IsNullOrWhiteSpace(shotField.Text));
 
+    private bool IsAddValid =>
+        ShooterComboBox.SelectedItem is ShooterModel
+        && CompetitionComboBox.SelectedItem is CompetitionModel
+        && DiscTypeComboBox.SelectedItem is DisagDiscType
+        && IsDateTimeValid
+        && (
+            SingleShotRadioButton.IsChecked == true
+                ? HasShots && GetInvalidShotIndex() < 0
+                : HasSeries && GetInvalidSeriesIndex() < 0
+        );
+
     private bool IsDateTimeValid => TryGetShotDateTime(out DateTime shotDateTime) && shotDateTime <= DateTime.Now;
+
+    private bool IsEditedDistanceValid =>
+        (_editedShots[0].Source == ShotSourceType.Manual && string.IsNullOrWhiteSpace(EditDistanceField.Text))
+        || DecimalFieldInputExtension.IsValid(EditDistanceField.Text, ShotModel.MaxDistance);
+
+    private bool IsEditValid
+    {
+        get
+        {
+            if (_editedShots.Any(shot => BuildDateTime(shot) > DateTime.Now))
+            {
+                return false;
+            }
+
+            if (!IsSingleEdit)
+            {
+                return true;
+            }
+
+            return (ShooterComboBox.SelectedItem is ShooterModel || _editedShots[0].Shooter is null)
+                && CompetitionComboBox.SelectedItem is CompetitionModel
+                && ShotDatePicker.SelectedDate is not null
+                && TimeField.Time is not null
+                && DecimalFieldInputExtension.IsValid(EditShotField.Text, ShotModel.MaxDecValue)
+                && IsEditedDistanceValid;
+        }
+    }
+
+    private bool IsSingleEdit => _editedShots.Count == 1;
+
+    internal List<ShotModel> BuildChangedShots()
+    {
+        List<ShotModel> changedShots = [];
+
+        foreach (ShotModel shot in _editedShots)
+        {
+            ShotModel changed = new()
+            {
+                Competition = CompetitionComboBox.SelectedItem as CompetitionModel ?? shot.Competition,
+                DecValue = IsSingleEdit ? ReadValue(EditShotField.Text, shot.DecValue) ?? shot.DecValue : shot.DecValue,
+                DiscType = (DiscTypeComboBox.SelectedItem as DisagDiscType?)?.ToString() ?? shot.DiscType,
+                Distance = IsSingleEdit ? ReadValue(EditDistanceField.Text, shot.Distance) : shot.Distance,
+                Id = shot.Id,
+                ShotDateTime = BuildDateTime(shot),
+                Shooter = ShooterComboBox.SelectedItem as ShooterModel ?? shot.Shooter,
+            };
+
+            if (
+                changed.Competition?.Competition != shot.Competition?.Competition
+                || changed.Competition?.Discipline != shot.Competition?.Discipline
+                || !changed.DecValue.Equals(shot.DecValue)
+                || changed.DiscType != shot.DiscType
+                || !Nullable.Equals(changed.Distance, shot.Distance)
+                || changed.ShotDateTime != shot.ShotDateTime
+                || changed.Shooter?.Id != shot.Shooter?.Id
+            )
+            {
+                changedShots.Add(changed);
+            }
+        }
+
+        return changedShots;
+    }
 
     internal List<ShotModel> BuildShots()
     {
@@ -176,6 +272,56 @@ public partial class ShotAddDialogView : UserControl
         return shots;
     }
 
+    internal void LoadShots(List<ShotModel> shots)
+    {
+        _editedShots = shots;
+        ShotModel first = shots[0];
+
+        ShooterComboBox.SelectedItem = shots.All(shot => shot.Shooter?.Id == first.Shooter?.Id)
+            ? ShooterComboBox.Items.OfType<ShooterModel>().FirstOrDefault(shooter => shooter.Id == first.Shooter?.Id)
+            : null;
+        CompetitionComboBox.SelectedItem = shots.All(shot =>
+            shot.Competition?.DisplayName == first.Competition?.DisplayName
+        )
+            ? CompetitionComboBox
+                .Items.OfType<CompetitionModel>()
+                .FirstOrDefault(competition =>
+                    competition.Competition == first.Competition?.Competition
+                    && competition.Discipline == first.Competition?.Discipline
+                )
+            : null;
+        DiscTypeComboBox.SelectedItem =
+            shots.All(shot => shot.DiscType == first.DiscType)
+            && Enum.TryParse(first.DiscType, out DisagDiscType discType)
+                ? discType
+                : null;
+        ShotDatePicker.SelectedDate = shots.All(shot => shot.ShotDateTime.Date == first.ShotDateTime.Date)
+            ? first.ShotDateTime.Date
+            : null;
+
+        SeriesDivider.IsVisible = false;
+        SeriesRow.IsVisible = false;
+
+        SingleShotDivider.IsVisible = false;
+        SingleShotRow.IsVisible = false;
+
+        TimeField.IsEnabled = IsSingleEdit;
+        TimeField.Time = shots.All(shot =>
+            shot.ShotDateTime.Hour == first.ShotDateTime.Hour && shot.ShotDateTime.Minute == first.ShotDateTime.Minute
+        )
+            ? new TimeOnly(first.ShotDateTime.Hour, first.ShotDateTime.Minute)
+            : null;
+
+        if (!IsSingleEdit)
+        {
+            return;
+        }
+
+        EditShotPanel.IsVisible = true;
+        EditShotField.Text = DecimalFieldInputExtension.Format(first.DecValue);
+        EditDistanceField.Text = first.Distance is { } distance ? DecimalFieldInputExtension.Format(distance) : null;
+    }
+
     internal void SetCompetitionOptions(List<CompetitionModel> competitions)
     {
         CompetitionComboBox.ItemsSource = competitions;
@@ -218,6 +364,39 @@ public partial class ShotAddDialogView : UserControl
         {
             DecimalFieldInputExtension.Filter(textBox, e, ShotModel.MaxDecValue);
         }
+    }
+
+    private static double? ReadValue(string? text, double? original)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return null;
+        }
+
+        bool isUntouched = original is { } value && text == DecimalFieldInputExtension.Format(value);
+
+        return isUntouched ? original : DecimalFieldInputExtension.Parse(text);
+    }
+
+    private DateTime BuildDateTime(ShotModel shot)
+    {
+        if (ShotDatePicker.SelectedDate is not { } date)
+        {
+            return shot.ShotDateTime;
+        }
+
+        DateTime original = shot.ShotDateTime;
+        TimeSpan time = original.TimeOfDay;
+
+        if (IsSingleEdit && TimeField.Time is { } entered)
+        {
+            if (entered.Hour != original.Hour || entered.Minute != original.Minute)
+            {
+                time = new TimeSpan(0, entered.Hour, entered.Minute, original.Second, original.Millisecond);
+            }
+        }
+
+        return DateTime.SpecifyKind(date.Date + time, original.Kind);
     }
 
     private int GetInvalidSeriesIndex()
@@ -292,6 +471,11 @@ public partial class ShotAddDialogView : UserControl
 
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
+        if (_editedShots.Count == 0)
+        {
+            ShotDatePicker.SelectedDate ??= DateTime.Today;
+        }
+
         ShooterComboBox.Focus(NavigationMethod.Tab);
     }
 

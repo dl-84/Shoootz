@@ -166,31 +166,44 @@ internal class StoreService(
             return Unit.Value;
         });
 
-    public Task<Result<Unit, StoreSaveErrorModel>> EditShotAsync(ShotModel shot) =>
+    public Task<Result<Unit, StoreSaveErrorModel>> EditShotsAsync(IReadOnlyCollection<ShotModel> shots) =>
         SaveAsync(async context =>
         {
-            ShotEntity? entity = await context
-                .Shots.Include(shotEntity => shotEntity.Competition)
-                .Include(shotEntity => shotEntity.Shooter)
-                .FirstOrDefaultAsync(shotEntity => shotEntity.Id == shot.Id)
-                .ConfigureAwait(false);
-
-            if (entity is null)
+            foreach (ShotModel shot in shots)
             {
-                return new Error<StoreSaveErrorModel>(
-                    new StoreSaveErrorModel
-                    {
-                        Message = string.Format(LocalizationService.Instance[nameof(Messages.ShotNotFound)], shot.Id),
-                    }
-                );
+                ShotEntity? entity = await context
+                    .Shots.Include(shotEntity => shotEntity.Competition)
+                    .Include(shotEntity => shotEntity.Shooter)
+                    .FirstOrDefaultAsync(shotEntity => shotEntity.Id == shot.Id)
+                    .ConfigureAwait(false);
+
+                if (entity is null)
+                {
+                    return new Error<StoreSaveErrorModel>(
+                        new StoreSaveErrorModel
+                        {
+                            Message = string.Format(
+                                LocalizationService.Instance[nameof(Messages.ShotNotFound)],
+                                shot.Id
+                            ),
+                        }
+                    );
+                }
+
+                entity.Competition = await FindOrCreateCompetitionAsync(context, shot.Competition)
+                    .ConfigureAwait(false);
+                entity.DecValue = shot.DecValue;
+                entity.DiscType = shot.DiscType;
+                entity.Distance = shot.Distance;
+                entity.IsEdited = true;
+                entity.ShotDateTime = shot.ShotDateTime;
+                entity.Shooter = shot.Shooter is null
+                    ? null
+                    : await context.Shooters.FindAsync(shot.Shooter.Id).ConfigureAwait(false);
+
+                await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
             }
 
-            entity.DecValue = shot.DecValue;
-            entity.Distance = shot.Distance;
-            entity.IsEdited = true;
-            entity.Competition = await FindOrCreateCompetitionAsync(context, shot.Competition).ConfigureAwait(false);
-
-            await shotChecksumService.StoreAsync(context, entity).ConfigureAwait(false);
             await context.SaveChangesAsync().ConfigureAwait(false);
 
             return Unit.Value;

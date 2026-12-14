@@ -19,8 +19,7 @@ using Shoootz.Models.Error;
 using Shoootz.Models.Shooter;
 using Shoootz.Models.Shot;
 using Shoootz.ViewModels.Data.Shots;
-using Shoootz.Views.Data.Shots.Dialogs.ShotAddDialog;
-using Shoootz.Views.Data.Shots.Dialogs.ShotEditDialog;
+using Shoootz.Views.Data.Shots.Dialogs.ShotDialog;
 
 namespace Shoootz.Views.Data.Shots;
 
@@ -73,9 +72,9 @@ public partial class ShotsView : UserControl
 
     private void OnEditIconPressed(object? sender, EventArgs e)
     {
-        if (DataContext is ShotsViewModel { } viewModel && viewModel.GetSelectedShot() is { } shot)
+        if (DataContext is ShotsViewModel { } viewModel && viewModel.GetSelectedShots() is { Count: > 0 } shots)
         {
-            _ = OpenShotEditDialogAsync(viewModel, shot);
+            _ = OpenShotEditDialogAsync(viewModel, shots);
         }
     }
 
@@ -121,7 +120,7 @@ public partial class ShotsView : UserControl
         if (e.ClickCount == 2 && DataContext is ShotsViewModel viewModel)
         {
             row.IsSelected = true;
-            _ = OpenShotEditDialogAsync(viewModel, row.Shot);
+            _ = OpenShotEditDialogAsync(viewModel, [row.Shot]);
             e.Handled = true;
             return;
         }
@@ -164,7 +163,7 @@ public partial class ShotsView : UserControl
     {
         List<ShooterModel> shooters = await viewModel.GetShootersAsync();
 
-        ShotAddDialogView entryView = new();
+        ShotDialogView entryView = new();
         entryView.SetCompetitionOptions(await viewModel.GetCompetitionsAsync());
         entryView.SetShooterOptions(shooters);
 
@@ -190,37 +189,36 @@ public partial class ShotsView : UserControl
         });
     }
 
-    private async Task OpenShotEditDialogAsync(ShotsViewModel viewModel, ShotModel shot)
+    private async Task OpenShotEditDialogAsync(ShotsViewModel viewModel, List<ShotModel> shots)
     {
-        ShotEditDialogView editView = new();
-        editView.LoadShot(shot, await viewModel.GetCompetitionsAsync());
+        List<ShooterModel> shooters = await viewModel.GetShootersAsync();
 
-        bool? result = await DialogService.ShowAsync(this, window =>
+        ShotDialogView editView = new();
+        editView.SetCompetitionOptions(await viewModel.GetCompetitionsAsync());
+        editView.SetShooterOptions(shooters);
+        editView.LoadShots(shots);
+
+        await DialogService.ShowAsync(this, window =>
         {
             ContentDialog dialog = new()
             {
                 DialogContent = editView,
-                DialogTitle = LocalizationService.Instance[nameof(Messages.EditShotTitle)],
+                DialogTitle = LocalizationService.Instance[
+                    shots.Count == 1 ? nameof(Messages.EditShotTitle) : nameof(Messages.EditShotsTitle)
+                ],
+                IsSubmitEnabled = editView.IsValid,
                 SizeToContent = SizeToContent.WidthAndHeight,
+                SubmitAction = () => viewModel.ExecuteEditShotsAsync(editView.BuildChangedShots()),
                 SubmitIcon = Application.Current?.FindResource(IconKeys.Save) as Geometry,
                 SubmitText = LocalizationService.Instance[nameof(Messages.Save)],
             };
-            dialog.SubmitValidator = () =>
+            editView.ValidityChanged += (_, _) =>
             {
-                bool isValid = editView.Validate();
-                dialog.ErrorText = editView.ErrorMessage;
-
-                return isValid;
+                dialog.ErrorText = editView.ValidationMessage;
+                dialog.IsSubmitEnabled = editView.IsValid;
             };
-            editView.ValidityChanged += (_, _) => dialog.ErrorText = null;
 
             return dialog.ShowDialog<bool?>(window);
         });
-
-        if (result is true)
-        {
-            editView.ApplyTo(shot);
-            await viewModel.ExecuteEditShotAsync(shot);
-        }
     }
 }

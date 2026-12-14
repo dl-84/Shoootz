@@ -28,8 +28,6 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
 
     public bool IsAnyShotSelected => Shots.Any(row => row.IsSelected);
 
-    public bool IsExactlyOneShotSelected => Shots.Count(row => row.IsSelected) == 1;
-
     public AvaloniaList<ShotRowViewModel> Shots => Items;
 
     public async Task ExecuteDeleteSelectedShotsAsync()
@@ -44,9 +42,23 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
         await ReloadOrReportAsync(await storeService.DeleteShotsAsync(ids));
     }
 
-    public async Task ExecuteEditShotAsync(ShotModel shot)
+    public async Task<string?> ExecuteEditShotsAsync(List<ShotModel> shots)
     {
-        await ReloadOrReportAsync(await storeService.EditShotAsync(shot));
+        if (shots.Count == 0)
+        {
+            return null;
+        }
+
+        Result<Unit, StoreSaveErrorModel> result = await storeService.EditShotsAsync(shots);
+
+        string? errorMessage = result.Match<string?>(_ => null, error => error.Value.Message);
+
+        if (errorMessage is null)
+        {
+            await LoadShotsAsync();
+        }
+
+        return errorMessage;
     }
 
     public async Task ExecuteRefreshAsync()
@@ -97,9 +109,9 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
         );
     }
 
-    public ShotModel? GetSelectedShot()
+    public List<ShotModel> GetSelectedShots()
     {
-        return Shots.SingleOrDefault(row => row.IsSelected)?.Shot;
+        return Shots.Where(row => row.IsSelected).Select(row => row.Shot).ToList();
     }
 
     public async Task<List<ShooterModel>> GetShootersAsync()
@@ -167,7 +179,6 @@ internal partial class ShotsViewModel(IStoreService storeService) : ListFilterSe
     private void NotifySelectionChanged()
     {
         OnPropertyChanged(nameof(IsAnyShotSelected));
-        OnPropertyChanged(nameof(IsExactlyOneShotSelected));
     }
 
     private void OnRowPropertyChanged(object? sender, PropertyChangedEventArgs e)

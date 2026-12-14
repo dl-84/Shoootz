@@ -463,6 +463,9 @@
   <data name="EditShotTitle" xml:space="preserve">
     <value>Schuss bearbeiten</value>
   </data>
+  <data name="EditShotsTitle" xml:space="preserve">
+    <value>Schüsse bearbeiten</value>
+  </data>
   <data name="ShotValueInvalidMessage" xml:space="preserve">
     <value>Bitte einen gültigen Schusswert eingeben (0-10,9).</value>
   </data>

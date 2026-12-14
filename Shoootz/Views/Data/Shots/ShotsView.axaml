@@ -24,7 +24,7 @@
                                   EditRequested="OnEditIconPressed"
                                   EditText="{common:Localization Edit}"
                                   IsActionEnabled="{Binding IsAnyShotSelected}"
-                                  IsEditEnabled="{Binding IsExactlyOneShotSelected}"
+                                  IsEditEnabled="{Binding IsAnyShotSelected}"
                                   Margin="0,0,0,16"
                                   RefreshRequested="OnRefreshIconPressed"
                                   RefreshTooltip="{common:Localization Refresh}"
